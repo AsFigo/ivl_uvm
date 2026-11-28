@@ -8,7 +8,7 @@ It is a growing subset of UVM, not a full implementation. Icarus's SystemVerilog
 
 * Messaging: `uvm_info`, `uvm_warning`, `uvm_error`, `uvm_fatal`, verbosity control and the final summary
 * Command line options: `+UVM_VERBOSITY`, `+UVM_TIMEOUT`, `+UVM_MAX_QUIT_COUNT`, `+UVM_TESTNAME`
-* `uvm_component`, `uvm_test`, `uvm_env` and `uvm_agent` (set `is_active` by assignment) with the component phases
+* `uvm_component`, `uvm_test`, `uvm_env`, `uvm_agent` (set `is_active` by assignment), `uvm_monitor`, `uvm_scoreboard` and `uvm_subscriber` (no `analysis_export` yet) with the component phases
 * Test selection at run time: `+UVM_TESTNAME=my_test` or `run_test("my_test")`, with `` `uvm_component_utils `` to register a test
 * A factory: `create_component_by_name`, `create_object_by_name`, `is_type_name_registered`, `print`
 * Mailbox and simple TLM-style ports
@@ -30,7 +30,7 @@ Many scripts and Makefiles refer to an environment variable set by this file.
 ## Run the tests
 
 * `cd ivl_uvm_regress/run_dir`
-* `make vw1` runs one test (`vw0` to `vw39` run tests `t0` to `t39`)
+* `make vw1` runs one test (`vw0` to `vw42` run tests `t0` to `t42`)
 * `make check` runs all the tests and compares each log with its golden log in `ivl_uvm_regress/goldLogs`, printing PASS or FAIL per test
 * `make check TESTS="1 4"` runs only those tests
 * `make gold` refreshes the golden logs after an intended change

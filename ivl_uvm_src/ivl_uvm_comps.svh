@@ -43,6 +43,12 @@
 
 `include "seq/uvm_sequencer_base.svh"
 
+`include "comps/uvm_subscriber.svh"
+
+`include "comps/uvm_monitor.svh"
+
+`include "comps/uvm_scoreboard.svh"
+
 `include "comps/uvm_agent.svh"
 
 `include "comps/uvm_env.svh"

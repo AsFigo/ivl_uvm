@@ -100,7 +100,18 @@ are listed on the :doc:`regression` page.
      - ``is_active`` (default ``UVM_ACTIVE``) and ``get_is_active``. ``build_phase`` does not read
        ``is_active`` from the configuration settings; set it by assignment. Test ``t38``. See
        :doc:`limitations`.
-   * - ``uvm_driver``, ``uvm_monitor``, virtual interfaces
+   * - ``uvm_monitor``
+     - Works
+     - Base class for monitors. Test ``t40``. A monitor cannot reach DUT signals through a virtual
+       interface; see :doc:`limitations`.
+   * - ``uvm_scoreboard``
+     - Works
+     - Base class for scoreboards. Test ``t41``.
+   * - ``uvm_subscriber``
+     - Partial
+     - Base class with ``write``, for ``int`` or class transactions. ``analysis_export`` is not
+       available yet, so call ``write`` directly. Test ``t42``. See :doc:`limitations`.
+   * - ``uvm_driver``, virtual interfaces
      - Not yet
-     - Icarus does not support virtual interfaces today, so a driver or monitor cannot reach DUT
-       signals as it does in standard UVM. See :doc:`limitations`.
+     - Icarus does not support virtual interfaces today, so a driver cannot reach DUT signals as it
+       does in standard UVM. See :doc:`limitations`.

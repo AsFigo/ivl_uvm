@@ -1,0 +1,36 @@
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [SCOREBOARD] PASS  uvm_scoreboard type name     got='uvm_scoreboard'
+UVM_INFO @ 0 [SCOREBOARD] PASS  null parent is uvm_top       got=1
+UVM_INFO @ 0 [SCOREBOARD] PASS  component casts to sb        got=1
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: sb_test
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test sb_test...
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 3000 [SCOREBOARD] PASS  scoreboard full name         got='uvm_test_top.env.sb'
+UVM_INFO @ 3000 [SCOREBOARD] PASS  scoreboard type name         got='my_scoreboard'
+UVM_INFO @ 3000 [SCOREBOARD] PASS  scoreboard parent is env     got=1
+UVM_INFO @ 3000 [SCOREBOARD] PASS  matches                      got=2
+UVM_INFO @ 3000 [SCOREBOARD] PASS  mismatches                   got=1
+UVM_INFO @ 3000 [SCOREBOARD] PASS  total seen in check_phase    got=3
+UVM_INFO @ 3000 [SCOREBOARD] PASS  check before report          got='check report '
+UVM_INFO @ 3000 [SCOREBOARD] PASS  by name is a uvm_scoreboard  got=1
+UVM_INFO @ 3000 [SCOREBOARD] SCOREBOARD: PASS (11 checks, 0 failed)

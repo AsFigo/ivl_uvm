@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw39``.
+``make vw0`` to ``make vw42``.
 
 .. list-table::
    :header-rows: 1
@@ -141,6 +141,18 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t39_topology``
      - The printed topology of a test with an env and two agents, one active (driver and monitor)
        and one passive (monitor): names, types and mode through ``uvm_top.find`` and ``find_all``.
+   * - ``vw40``
+     - ``t40_monitor``
+     - ``uvm_monitor``: type name, a monitor in a passive agent that samples in a ``forever`` loop
+       and is stopped with the run phase.
+   * - ``vw41``
+     - ``t41_scoreboard``
+     - ``uvm_scoreboard``: type name, a scoreboard in an env that counts matches and is checked in
+       ``check_phase`` and ``report_phase``.
+   * - ``vw42``
+     - ``t42_subscriber``
+     - ``uvm_subscriber``: an ``int`` subscriber and a class-item subscriber, ``write`` called
+       through base class handles.
 
 Golden logs
 -----------

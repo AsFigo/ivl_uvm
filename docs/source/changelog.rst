@@ -4,6 +4,13 @@ Changelog
 2026-11
 -------
 
+Monitor, scoreboard and subscriber base classes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* ``uvm_monitor`` (``t40``) and ``uvm_scoreboard`` (``t41``).
+* ``uvm_subscriber`` with ``write`` (``t42``). It has no ``analysis_export`` yet, and ``write`` is
+  not ``pure virtual``. See :doc:`limitations`.
+
 Environment and agent base classes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

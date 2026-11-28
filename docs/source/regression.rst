@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw27``.
+``make vw0`` to ``make vw39``.
 
 .. list-table::
    :header-rows: 1
@@ -99,6 +99,48 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
    * - ``vw27``
      - ``t27_nba_raise``
      - An objection raised after a nonblocking assignment in the first time step is honoured.
+   * - ``vw28``
+     - ``t28_orphan_components``
+     - Components created with ``parent = null`` get every phase, as does the test.
+   * - ``vw29``
+     - ``t29_sorted_list``
+     - ``ivl_uvm_linked_list::set_sorted``: keys kept in ascending string order.
+   * - ``vw30``
+     - ``t30_uvm_root``
+     - ``uvm_root`` and ``uvm_top``: a single root, parent of the top-level components, children in
+       name order.
+   * - ``vw31``
+     - ``t31_run_test_nocomp``
+     - ``run_test`` with no test name and no component. Ends with the ``NOCOMP`` fatal on purpose.
+   * - ``vw32``
+     - ``t32_run_test_twice``
+     - A second ``run_test`` call. Ends with the ``TTINST`` fatal on purpose.
+   * - ``vw33``
+     - ``t33_find_topology``
+     - ``uvm_is_match``, ``uvm_top.find``, ``find_all`` and ``print_topology``.
+   * - ``vw34``
+     - ``t34_set_timeout_short``
+     - ``uvm_top.set_timeout`` with ``overridable = 0``: a later call is refused. Ends with the
+       timeout error at 300 ns on purpose.
+   * - ``vw35``
+     - ``t35_set_timeout_long``
+     - ``uvm_top.set_timeout`` raises the limit above the default of 1 ms.
+   * - ``vw36``
+     - ``t36_set_timeout_cmdline``
+     - ``+UVM_TIMEOUT=2,NO``: the test cannot change the timeout. Ends with the timeout error at
+       2 ms on purpose.
+   * - ``vw37``
+     - ``t37_env``
+     - ``uvm_env``: constructor defaults, type name, an env with a sub-env through ``run_test``:
+       phase order, full names, creation by type name.
+   * - ``vw38``
+     - ``t38_agent``
+     - ``uvm_agent``: ``is_active``, ``get_is_active`` and an override of it, an active and a
+       passive agent in an env.
+   * - ``vw39``
+     - ``t39_topology``
+     - The printed topology of a test with an env and two agents, one active (driver and monitor)
+       and one passive (monitor): names, types and mode through ``uvm_top.find`` and ``find_all``.
 
 Golden logs
 -----------
@@ -129,17 +171,20 @@ test that does not meet the first two conditions, and also exits with a non-zero
 Expected failures
 -----------------
 
-The golden logs of ``vw0`` and ``vw3`` contain the intended errors of those tests. The APB example
-(``vw7``) is different: it ends on the global timeout. It is listed in
-``ivl_uvm_regress/expected_fail.list``, one line per test:
+The golden logs of ``vw0`` and ``vw3`` contain the intended errors of those tests. Some other tests
+end in a particular UVM error or fatal, and are also listed in
+``ivl_uvm_regress/expected_fail.list``: ``vw7`` (the APB example ends on the global timeout),
+``vw31``, ``vw32``, ``vw34`` and ``vw36``. The file has one line per test:
 
 .. code-block:: text
 
    7|Reached Timeout value of|the APB test ends at the global timeout (1 ms) with one UVM_ERROR; ...
+   31|[NOCOMP]|run_test with no test name and no component ends with the NOCOMP fatal, ...
 
 The line gives the test number, text that must appear in the run log, and the reason. The test
 passes only while that text is in its log, and the report says ``PASS (expected failure: ...)``.
-If the test ever starts to complete, it fails until the line is updated or removed.
+If the text disappears from the log, for example because the APB example starts to complete, the
+test fails until the line is updated or removed.
 
 Checking the runner
 -------------------

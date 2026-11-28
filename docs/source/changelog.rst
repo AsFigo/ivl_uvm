@@ -4,6 +4,29 @@ Changelog
 2026-11
 -------
 
+Environment and agent base classes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* ``uvm_env``, the base class for environments (``t37``).
+* ``uvm_agent`` with ``is_active`` and ``get_is_active`` (``t38``). Unlike standard UVM, its
+  ``build_phase`` does not read ``is_active`` from the configuration settings; set it by
+  assignment. See :doc:`limitations`.
+* A topology example: a test, an env and two agents with dummy drivers and monitors, printed with
+  ``uvm_top.print_topology`` (``t39``).
+
+Root component
+^^^^^^^^^^^^^^
+
+* ``uvm_root`` and ``uvm_top``. A component created with ``parent = null`` is a child of
+  ``uvm_top`` and is phased (``t28``, ``t30``).
+* Children are visited and listed in name order, as in standard UVM; before, it was the order of
+  creation.
+* ``uvm_top.find``, ``find_all``, ``print_topology`` and ``uvm_is_match`` (``t33``).
+* ``uvm_top.set_timeout`` and ``+UVM_TIMEOUT=<n>,NO`` (``t34`` to ``t36``).
+* ``run_test`` follows standard UVM: ``+UVM_TESTNAME`` overrides the argument, with no test name
+  the existing components are run, and ``NOCOMP`` and ``TTINST`` are fatal errors (``t31``,
+  ``t32``).
+
 Parallel run phase and objections
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

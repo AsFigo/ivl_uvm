@@ -4,6 +4,22 @@ Changelog
 2026-11
 -------
 
+Sequences
+^^^^^^^^^
+
+* ``uvm_sequence`` and ``uvm_sequence_base``: ``start`` and its hooks, ``body``, ``start_item``,
+  ``finish_item``, ``create_item``, child sequences, state and priority (``t44``, ``t45``).
+* ``uvm_sequencer``: ``get``, ``peek``, ``execute_item``, ``is_child`` and
+  ``uvm_virtual_sequencer`` (``t45``). See :doc:`limitations`.
+
+Sequencer and driver
+^^^^^^^^^^^^^^^^^^^^
+
+* ``uvm_driver`` and ``uvm_sequencer``: a driver takes items with ``seq_item_port.get_next_item``
+  and ``item_done`` (``t43``).
+* A one-item mailbox stands in for the TLM ports. There is no arbitration or response yet. See
+  :doc:`limitations`.
+
 Monitor, scoreboard and subscriber base classes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

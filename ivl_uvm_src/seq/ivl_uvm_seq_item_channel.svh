@@ -35,8 +35,6 @@ class ivl_uvm_seq_item_channel #(type REQ = uvm_sequence_item,
   protected uvm_sequencer_base m_ivl_uvm_sqr;
   protected REQ m_ivl_uvm_item;
   protected bit m_ivl_uvm_full;
-  // Set from get_next_item until item_done.
-  protected bit m_ivl_uvm_requested;
 
   // Creates an empty channel belonging to the sequencer sqr.
   extern function new (uvm_sequencer_base sqr);
@@ -50,17 +48,16 @@ class ivl_uvm_seq_item_channel #(type REQ = uvm_sequence_item,
   // Blocks until an item is there and returns it without removing it.
   extern virtual task peek (output REQ t);
 
-  // Blocks until an item is there and returns it to the driver.
+  // Tells the sequencer, then blocks until an item is there and returns it.
   extern virtual task get_next_item (output REQ t);
 
-  // Removes the item and tells the sequencer that the driver is done with it.
+  // Tells the sequencer that the driver is done with the item.
   extern virtual function void item_done (RSP item = null);
 endclass : ivl_uvm_seq_item_channel
 
 function ivl_uvm_seq_item_channel::new (uvm_sequencer_base sqr);
   m_ivl_uvm_sqr = sqr;
   m_ivl_uvm_full = 0;
-  m_ivl_uvm_requested = 0;
 endfunction : new
 
 function bit ivl_uvm_seq_item_channel::try_put (REQ t);
@@ -91,31 +88,15 @@ task ivl_uvm_seq_item_channel::peek (output REQ t);
 endtask : peek
 
 task ivl_uvm_seq_item_channel::get_next_item (output REQ t);
-  if (m_ivl_uvm_requested) begin
-    m_ivl_uvm_sqr.uvm_report_error(m_ivl_uvm_sqr.get_full_name(),
-      "Get_next_item called twice without item_done or get in between", UVM_NONE);
-  end
-  m_ivl_uvm_requested = 1;
+  m_ivl_uvm_sqr.m_ivl_uvm_request_item();
   this.peek(t);
 endtask : get_next_item
 
 function void ivl_uvm_seq_item_channel::item_done (RSP item = null);
-  REQ t;
-  m_ivl_uvm_requested = 0;
   if (item != null) begin
-    m_ivl_uvm_sqr.uvm_report_error(m_ivl_uvm_sqr.get_full_name(),
-      "item_done with a response is not supported yet", UVM_NONE);
+    m_ivl_uvm_sqr.m_ivl_uvm_response_error();
   end
-  if (this.try_get(t) == 0) begin
-    m_ivl_uvm_sqr.uvm_report_fatal(m_ivl_uvm_sqr.get_full_name(),
-      {"Item_done() called with no outstanding requests.",
-       " Each call to item_done() must be paired with a previous call to get_next_item()."},
-      UVM_NONE);
-  end
-  else begin
-    m_ivl_uvm_sqr.m_ivl_uvm_item_done(t.get_sequence_id(),
-                                      t.get_transaction_id());
-  end
+  m_ivl_uvm_sqr.m_ivl_uvm_driver_item_done();
 endfunction : item_done
 
 `endif // IVL_UVM_SEQ_ITEM_CHANNEL_SVH

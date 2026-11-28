@@ -30,9 +30,16 @@
 `define IVL_UVM_SEQUENCE_BASE_SVH
 
 // The uvm_sequence_base class provides the primitives for sequences.
-// Only what the sequencer needs is here so far: the ids and the grant count.
-// A sequence cannot be started yet.
+// A sequence can be started and can send items, with all its hooks. Responses
+// are not queued, priorities are stored but do not affect the order, and a
+// sequence cannot be stopped, killed or lock the sequencer yet.
 class uvm_sequence_base extends uvm_sequence_item;
+  // Where the sequence is in start.
+  protected uvm_sequence_state m_sequence_state;
+  // Priority given to start, or set with set_priority.
+  local int m_priority = -1;
+  // Set by use_response_handler.
+  local bit m_use_response_handler;
   // Transaction id given to the next item of this sequence.
   int m_next_transaction_id = 1;
   // Grants received and not yet used by send_request.
@@ -52,10 +59,90 @@ class uvm_sequence_base extends uvm_sequence_item;
   // Records the id that a sequencer gave this sequence.
   extern function void m_set_sqr_sequence_id(int sequencer_id,
                                              int sequence_id);
+
+  // Returns 0: a sequence is not a sequence item.
+  extern virtual function bit is_item();
+
+  // Returns where the sequence is in start.
+  extern function uvm_sequence_state_enum get_sequence_state();
+
+  // Runs the sequence on sequencer, calling the hooks and body;
+  // call_pre_post = 0 skips pre_body and post_body.
+  extern virtual task start (uvm_sequencer_base sequencer,
+                             uvm_sequence_base parent_sequence = null,
+                             int this_priority = -1,
+                             bit call_pre_post = 1);
+
+  // Called first by start; override it as needed.
+  extern virtual task pre_start();
+
+  // Called before body; override it as needed.
+  extern virtual task pre_body();
+
+  // Called on the parent sequence before each item and child sequence.
+  extern virtual task pre_do(bit is_item);
+
+  // Called on the parent sequence after pre_do, before the item is sent or the
+  // child's body runs.
+  extern virtual function void mid_do(uvm_sequence_item this_item);
+
+  // The user's stimulus; override it.
+  extern virtual task body();
+
+  // Called on the parent sequence after the item or child sequence is done.
+  extern virtual function void post_do(uvm_sequence_item this_item);
+
+  // Called after body; override it as needed.
+  extern virtual task post_body();
+
+  // Called last by start; override it as needed.
+  extern virtual task post_start();
+
+  // Sets the priority of the sequence.
+  extern function void set_priority (int value);
+
+  // Returns the priority of the sequence.
+  extern function int get_priority();
+
+  // Blocks until the sequencer grants this sequence the right to send item.
+  extern virtual task start_item (uvm_sequence_item item,
+                                  int set_priority = -1,
+                                  uvm_sequencer_base sequencer=null);
+
+  // Sends the item and blocks until the driver is done with it.
+  extern virtual task finish_item (uvm_sequence_item item,
+                                   int set_priority = -1);
+
+  // Creates an item or sequence through the factory, with this sequence as its
+  // parent.
+  extern protected function uvm_sequence_item create_item(uvm_object_wrapper type_var,
+                                                          uvm_sequencer_base l_sequencer,
+                                                          string name);
+
+  // Blocks until the sequencer grants this sequence.
+  extern virtual task wait_for_grant(int item_priority = -1,
+                                     bit lock_request = 0);
+
+  // Sends the item to the sequencer; call wait_for_grant first.
+  extern virtual function void send_request(uvm_sequence_item request,
+                                            bit rerandomize = 0);
+
+  // Blocks until the driver is done with the item.
+  extern virtual task wait_for_item_done(int transaction_id = -1);
+
+  // Stores whether responses go to response_handler.
+  extern function void use_response_handler(bit enable);
+
+  // Returns the setting of use_response_handler.
+  extern function bit get_use_response_handler();
+
+  // For responses; override it as needed. It is not called yet.
+  extern virtual function void response_handler(uvm_sequence_item response);
 endclass : uvm_sequence_base
 
 function uvm_sequence_base::new (string name = "uvm_sequence");
   super.new (name);
+  m_sequence_state = CREATED;
   m_wait_for_grant_semaphore = 0;
   m_sqr_seq_ids = new();
 endfunction : new
@@ -81,6 +168,218 @@ function void uvm_sequence_base::m_set_sqr_sequence_id(int sequencer_id,
   m_sqr_seq_ids.set(sequencer_id, sequence_id);
   this.set_sequence_id(sequence_id);
 endfunction : m_set_sqr_sequence_id
+
+function bit uvm_sequence_base::is_item();
+  return 0;
+endfunction : is_item
+
+function uvm_sequence_state_enum uvm_sequence_base::get_sequence_state();
+  return m_sequence_state;
+endfunction : get_sequence_state
+
+task uvm_sequence_base::start (uvm_sequencer_base sequencer,
+                               uvm_sequence_base parent_sequence = null,
+                               int this_priority = -1,
+                               bit call_pre_post = 1);
+  this.set_item_context(parent_sequence, sequencer);
+  // Icarus does not support inside
+  if (!((m_sequence_state == CREATED) ||
+        (m_sequence_state == STOPPED) ||
+        (m_sequence_state == FINISHED))) begin
+    uvm_report_fatal("SEQ_NOT_DONE",
+       {"Sequence ", this.get_full_name(), " already started"}, UVM_NONE);
+  end
+  if (this_priority < -1) begin
+    uvm_report_fatal("SEQPRI", $sformatf("Sequence %s start has illegal priority: %0d",
+                                         this.get_full_name(),
+                                         this_priority), UVM_NONE);
+  end
+  if (this_priority < 0) begin
+    if (parent_sequence == null) begin
+      this_priority = 100;
+    end
+    else begin
+      this_priority = parent_sequence.get_priority();
+    end
+  end
+  m_priority = this_priority;
+  this.set_sequence_id(-1);
+  m_sqr_seq_ids.clear();
+  if (m_sequencer != null) begin
+    void'(m_sequencer.m_register_sequence(this));
+  end
+  m_sequence_state = PRE_START;
+  fork
+    begin
+      // Icarus has no process class, so the process handle is not saved here
+      #0;
+      this.pre_start();
+      if (call_pre_post == 1) begin
+        m_sequence_state = PRE_BODY;
+        #0;
+        this.pre_body();
+      end
+      if (parent_sequence != null) begin
+        parent_sequence.pre_do(0);
+        parent_sequence.mid_do(this);
+      end
+      m_sequence_state = BODY;
+      #0;
+      this.body();
+      m_sequence_state = ENDED;
+      #0;
+      if (parent_sequence != null) begin
+        parent_sequence.post_do(this);
+      end
+      if (call_pre_post == 1) begin
+        m_sequence_state = POST_BODY;
+        #0;
+        this.post_body();
+      end
+      m_sequence_state = POST_START;
+      #0;
+      this.post_start();
+      m_sequence_state = FINISHED;
+      #0;
+    end
+  join
+  #0;
+endtask : start
+
+task uvm_sequence_base::pre_start();
+  return;
+endtask : pre_start
+
+task uvm_sequence_base::pre_body();
+  return;
+endtask : pre_body
+
+task uvm_sequence_base::pre_do(bit is_item);
+  return;
+endtask : pre_do
+
+function void uvm_sequence_base::mid_do(uvm_sequence_item this_item);
+  return;
+endfunction : mid_do
+
+task uvm_sequence_base::body();
+  uvm_report_warning("uvm_sequence_base", "Body definition undefined");
+  return;
+endtask : body
+
+function void uvm_sequence_base::post_do(uvm_sequence_item this_item);
+  return;
+endfunction : post_do
+
+task uvm_sequence_base::post_body();
+  return;
+endtask : post_body
+
+task uvm_sequence_base::post_start();
+  return;
+endtask : post_start
+
+function void uvm_sequence_base::set_priority (int value);
+  m_priority = value;
+endfunction : set_priority
+
+function int uvm_sequence_base::get_priority();
+  return m_priority;
+endfunction : get_priority
+
+task uvm_sequence_base::start_item (uvm_sequence_item item,
+                                    int set_priority = -1,
+                                    uvm_sequencer_base sequencer=null);
+  uvm_sequence_base seq;
+  if (item == null) begin
+    uvm_report_fatal("NULLITM",
+       {"attempting to start a null item from sequence '",
+        this.get_full_name(), "'"}, UVM_NONE);
+    return;
+  end
+  if ($cast(seq, item)) begin
+    uvm_report_fatal("SEQNOTITM",
+       {"attempting to start a sequence using start_item() from sequence '",
+        this.get_full_name(), "'. Use seq.start() instead."}, UVM_NONE);
+    return;
+  end
+  if (sequencer == null) begin
+    sequencer = item.get_sequencer();
+  end
+  if (sequencer == null) begin
+    sequencer = this.get_sequencer();
+  end
+  if (sequencer == null) begin
+    uvm_report_fatal("SEQ", {"neither the item's sequencer nor dedicated sequencer has been supplied to start item in ", this.get_full_name()}, UVM_NONE);
+    return;
+  end
+  item.set_item_context(this, sequencer);
+  if (set_priority < 0) begin
+    set_priority = this.get_priority();
+  end
+  sequencer.wait_for_grant(this, set_priority);
+  this.pre_do(1);
+endtask : start_item
+
+task uvm_sequence_base::finish_item (uvm_sequence_item item,
+                                     int set_priority = -1);
+  uvm_sequencer_base sequencer;
+  sequencer = item.get_sequencer();
+  if (sequencer == null) begin
+    uvm_report_fatal("STRITM", "sequence_item has null sequencer", UVM_NONE);
+  end
+  this.mid_do(item);
+  sequencer.send_request(this, item);
+  sequencer.wait_for_item_done(this, -1);
+  this.post_do(item);
+endtask : finish_item
+
+function uvm_sequence_item uvm_sequence_base::create_item(uvm_object_wrapper type_var,
+                                                          uvm_sequencer_base l_sequencer,
+                                                          string name);
+  uvm_sequence_item item;
+  uvm_factory f_;
+  // uvm_factory::get() cannot be called here, as the factory is declared later
+  f_ = m_ivl_get_factory();
+  $cast(item, f_.create_object_by_type(type_var, this.get_full_name(), name));
+  item.set_item_context(this, l_sequencer);
+  return item;
+endfunction : create_item
+
+task uvm_sequence_base::wait_for_grant(int item_priority = -1,
+                                       bit lock_request = 0);
+  if (m_sequencer == null) begin
+    uvm_report_fatal("WAITGRANT", "Null m_sequencer reference", UVM_NONE);
+  end
+  m_sequencer.wait_for_grant(this, item_priority, lock_request);
+endtask : wait_for_grant
+
+function void uvm_sequence_base::send_request(uvm_sequence_item request,
+                                              bit rerandomize = 0);
+  if (m_sequencer == null) begin
+    uvm_report_fatal("SENDREQ", "Null m_sequencer reference", UVM_NONE);
+  end
+  m_sequencer.send_request(this, request, rerandomize);
+endfunction : send_request
+
+task uvm_sequence_base::wait_for_item_done(int transaction_id = -1);
+  if (m_sequencer == null) begin
+    uvm_report_fatal("WAITITEMDONE", "Null m_sequencer reference", UVM_NONE);
+  end
+  m_sequencer.wait_for_item_done(this, transaction_id);
+endtask : wait_for_item_done
+
+function void uvm_sequence_base::use_response_handler(bit enable);
+  m_use_response_handler = enable;
+endfunction : use_response_handler
+
+function bit uvm_sequence_base::get_use_response_handler();
+  return m_use_response_handler;
+endfunction : get_use_response_handler
+
+function void uvm_sequence_base::response_handler(uvm_sequence_item response);
+  return;
+endfunction : response_handler
 
 `endif // IVL_UVM_SEQUENCE_BASE_SVH
 

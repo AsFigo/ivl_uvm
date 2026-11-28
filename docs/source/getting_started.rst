@@ -27,8 +27,8 @@ Run a test
    make vw1
 
 ``vw1`` compiles and runs test ``t1``. The log files ``ivl_uvm_comp_1.log`` (compile) and
-``ivl_uvm_run_1.log`` (run) are written to the same directory. Targets ``vw0`` to ``vw42`` run
-tests ``t0`` to ``t42``; see :doc:`regression`.
+``ivl_uvm_run_1.log`` (run) are written to the same directory. Targets ``vw0`` to ``vw45`` run
+tests ``t0`` to ``t45``; see :doc:`regression`.
 
 Run all tests and compare with the golden logs
 ----------------------------------------------
@@ -59,7 +59,7 @@ entry.
    ${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_top.svh
 
 ``ivl_uvm_top.svh`` prints the final report summary (the severity counts and the ``Test PASSED`` or
-``Test FAILED`` line) when the simulation ends. Tests ``t8`` to ``t42`` do not use it; they report
+``Test FAILED`` line) when the simulation ends. Tests ``t8`` to ``t45``, except ``t44``, do not use it; they report
 through ``uvm_info`` and the other message macros. If you compile with
 ``-s <module>``, list ``-s ivl_uvm_top`` as well to keep the summary.
 

@@ -34,6 +34,11 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
                                    extends uvm_sequencer_param_base #(REQ, RSP);
   typedef uvm_sequencer #( REQ , RSP) this_type;
 
+  // Set from get_next_item, get or peek until item_done.
+  bit sequence_item_requested;
+  // Set from get_next_item until item_done.
+  bit get_next_item_called;
+
   `uvm_component_param_utils(this_type)
 
   // What a driver's seq_item_port connects to.
@@ -50,6 +55,18 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
 
   // Tells the sequencer that the driver is done with the item.
   extern virtual function void item_done     (RSP item = null);
+
+  // Blocks until there is an item, returns it and calls item_done.
+  extern task                  get           (output REQ t);
+
+  // Blocks until there is an item and returns it, leaving it in place.
+  extern task                  peek          (output REQ t);
+
+  // Called when a driver asks for an item through seq_item_export.
+  extern virtual function void m_ivl_uvm_request_item();
+
+  // Called when a driver calls item_done through seq_item_export.
+  extern virtual function void m_ivl_uvm_driver_item_done();
 endclass : uvm_sequencer
 
 function uvm_sequencer::new (string name, uvm_component parent=null);
@@ -62,12 +79,52 @@ function string uvm_sequencer::get_type_name();
 endfunction : get_type_name
 
 task uvm_sequencer::get_next_item(output REQ t);
-  seq_item_export.get_next_item(t);
+  this.m_ivl_uvm_request_item();
+  m_req_fifo.peek(t);
 endtask : get_next_item
 
 function void uvm_sequencer::item_done(RSP item = null);
-  seq_item_export.item_done(item);
+  REQ t;
+  // allow the next get_next_item or peek to get a new item
+  sequence_item_requested = 0;
+  get_next_item_called = 0;
+  if (m_req_fifo.try_get(t) == 0) begin
+    this.uvm_report_fatal(this.get_full_name(), {"Item_done() called with no outstanding requests.",
+      " Each call to item_done() must be paired with a previous call to get_next_item()."}, UVM_NONE);
+  end
+  else begin
+    this.m_ivl_uvm_item_done(t.get_sequence_id(), t.get_transaction_id());
+  end
+  if (item != null) begin
+    this.m_ivl_uvm_response_error();
+  end
 endfunction : item_done
+
+task uvm_sequencer::get(output REQ t);
+  sequence_item_requested = 1;
+  m_req_fifo.peek(t);
+  this.item_done();
+endtask : get
+
+task uvm_sequencer::peek(output REQ t);
+  sequence_item_requested = 1;
+  m_req_fifo.peek(t);
+endtask : peek
+
+function void uvm_sequencer::m_ivl_uvm_request_item();
+  if (get_next_item_called == 1) begin
+    this.uvm_report_error(this.get_full_name(),
+      "Get_next_item called twice without item_done or get in between", UVM_NONE);
+  end
+  sequence_item_requested = 1;
+  get_next_item_called = 1;
+endfunction : m_ivl_uvm_request_item
+
+function void uvm_sequencer::m_ivl_uvm_driver_item_done();
+  this.item_done();
+endfunction : m_ivl_uvm_driver_item_done
+
+typedef uvm_sequencer #(uvm_sequence_item) uvm_virtual_sequencer;
 
 `endif // IVL_UVM_SEQUENCER_SVH
 

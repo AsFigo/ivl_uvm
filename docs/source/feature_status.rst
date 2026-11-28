@@ -31,8 +31,8 @@ are listed on the :doc:`regression` page.
        ported yet; do not use them.
    * - ``uvm_transaction``, ``uvm_sequence_item``
      - Works
-     - Tests ``t16``, ``t17``, ``t19``. The sequencer and sequence handles of an item are
-       placeholders.
+     - Tests ``t16``, ``t17``, ``t19``. An item sent through a sequencer knows its sequencer and
+       its sequence ID (``t43``).
    * - ``uvm_object_utils``, ``*_begin`` / ``*_end``, ``type_id::create``, ``get_type``,
        ``get_object_type``
      - Works
@@ -88,9 +88,17 @@ are listed on the :doc:`regression` page.
    * - ``uvm_config_db``, factory overrides
      - Not yet
      - Planned.
-   * - Sequences and sequencers
-     - Not yet
-     - ``uvm_sequence_base`` and ``uvm_sequencer_base`` exist only as placeholders.
+   * - Sequences (``uvm_sequence``)
+     - Partial
+     - ``start`` with the ``pre_start``, ``pre_body``, ``pre_do``, ``mid_do``, ``post_do``,
+       ``post_body`` and ``post_start`` hooks, ``body``, ``start_item``, ``finish_item``,
+       ``create_item``, child sequences, state and priority. No responses, ``uvm_do``, ``kill``,
+       ``lock`` or ``grab``. Tests ``t44``, ``t45``. See :doc:`writing_tests`.
+   * - ``uvm_sequencer``
+     - Partial
+     - Hands one item at a time to a driver. Also ``get``, ``peek`` and ``execute_item``. No
+       arbitration, ``lock``, ``grab`` or responses. Tests ``t43`` to ``t45``. See
+       :doc:`limitations`.
    * - ``uvm_env``
      - Works
      - Base class for environments, with the standard constructor defaults and type name. Test
@@ -111,7 +119,11 @@ are listed on the :doc:`regression` page.
      - Partial
      - Base class with ``write``, for ``int`` or class transactions. ``analysis_export`` is not
        available yet, so call ``write`` directly. Test ``t42``. See :doc:`limitations`.
-   * - ``uvm_driver``, virtual interfaces
+   * - ``uvm_driver``
+     - Partial
+     - ``seq_item_port`` with ``connect``, ``get_next_item`` and ``item_done``, and ``req``. No
+       ``rsp_port``. Tests ``t43`` to ``t45``. See :doc:`writing_tests`.
+   * - Virtual interfaces
      - Not yet
      - Icarus does not support virtual interfaces today, so a driver cannot reach DUT signals as it
        does in standard UVM. See :doc:`limitations`.

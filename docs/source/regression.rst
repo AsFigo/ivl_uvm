@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw42``.
+``make vw0`` to ``make vw45``.
 
 .. list-table::
    :header-rows: 1
@@ -153,6 +153,18 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t42_subscriber``
      - ``uvm_subscriber``: an ``int`` subscriber and a class-item subscriber, ``write`` called
        through base class handles.
+   * - ``vw43``
+     - ``t43_sequencer``
+     - A ``uvm_driver`` takes items from a ``uvm_sequencer`` through ``seq_item_port``: the sender
+       waits for ``item_done``, a second sender waits its turn, and each item carries its IDs.
+   * - ``vw44``
+     - ``t44_sequence``
+     - A test, env, agent, sequencer and driver as a user writes them: the topology, a sequence of
+       three items and a driver with a ``forever`` loop.
+   * - ``vw45``
+     - ``t45_sequence_methods``
+     - The sequence hooks with a parent and a child sequence, state and priority, ``create_item``,
+       ``execute_item``, ``get`` and ``peek`` on a sequencer, and the ``get_next_item`` flags.
 
 Golden logs
 -----------

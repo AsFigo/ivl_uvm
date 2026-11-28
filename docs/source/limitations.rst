@@ -38,6 +38,32 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
    * - ``uvm_subscriber::write`` is ``pure virtual``: a subclass without it does not compile.
      - Such a subclass compiles. A call to ``write`` then reports ``UVM_ERROR [SUBWRITE]``, because
        Icarus does not support ``pure virtual`` methods yet.
+   * - ``seq_item_port`` and ``seq_item_export`` are TLM ports.
+     - A one-item mailbox stands in for them. The port offers only ``connect``, ``get_next_item``
+       and ``item_done``; neither end appears in ``print_topology``. Using a port that is not
+       connected is a fatal error (``NOCONN``).
+   * - The sequencer arbitrates between sequences, with priorities, ``lock`` and ``grab``.
+     - One item is handled at a time, and the order in which waiting sequences are served is not
+       defined. Priorities and ``set_arbitration`` are stored but have no effect, ``lock_request``
+       reports an error, and ``lock``, ``grab``, ``is_relevant`` and ``wait_for_relevant`` are not
+       available.
+   * - A driver can return a response.
+     - Not yet. ``item_done`` with a response reports an error. There is no ``rsp_port``,
+       ``put_response`` or ``get_response``, and ``response_handler`` is never called.
+   * - ``get``, ``peek`` and ``try_next_item`` on ``seq_item_port``
+     - ``get`` and ``peek`` can be called on the sequencer, not through the port. There is no
+       ``try_next_item``.
+   * - A sequence can be stopped: ``kill``, ``stop_sequences``.
+     - Not yet, because Icarus has no ``process`` class.
+   * - Starting a sequence on a phase: ``starting_phase`` and ``default_sequence``
+     - Not available, so code that uses ``starting_phase`` does not compile. Raise the objection in
+       the test and call ``start`` there.
+   * - The ``uvm_do`` macros and sequence libraries
+     - Not yet. Use ``start_item`` and ``finish_item``.
+   * - ``send_request`` can randomize the item again.
+     - With ``rerandomize`` set it only reports the warning ``SQRSNDREQ``.
+   * - Sequences and items are recorded as transactions.
+     - Not recorded.
    * - Field macros for arrays, queues and associative arrays
      - Not ported yet. ``uvm_field_int``, ``uvm_field_string``, ``uvm_field_enum``,
        ``uvm_field_real`` and ``uvm_field_object`` work.
@@ -45,7 +71,7 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
      - Messages do not show it. Reporting uses the message ID and text only.
    * - ``reseed`` gives each object its own random seed
      - It has no effect: Icarus does not support random seeding of a class.
-   * - Virtual interfaces, drivers and monitors
+   * - Virtual interfaces in drivers and monitors
      - Icarus does not support virtual interfaces today, so code that reaches DUT signals through a
        ``virtual`` interface handle does not work. A module-based example is in test ``t7``.
    * - A component created after the build phase is an error
@@ -65,6 +91,14 @@ can; where it cannot, the feature is listed above.
 
 Icarus behaviours to watch for in your own code:
 
+* Do not reach through two class handles, as in ``req.val`` inside a driver (the driver, then
+  ``req``) or ``drv.seq_item_port.connect(...)`` inside an agent. Icarus reports
+  ``Nested member path not yet supported`` or cannot find the method. Copy the first handle into a
+  local variable and go through that.
+* Do not use ``++`` on a class property inside an expression, as in ``x = obj.count++;`` (the Icarus
+  compiler crashes). Write the increment as a statement of its own.
+* A function cannot have ``output`` or ``inout`` arguments. Use ``ref``, or a task.
+* ``randomize()`` and ``constraint`` blocks of a class are not supported. Use ``$urandom``.
 * Calling an overridden virtual method through a base-class handle does nothing when the base method
   has an empty body. Put a ``return;`` in an empty base method that must be overridable.
 * Write ``this.`` in front of a call to an inherited method inside a method of a derived class

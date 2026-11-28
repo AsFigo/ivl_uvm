@@ -39,12 +39,27 @@ class uvm_sequencer_base extends uvm_component;
                 m_wait_for_item_transaction_id;
   local static int g_sequence_id = 1;
   local static int g_sequencer_id = 1;
+  // Stored by set_arbitration; it has no effect yet.
+  local uvm_sequencer_arb_mode m_arbitration = SEQ_ARB_FIFO;
   // Set from a grant until the driver calls item_done.
   protected bit m_ivl_uvm_busy;
 
   // Creates the sequencer with the given name below parent.
   extern function new (string name,
                        uvm_component parent);
+
+  // Returns 1 if child is a child, at any depth, of the sequence parent.
+  extern function bit is_child (uvm_sequence_base parent,
+                                uvm_sequence_base child);
+
+  // Sends one item through a temporary sequence and waits until it is done.
+  extern virtual task execute_item(uvm_sequence_item item);
+
+  // Stores the arbitration mode; the order of grants does not depend on it yet.
+  extern function void set_arbitration(SEQ_ARB_TYPE val);
+
+  // Returns the stored arbitration mode.
+  extern function SEQ_ARB_TYPE get_arbitration();
 
   // Blocks until the sequencer is free, then grants it to sequence_ptr.
   // item_priority is ignored.
@@ -71,6 +86,15 @@ class uvm_sequencer_base extends uvm_component;
   // the waiting sequence.
   extern virtual function void m_ivl_uvm_item_done(int sequence_id,
                                                    int transaction_id);
+
+  // Called by the mailbox when the driver asks for an item.
+  extern virtual function void m_ivl_uvm_request_item();
+
+  // Called by the mailbox when the driver calls item_done.
+  extern virtual function void m_ivl_uvm_driver_item_done();
+
+  // Reports that item_done was given a response, which is not supported.
+  extern function void m_ivl_uvm_response_error();
 endclass : uvm_sequencer_base
 
 function uvm_sequencer_base::new (string name,
@@ -148,6 +172,56 @@ function void uvm_sequencer_base::m_ivl_uvm_item_done(int sequence_id,
   m_ivl_uvm_busy = 0;
   -> m_ivl_uvm_sqr_changed;
 endfunction : m_ivl_uvm_item_done
+
+function bit uvm_sequencer_base::is_child (uvm_sequence_base parent,
+                                           uvm_sequence_base child);
+  uvm_sequence_base child_parent;
+  if (child == null) begin
+    this.uvm_report_fatal("uvm_sequencer", "is_child passed null child", UVM_NONE);
+  end
+  if (parent == null) begin
+    this.uvm_report_fatal("uvm_sequencer", "is_child passed null parent", UVM_NONE);
+  end
+  child_parent = child.get_parent_sequence();
+  while (child_parent != null) begin
+    if (child_parent.get_inst_id() == parent.get_inst_id()) begin
+      return 1;
+    end
+    child_parent = child_parent.get_parent_sequence();
+  end
+  return 0;
+endfunction : is_child
+
+task uvm_sequencer_base::execute_item(uvm_sequence_item item);
+  uvm_sequence_base seq;
+  seq = new();
+  item.set_sequencer(this);
+  item.set_parent_sequence(seq);
+  seq.set_sequencer(this);
+  seq.start_item(item);
+  seq.finish_item(item);
+endtask : execute_item
+
+function void uvm_sequencer_base::set_arbitration(SEQ_ARB_TYPE val);
+  m_arbitration = val;
+endfunction : set_arbitration
+
+function SEQ_ARB_TYPE uvm_sequencer_base::get_arbitration();
+  return m_arbitration;
+endfunction : get_arbitration
+
+function void uvm_sequencer_base::m_ivl_uvm_request_item();
+  return;
+endfunction : m_ivl_uvm_request_item
+
+function void uvm_sequencer_base::m_ivl_uvm_driver_item_done();
+  return;
+endfunction : m_ivl_uvm_driver_item_done
+
+function void uvm_sequencer_base::m_ivl_uvm_response_error();
+  this.uvm_report_error(this.get_full_name(),
+    "item_done with a response is not supported yet", UVM_NONE);
+endfunction : m_ivl_uvm_response_error
 
 `endif // IVL_UVM_SEQUENCER_BASE_SVH
 

@@ -1,0 +1,62 @@
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: methods_test
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test methods_test...
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+----------------------------------------------------------------
+Name                           Type       Size  Value           
+----------------------------------------------------------------
+s1                             trace_seq  -     @13             
+  depth                        int        32    'd1             
+  parent sequence (name)       string     0     ""              
+  parent sequence (full name)  string     0     ""              
+  sequencer                    string     16    uvm_test_top.sqr
+  req                          object     -     <null>          
+  rsp                          object     -     <null>          
+----------------------------------------------------------------
+UVM_INFO @ 4000 [SEQM] PASS  hooks of one sequence          got='s1.pre_start s1.pre_body s1.body s1.pre_do:1 s1.mid_do s1.post_do s1.post_body s1.post_start '
+UVM_INFO @ 4000 [SEQM] PASS  hooks with a child             got='p.pre_start p.pre_body p.body c.pre_start p.pre_do:0 p.mid_do c.body c.pre_do:1 c.mid_do c.post_do p.post_do c.post_start p.post_body p.post_start '
+UVM_INFO @ 4000 [SEQM] PASS  state before start             got=1
+UVM_INFO @ 4000 [SEQM] PASS  state in body                  got=8
+UVM_INFO @ 4000 [SEQM] PASS  state after start              got=256
+UVM_INFO @ 4000 [SEQM] PASS  default priority               got=100
+UVM_INFO @ 4000 [SEQM] PASS  priority given to start        got=200
+UVM_INFO @ 4000 [SEQM] PASS  child takes parent priority    got=200
+UVM_INFO @ 4000 [SEQM] PASS  is_child both ways             got=2
+UVM_INFO @ 4000 [SEQM] PASS  items driven                   got=4
+UVM_INFO @ 4000 [SEQM] PASS  sum of driven values           got=19
+UVM_INFO @ 4000 [SEQM] PASS  flags set by get_next_item     got=4
+UVM_INFO @ 4000 [SEQM] PASS  flags cleared by item_done     got=4
+UVM_INFO @ 4000 [SEQM] PASS  requests sent                  got=4
+UVM_INFO @ 4000 [SEQM] PASS  is_item                        got=2
+UVM_INFO @ 4000 [SEQM] PASS  response handler setting       got=1
+UVM_INFO @ 4000 [SEQM] PASS  arbitration setting            got=2
+UVM_INFO @ 4000 [SEQM] PASS  virtual sequencer type         got='uvm_sequencer'
+UVM_INFO @ 4000 [SEQM] PASS  peek and get give the item     got=1
+UVM_INFO @ 4000 [SEQM] PASS  get completes the item         got=1
+UVM_INFO @ 4000 [SEQM] PASS  no request left after get      got=0
+UVM_INFO @ 4000 [SEQM] SEQM: PASS (21 checks, 0 failed)

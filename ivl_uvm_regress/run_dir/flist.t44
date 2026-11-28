@@ -1,0 +1,5 @@
+${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_pkg.sv
+../../ivl_uvm_tests/t44_sequence/ivl_uvm_test_sequence.sv
+
+// This should be the last line in the file list
+${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_top.svh

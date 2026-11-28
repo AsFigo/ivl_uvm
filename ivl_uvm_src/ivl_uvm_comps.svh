@@ -49,6 +49,8 @@
 
 `include "seq/uvm_sequencer_param_base.svh"
 
+`include "seq/uvm_sequence.svh"
+
 `include "comps/uvm_driver.svh"
 
 `include "comps/uvm_subscriber.svh"

@@ -37,6 +37,9 @@ class uvm_sequencer_param_base #(type REQ = uvm_sequence_item,
   typedef REQ req_type;
   typedef RSP rsp_type;
 
+  // Number of items sent.
+  protected int m_num_reqs_sent;
+
   // The one item mailbox to the driver, standing in for the TLM FIFO.
   ivl_uvm_seq_item_channel #(REQ, RSP) m_req_fifo;
 
@@ -49,6 +52,9 @@ class uvm_sequencer_param_base #(type REQ = uvm_sequence_item,
   extern virtual function void send_request(uvm_sequence_base sequence_ptr,
                                             uvm_sequence_item t,
                                             bit rerandomize = 0);
+
+  // Returns the number of items sent.
+  extern function int get_num_reqs_sent();
 endclass : uvm_sequencer_param_base
 
 function uvm_sequencer_param_base::new (string name,
@@ -87,7 +93,12 @@ function void uvm_sequencer_param_base::send_request(uvm_sequence_base sequence_
   if (m_req_fifo.try_put(param_t) != 1) begin
     this.uvm_report_fatal(this.get_full_name(), "Concurrent calls to get_next_item() not supported. Consider using a semaphore to ensure that concurrent processes take turns in the driver", UVM_NONE);
   end
+  m_num_reqs_sent++;
 endfunction : send_request
+
+function int uvm_sequencer_param_base::get_num_reqs_sent();
+  return m_num_reqs_sent;
+endfunction : get_num_reqs_sent
 
 `endif // IVL_UVM_SEQUENCER_PARAM_BASE_SVH
 

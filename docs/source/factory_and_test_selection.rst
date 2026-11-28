@@ -18,12 +18,16 @@ You can also pass the name in the source:
 
 The name comes from the first of these that is set:
 
+#. ``+UVM_TESTNAME`` on the command line (it overrides the argument, as in standard UVM)
 #. the argument of ``run_test``
-#. ``+UVM_TESTNAME`` on the command line
-#. the ``UVM_TESTNAME`` macro at compile time (default ``uvm_test``)
+#. the ``UVM_TESTNAME`` macro at compile time (its default, ``uvm_test``, counts as no name)
 
 If the name is not registered, the run stops with
 ``UVM_FATAL [INVTST] Requested test ... not found``.
+
+With no name at all, no test is created and the components created before the call are run. If
+there are none, the run stops with ``UVM_FATAL [NOCOMP]``. A second ``run_test`` call that names a
+test stops with ``UVM_FATAL [TTINST]``.
 
 A test class
 ------------

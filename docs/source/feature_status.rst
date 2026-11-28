@@ -17,7 +17,8 @@ are listed on the :doc:`regression` page.
        the name of the component that reports them.
    * - Command-line options
      - Works
-     - ``+UVM_VERBOSITY``, ``+UVM_TIMEOUT``, ``+UVM_MAX_QUIT_COUNT``, ``+UVM_TESTNAME``. Tests ``t0``, ``t3``.
+     - ``+UVM_VERBOSITY``, ``+UVM_TIMEOUT``, ``+UVM_MAX_QUIT_COUNT``, ``+UVM_TESTNAME``. Tests ``t0``,
+       ``t3``, ``t36``.
    * - ``uvm_object``
      - Works
      - ``create``, ``get_type_name``, ``print`` and ``sprint`` (table format), ``copy``, ``clone``,
@@ -40,18 +41,18 @@ are listed on the :doc:`regression` page.
      - Works
      - ``get_parent``, ``get_full_name``, ``get_child``, ``get_first_child`` / ``get_next_child``,
        ``get_num_children``, ``has_child``, ``get_depth``. A duplicate child name is a fatal error.
-       Test ``t20``. The children are listed newest first, not in name order.
+       Test ``t20``. The children are listed in name order.
    * - ``uvm_component_utils``, ``type_id::create(name, parent)``
      - Works
      - For components, with ``get_type`` and ``get_object_type``. Test ``t22``.
    * - ``run_test`` and ``+UVM_TESTNAME``
      - Works
-     - Pick the test at run time. Tests ``t0`` to ``t6``, ``t21``.
+     - Pick the test at run time. Tests ``t0`` to ``t6``, ``t21``, ``t31``, ``t32``.
    * - Phases ``build`` to ``final`` over the whole component tree
      - Works
-     - The phases are run one after another over the test and all its children, in the order of
-       standard UVM. Tests ``t21``, ``t23``, ``t24``. A component without a parent is not phased.
-       See :doc:`phasing`.
+     - The phases are run one after another over every component: the test, its children and the
+       components created with ``parent = null``, in the order of standard UVM. Tests ``t21``,
+       ``t23``, ``t24``, ``t28``. See :doc:`phasing`.
    * - Parallel ``run_phase``
      - Works
      - The ``run_phase`` tasks of all components start together and run in parallel. The run phase
@@ -80,15 +81,25 @@ are listed on the :doc:`regression` page.
      - Partial
      - Module-based master and slave DUT, test ``t7``. It ends on the global timeout, and the
        regression records that as the expected result.
-   * - ``uvm_config_db``, ``uvm_root``, factory overrides
+   * - ``uvm_root`` (``uvm_top``)
+     - Partial
+     - ``uvm_root::get``, ``run_test``, ``find``, ``find_all``, ``print_topology`` and
+       ``set_timeout``. Tests ``t28``, ``t30``, ``t33`` to ``t36``, ``t39``. See :doc:`limitations`.
+   * - ``uvm_config_db``, factory overrides
      - Not yet
      - Planned.
    * - Sequences and sequencers
      - Not yet
      - ``uvm_sequence_base`` and ``uvm_sequencer_base`` exist only as placeholders.
-   * - ``uvm_env``, ``uvm_agent``
-     - Not yet
-     - Extend ``uvm_component`` for now. Test ``t23`` builds a test, an env and agents that way.
+   * - ``uvm_env``
+     - Works
+     - Base class for environments, with the standard constructor defaults and type name. Test
+       ``t37``.
+   * - ``uvm_agent``
+     - Partial
+     - ``is_active`` (default ``UVM_ACTIVE``) and ``get_is_active``. ``build_phase`` does not read
+       ``is_active`` from the configuration settings; set it by assignment. Test ``t38``. See
+       :doc:`limitations`.
    * - ``uvm_driver``, ``uvm_monitor``, virtual interfaces
      - Not yet
      - Icarus does not support virtual interfaces today, so a driver or monitor cannot reach DUT

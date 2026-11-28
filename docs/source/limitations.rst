@@ -13,18 +13,25 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
        time.
      - The run phase keeps one total. There is no hierarchy, drain time or callbacks, and the object
        you pass is not recorded. See :doc:`phasing`.
-   * - Every component without a parent is a child of the root component and is phased.
-     - Only the tree under the test (``uvm_test_top``) is phased. A component created with
-       ``parent = null`` anywhere else gets no phases. There is no ``uvm_root``.
-   * - Children are visited and listed in name order.
-     - Children are visited and listed in the order they were created (``get_first_child`` gives the
-       newest).
+   * - The global timeout is 9200 s by default, and ``+UVM_TIMEOUT=<n>`` is in time units.
+     - The default is 1 ms, and ``<n>`` is in milliseconds.
+   * - ``uvm_top.find_all`` returns the matches in a queue.
+     - It adds them, sorted by full name, to an ``ivl_uvm_string_list #(uvm_component)`` that you
+       create, because Icarus has no queue of class handles. ``find`` returns the first match in
+       that order.
+   * - ``uvm_top.top_levels`` lists the top-level components.
+     - Not available. They are the children of ``uvm_top`` (``get_first_child``,
+       ``get_next_child``).
    * - The phases are objects in a phase graph.
      - The nine phases run in a fixed order, with one shared phase object.
    * - ``factory.set_type_override*`` and instance overrides
      - Not yet.
    * - ``uvm_config_db``
      - Not yet.
+   * - ``set_config_int("<agent path>", "is_active", ...)`` makes an agent active or passive
+     - There is no ``set_config_int`` or ``get_config_int``, so code that calls them does not
+       compile. Assign ``is_active`` before the agent's ``build_phase`` runs, for example in the
+       parent's ``build_phase`` right after creating the agent.
    * - Field macros for arrays, queues and associative arrays
      - Not ported yet. ``uvm_field_int``, ``uvm_field_string``, ``uvm_field_enum``,
        ``uvm_field_real`` and ``uvm_field_object`` work.
@@ -35,12 +42,9 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
    * - Virtual interfaces, drivers and monitors
      - Icarus does not support virtual interfaces today, so code that reaches DUT signals through a
        ``virtual`` interface handle does not work. A module-based example is in test ``t7``.
-   * - ``run_test()`` with no test name specified is an error
-     - ``run_test()`` looks for a registered test named ``uvm_test``. Since ``uvm_test`` is abstract and
-       not registered, this ends with the "not found" fatal. Pass a name or define ``UVM_TESTNAME``.
    * - A component created after the build phase is an error
-     - It is not an error. The component gets no ``build_phase``; if its parent is in the tree it takes
-       part in the phases that follow.
+     - It is not an error. The component gets no ``build_phase``; it takes part in the phases that
+       follow.
    * - The factory creates objects only on request
      - The factory also builds one prototype instance of every registered class at time 0 (with
        ``parent = null``).

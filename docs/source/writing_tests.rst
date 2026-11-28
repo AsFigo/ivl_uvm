@@ -3,8 +3,9 @@ Writing Tests
 
 Rules for a test that runs on IVL_UVM today:
 
-* Derive tests from ``uvm_test`` and components from ``uvm_component``. Both are abstract, so you
-  always need your own derived class.
+* Derive tests from ``uvm_test``, environments from ``uvm_env``, agents from ``uvm_agent`` and
+  other components from ``uvm_component``. All of these are abstract, so you always need your own
+  derived class.
 * Use the standard constructor ``new(string name, uvm_component parent)``.
 * Register every test and component with ``uvm_component_utils(<class>)`` inside the class, and
   every object or transaction with ``uvm_object_utils(<class>)`` (or the ``*_begin`` / ``*_end``
@@ -14,8 +15,9 @@ Rules for a test that runs on IVL_UVM today:
   :doc:`getting_started`).
 * Create components and objects with ``<class>::type_id::create``. Create child components in
   ``build_phase`` with ``this`` as the parent; they take part in all the phases that follow.
-* Do not wait forever in a ``run_phase``: the ``run_phase`` tasks run one after another, so a
-  component that never returns holds up the rest. See :doc:`phasing`.
+* The ``run_phase`` tasks of all components run in parallel. Hold the run phase open with
+  ``raise_objection`` and ``drop_objection``; once the objections are dropped, the tasks still
+  running are stopped. See :doc:`phasing`.
 * Do not use the field macros for arrays, queues or associative arrays; they are not ported yet.
 * Write ``this.`` in front of calls to inherited methods inside your methods (see
   :doc:`limitations`).
@@ -28,7 +30,7 @@ A test with a child component
    package my_pkg;
      import ivl_uvm_pkg::*;
 
-     class my_env extends uvm_component;
+     class my_env extends uvm_env;
        `uvm_component_utils(my_env)
 
        function new(string name, uvm_component parent);
@@ -71,8 +73,8 @@ A test with a child component
      end
    endmodule : top
 
-The ``raise_objection`` and ``drop_objection`` calls compile and run, but they do not hold the run
-phase open yet (see :doc:`limitations`).
+The ``raise_objection`` and ``drop_objection`` calls hold the run phase open for the 10 time units
+between them. Raise the objection in the first time step of the run phase (see :doc:`phasing`).
 
 Messages
 --------

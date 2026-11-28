@@ -53,6 +53,8 @@ package ivl_uvm_pkg;
   `include "ivl_uvm_comps.svh"
   `include "base/ivl_uvm_factory.svh"
   `include "base/uvm_registry.svh"
+  // after the registry, which its registration macro needs
+  `include "seq/uvm_sequencer.svh"
   `include "ivl_uvm_mbx.svh"
   `include "ivl_uvm_tlm.svh"
 

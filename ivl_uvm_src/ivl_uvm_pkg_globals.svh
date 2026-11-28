@@ -58,5 +58,13 @@ typedef class uvm_default_factory;
 uvm_factory         factory;
 uvm_default_factory m_ivl_factory;
 
+// Triggered when a driver is done with an item, so a sequencer is free again
+// (Icarus has no wait on a class property); each waiter rechecks its sequencer.
+event m_ivl_uvm_sqr_changed;
+
+// Triggered when an item is put into a sequencer's mailbox to the driver; each
+// waiting driver rechecks its own mailbox.
+event m_ivl_uvm_req_changed;
+
 `endif // IVL_UVM_PKG_GLOBALS_SVH
 `endif // IVL_UVM

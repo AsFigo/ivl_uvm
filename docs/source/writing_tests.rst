@@ -3,9 +3,10 @@ Writing Tests
 
 Rules for a test that runs on IVL_UVM today:
 
-* Derive tests from ``uvm_test``, environments from ``uvm_env``, agents from ``uvm_agent`` and
-  other components from ``uvm_component``. All of these are abstract, so you always need your own
-  derived class.
+* Derive tests from ``uvm_test``, environments from ``uvm_env``, agents from ``uvm_agent``,
+  monitors from ``uvm_monitor``, scoreboards from ``uvm_scoreboard``, subscribers from
+  ``uvm_subscriber`` and other components from ``uvm_component``. All of these are abstract, so
+  you always need your own derived class.
 * Use the standard constructor ``new(string name, uvm_component parent)``.
 * Register every test and component with ``uvm_component_utils(<class>)`` inside the class, and
   every object or transaction with ``uvm_object_utils(<class>)`` (or the ``*_begin`` / ``*_end``

@@ -32,6 +32,12 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
      - There is no ``set_config_int`` or ``get_config_int``, so code that calls them does not
        compile. Assign ``is_active`` before the agent's ``build_phase`` runs, for example in the
        parent's ``build_phase`` right after creating the agent.
+   * - A ``uvm_subscriber`` receives transactions through its ``analysis_export``.
+     - There is no ``analysis_export`` yet, so code that connects it does not compile. Call
+       ``write`` directly.
+   * - ``uvm_subscriber::write`` is ``pure virtual``: a subclass without it does not compile.
+     - Such a subclass compiles. A call to ``write`` then reports ``UVM_ERROR [SUBWRITE]``, because
+       Icarus does not support ``pure virtual`` methods yet.
    * - Field macros for arrays, queues and associative arrays
      - Not ported yet. ``uvm_field_int``, ``uvm_field_string``, ``uvm_field_enum``,
        ``uvm_field_real`` and ``uvm_field_object`` work.

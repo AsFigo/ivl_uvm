@@ -43,6 +43,14 @@
 
 `include "seq/uvm_sequencer_base.svh"
 
+`include "seq/ivl_uvm_seq_item_channel.svh"
+
+`include "seq/ivl_uvm_seq_item_port.svh"
+
+`include "seq/uvm_sequencer_param_base.svh"
+
+`include "comps/uvm_driver.svh"
+
 `include "comps/uvm_subscriber.svh"
 
 `include "comps/uvm_monitor.svh"

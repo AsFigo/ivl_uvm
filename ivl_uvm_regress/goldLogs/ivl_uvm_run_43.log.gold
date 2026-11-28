@@ -1,0 +1,31 @@
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: sqr_test
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test sqr_test...
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 5500 [SQR] PASS  sequencer type name            got='uvm_sequencer'
+UVM_INFO @ 5500 [SQR] PASS  sequencer full name            got='uvm_test_top.sqr'
+UVM_INFO @ 5500 [SQR] PASS  grant times                    got='5 15 25 35 45 '
+UVM_INFO @ 5500 [SQR] PASS  item receive times             got='5 15 25 35 45 '
+UVM_INFO @ 5500 [SQR] PASS  item done times                got='15 25 35 45 55 '
+UVM_INFO @ 5500 [SQR] PASS  transaction ids                got='1 2 3 1 1 '
+UVM_INFO @ 5500 [SQR] PASS  sum of driven values           got=36
+UVM_INFO @ 5500 [SQR] PASS  driver got the sent object     got=5
+UVM_INFO @ 5500 [SQR] PASS  item has its sequence id       got=5
+UVM_INFO @ 5500 [SQR] PASS  item knows its sequencer       got=5
+UVM_INFO @ 5500 [SQR] PASS  sequence ids differ            got=1
+UVM_INFO @ 5500 [SQR] SQR: PASS (11 checks, 0 failed)

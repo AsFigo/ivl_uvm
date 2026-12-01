@@ -127,7 +127,7 @@ task uvm_sequencer::try_next_item(output REQ t);
     n_wait++;
   end
   if (m_req_fifo.is_empty() == 1 && this.m_ivl_uvm_pending_requests() > 0) begin
-    // as in the BCL: a sequence that has the sequencer but sent no item in the
+    // a sequence that has the sequencer but sent no item in the
     // time step would block try_next_item, which is an error; this also ends
     // the wait when the sequence was killed
     this.uvm_report_error("TRY_NEXT_BLOCKED",

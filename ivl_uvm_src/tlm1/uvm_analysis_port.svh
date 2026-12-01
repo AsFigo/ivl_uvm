@@ -132,6 +132,10 @@ class ivl_uvm_tlm_analysis_if #(type T = int) extends uvm_component;
   protected int m_ivl_uvm_kind;
   protected int m_ivl_uvm_min_size;
   protected bit m_ivl_uvm_late;
+  // The imps reached, kept until any connection is made anywhere (g_gen counts them).
+  protected ivl_uvm_tlm_walk #(T) m_ivl_uvm_cache;
+  protected int m_ivl_uvm_cache_gen;
+  protected static int g_ivl_uvm_gen = 0;
 
   // Creates the connection point with the given name below parent.
   extern function new (string name, uvm_component parent);
@@ -147,6 +151,9 @@ class ivl_uvm_tlm_analysis_if #(type T = int) extends uvm_component;
 
   // Sends t to every imp reached, once each.
   extern virtual function void write (T t);
+
+  // Internal: returns the walk of the imps reached, made again after a connection.
+  extern virtual function ivl_uvm_tlm_walk #(T) m_ivl_resolve ();
 
   // Internal: walks the connections and adds the imps found to w.
   extern virtual function void m_ivl_walk (ivl_uvm_tlm_walk #(T) w);
@@ -217,6 +224,7 @@ function void ivl_uvm_tlm_analysis_if::connect (ivl_uvm_tlm_analysis_if #(T) pro
     last.next = n;
   end
   m_ivl_uvm_tail = n;
+  g_ivl_uvm_gen++;
 endfunction : connect
 
 function void ivl_uvm_tlm_analysis_if::m_ivl_walk (ivl_uvm_tlm_walk #(T) w);
@@ -236,10 +244,18 @@ function void ivl_uvm_tlm_analysis_if::m_ivl_walk (ivl_uvm_tlm_walk #(T) w);
   end
 endfunction : m_ivl_walk
 
+function ivl_uvm_tlm_walk #(T) ivl_uvm_tlm_analysis_if::m_ivl_resolve ();
+  if (m_ivl_uvm_cache == null || m_ivl_uvm_cache_gen != g_ivl_uvm_gen) begin
+    m_ivl_uvm_cache = new;
+    this.m_ivl_walk(m_ivl_uvm_cache);
+    m_ivl_uvm_cache_gen = g_ivl_uvm_gen;
+  end
+  return m_ivl_uvm_cache;
+endfunction : m_ivl_resolve
+
 function int ivl_uvm_tlm_analysis_if::size ();
   ivl_uvm_tlm_walk #(T) w;
-  w = new;
-  this.m_ivl_walk(w);
+  w = this.m_ivl_resolve();
   return w.m_n_imps;
 endfunction : size
 
@@ -247,8 +263,7 @@ function void ivl_uvm_tlm_analysis_if::write (T t);
   ivl_uvm_tlm_walk #(T) w;
   ivl_uvm_tlm_conn_node #(T) n;
   ivl_uvm_tlm_analysis_if #(T) p;
-  w = new;
-  this.m_ivl_walk(w);
+  w = this.m_ivl_resolve();
   n = w.m_imps;
   while (n != null) begin
     p = n.provider;

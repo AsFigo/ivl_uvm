@@ -55,7 +55,13 @@ new tests t50/t51.
   count (try_next_item now ends with `TRY_NEXT_BLOCKED` instead of hanging).
 - `item_done` without `get_next_item` completes silently.
 - A test with a FATAL can still print PASSED (pre-existing).
-- A null-parent port is not placed under `uvm_top`.
+
+## Second review round (1.1d), open items from the Opus report
+- A sequence killed (thread disabled) while it holds or waits for the sequencer leaves the pending count and the busy flag set; every later `try_next_item` reports `TRY_NEXT_BLOCKED`. The BCL removes such zombies (`SEQREQZMB`) with the process id; Icarus has no `process` class.
+- Connection errors do not stop the run (the BCL ends with `BUILDERR` after resolve_bindings).
+- Writes made before end_of_elaboration are delivered (the BCL drops them); a port created after build gets no Late Connection check; a subclass that overrides `end_of_elaboration_phase` without `super` loses the minimum-count and late checks.
+- `TRY_NEXT_BLOCKED` is reported on every poll and the item is still delivered; the BCL reports once and then complains about a second call. Described only as "an error" now.
+- The imp list is cached and rebuilt after any connect (100k writes were 3 to 7 times slower without it).
 
 ## Second review round (1.1d)
 Fixed: export to port rejected; imp reached by two paths written once; loop of ports ends; write order

@@ -17,7 +17,17 @@ TLM ports
   ``analysis_export`` of ``uvm_subscriber`` (``t42``, ``t48``).
 * ``uvm_analysis_imp_decl`` has an IVL_UVM version (``t51``). Misuse of a connection (null, itself,
   twice, a second ``connect`` of a pull port, other item types) is an error (``t50``).
-* ``item_done`` with a response now ends with the fatal error only, as in the BCL.
+* ``item_done`` with a response reports one error (the response path is not ported).
+* Second review round, analysis side: an analysis port, export or imp now has a kind. An export cannot
+  connect to a port, and an imp takes no connection (``Connection Error``). A connection made twice is
+  accepted once without a message. A connection made after ``end_of_elaboration`` is a
+  ``Late Connection`` warning and is ignored. An ``uvm_analysis_export`` that reaches no imp is an
+  error at ``end_of_elaboration``. ``write`` walks the connections (a loop of ports ends), reaches each
+  imp once, even through two paths, and goes in the order of the imp full names, as the BCL does.
+  ``size()`` is the number of imps reached. ``uvm_analysis_export::new`` takes a null parent by
+  default (``t50``).
+* ``try_next_item`` waits for a granted sequence for a bounded number of delta cycles and then
+  reports ``TRY_NEXT_BLOCKED`` and returns null, instead of waiting for ever (``t51``).
 * The ports are components, so they show in ``print_topology``; the golden logs of ``t42`` to
   ``t45`` changed only by their lines and object IDs.
 

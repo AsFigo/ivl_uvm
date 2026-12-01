@@ -110,17 +110,29 @@ function void uvm_sequencer::item_done(RSP item = null);
 endfunction : item_done
 
 task uvm_sequencer::try_next_item(output REQ t);
+  int n_wait;
   t = null;
   if (get_next_item_called == 1) begin
     this.uvm_report_error(this.get_full_name(),
       "get_next_item/try_next_item called twice without item_done or get in between", UVM_NONE);
     return;
   end
-  // let the sequences that are ready in this time step ask for the sequencer
-  uvm_wait_for_nba_region();
-  // a sequence that has asked for the sequencer sends its item soon: wait for it
-  while (m_req_fifo.is_empty() == 1 && this.m_ivl_uvm_pending_requests() > 0) begin
-    @(m_ivl_uvm_tlm_mbx_changed);
+  // let the sequences that are ready in this time step get the sequencer and
+  // send their item
+  this.wait_for_sequences();
+  // a sequence that runs without delay needs a few delta cycles to send its item
+  n_wait = 0;
+  while (m_req_fifo.is_empty() == 1 && this.m_ivl_uvm_pending_requests() > 0 && n_wait < 16) begin
+    this.wait_for_sequences();
+    n_wait++;
+  end
+  if (m_req_fifo.is_empty() == 1 && this.m_ivl_uvm_pending_requests() > 0) begin
+    // as in the BCL: a sequence that has the sequencer but sent no item in the
+    // time step would block try_next_item, which is an error; this also ends
+    // the wait when the sequence was killed
+    this.uvm_report_error("TRY_NEXT_BLOCKED",
+      {"try_next_item: a sequence has the sequencer but sent no item in the time step; ",
+       "the driver should call get_next_item instead"}, UVM_NONE);
   end
   if (m_req_fifo.try_peek(t) == 0) begin
     t = null;

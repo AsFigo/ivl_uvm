@@ -71,8 +71,9 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
        ``put_response`` or ``get_response``, and ``response_handler`` is never called.
    * - ``get``, ``peek`` and ``try_next_item`` on ``seq_item_port``
      - Available. ``try_next_item`` first waits until the sequences that are ready in the current
-       time step have run, as ``wait_for_sequences`` does, and waits on for a sequence that has
-       been granted but has not sent its item yet. ``has_do_available`` returns 1 for an item in
+       time step have run, as ``wait_for_sequences`` does, and waits a few delta cycles for a sequence that
+       has been granted but has not sent its item yet; after that it reports ``TRY_NEXT_BLOCKED``
+       and returns null. ``has_do_available`` returns 1 for an item in
        the sequencer or a sequence about to send one; call ``uvm_wait_for_nba_region`` before it
        when a sequence may act in the same time step.
    * - A sequence can be stopped: ``kill``, ``stop_sequences``.

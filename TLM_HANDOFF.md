@@ -44,12 +44,23 @@ new tests t50/t51.
 
 ## Known limits (not fixed)
 - Waiter fairness on one mailbox is undefined (shared event).
-- Analysis `write` is a direct call in connection order (BCL: name order); no thread, no cycle check.
-- No `uvm_tlm_fifo`, `analysis_fifo`, `rsp_port`, `put_response`, `uvm_seq_item_pull_export`,
-  `resolve_bindings`, connection limits. Driver response path not done.
-- `item_done` without `get_next_item` completes silently; no sequence interleaving or arbitration.
+- Message texts of `Connection Error`, `Late Connection` follow the BCL in id and meaning; the exact
+  words may differ (the reviewer could only read summaries of the 1.1d sources).
+- No `uvm_tlm_fifo`, `analysis_fifo`, `rsp_port`, `put_response`, `get_response`,
+  `uvm_seq_item_pull_export`, `get_current_item`, `last_req`, `stop_sequences`; `resolve_bindings` is
+  replaced by a walk at `write`. Driver response path not done (`item_done(rsp)` is one error).
+- The sequencer grants a sequence before the driver asks (the BCL waits for the driver's request).
+  A change was tried and livelocked a zero-delay driver loop (t51), so it is not done.
+- No FIFO arbitration by ticket; a sequence killed while waiting is not removed from the pending
+  count (try_next_item now ends with `TRY_NEXT_BLOCKED` instead of hanging).
+- `item_done` without `get_next_item` completes silently.
 - A test with a FATAL can still print PASSED (pre-existing).
 - A null-parent port is not placed under `uvm_top`.
+
+## Second review round (1.1d)
+Fixed: export to port rejected; imp reached by two paths written once; loop of ports ends; write order
+by full name; export minimum count; late connect; try_next_item bounded; stale subscriber comment.
+`t50` now covers these (golden log re-baselined; all other TLM golds unchanged). 52 tests pass.
 - Parameter type mismatches are caught at run time on `connect`, not at compile time.
 
 ## Follow-up if PR #1908 merges

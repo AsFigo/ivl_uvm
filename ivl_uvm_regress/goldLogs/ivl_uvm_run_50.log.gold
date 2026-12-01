@@ -15,6 +15,10 @@ UVM_INFO @ 0 [IVL_GO2UVM] build_phase
 UVM_INFO @ 0 [IVL_GO2UVM] build_phase
 UVM_INFO @ 0 [IVL_GO2UVM] build_phase
 UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
 UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
 UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
 UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
@@ -32,8 +36,10 @@ UVM_ERROR @ 0 [Connection Error] Cannot connect uvm_test_top.ap to a null provid
 UVM_ERROR @ 0 [Connection Error] Cannot connect uvm_test_top.ap to itself
 UVM_ERROR @ 0 [Connection Error] Cannot connect uvm_test_top.s.analysis_imp: an imp is an end point and takes no connections
 UVM_ERROR @ 0 [Connection Error] Cannot connect exports to ports: uvm_test_top.ex (export) to uvm_test_top.ap (port). Connect the port to the export instead.
+UVM_ERROR @ 0 [Connection Error] Cannot connect uvm_test_top.ap to uvm_test_top.ap_other: the transaction types differ
 UVM_ERROR @ 0 [Connection Error] connection count of 2 exceeds the maximum of 1 for pp
 UVM_ERROR @ 0 [Connection Error] connect of pp was given no provider
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
 UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
 UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
 UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
@@ -49,6 +55,9 @@ UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
 UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
 UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
 UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
 UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
 UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
 UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
@@ -66,7 +75,6 @@ UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
 UVM_WARNING @ 0 [Late Connection] Attempt to connect uvm_test_top.ap (of type uvm_analysis_port) at or after end_of_elaboration phase. The connection is ignored.
 PASS: each imp written once, ex_lone reaches none
 PASS: writes in the order of the full names
-tlm_misuse: 2 passed, 0 failed
 UVM_INFO @ 0 [IVL_GO2UVM] run_phase
 UVM_INFO @ 0 [IVL_GO2UVM] run_phase
 UVM_INFO @ 0 [IVL_GO2UVM] run_phase
@@ -80,3 +88,7 @@ UVM_INFO @ 0 [IVL_GO2UVM] run_phase
 UVM_INFO @ 0 [IVL_GO2UVM] run_phase
 UVM_INFO @ 0 [IVL_GO2UVM] run_phase
 UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_ERROR @ 100 [TRY_NEXT_BLOCKED] try_next_item: a sequence has the sequencer but sent no item in the time step; the driver should call get_next_item instead
+PASS: try_next_item returns null while a sequence is slow
+tlm_misuse: 3 passed, 0 failed

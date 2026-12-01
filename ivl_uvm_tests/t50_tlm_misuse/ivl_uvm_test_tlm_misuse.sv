@@ -25,8 +25,8 @@
 // Misuse of the TLM connections is reported, not ignored: connecting an
 // analysis port to null or to itself, an export to a port, anything to an
 // analysis imp, a second seq_item_port.connect, a provider of other item
-// types, an analysis export that reaches no imp, and a try_next_item that
-// follows a get_next_item without item_done. Each report is an error, so the
+// types, an analysis port of another transaction type, an analysis export that
+// reaches no imp, and a try_next_item that is blocked by a slow sequence. Each report is an error, so the
 // run ends with UVM_ERROR counts (the expected failure in
 // expected_fail.list). A connection made twice is accepted silently, one made
 // after end_of_elaboration is a warning and ignored (as in the BCL). Checks
@@ -71,6 +71,37 @@ package tlm_misuse_test_pkg;
     endfunction
   endclass
 
+  // takes the sequencer and sends its item only after a delay
+  class slow_seq extends uvm_sequence #(my_tr);
+    `uvm_object_utils(slow_seq)
+    function new(string name = "slow_seq");
+      super.new(name);
+    endfunction
+    task body();
+      my_tr t;
+      t = my_tr::type_id::create("t");
+      start_item(t);
+      #5;
+      finish_item(t);
+    endtask
+  endclass
+
+  // runs the slow sequence in parallel with the test (fork/join_none in a class
+  // task stops vvp, so a component does it)
+  class starter extends uvm_component;
+    `uvm_component_utils(starter)
+    uvm_sequencer #(my_tr) target;
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    task run_phase(uvm_phase phase);
+      slow_seq q;
+      q = slow_seq::type_id::create("q");
+      #0;
+      q.start(target);
+    endtask
+  endclass
+
   class tst extends uvm_test;
     `uvm_component_utils(tst)
     uvm_analysis_port #(my_tr) ap;
@@ -79,9 +110,11 @@ package tlm_misuse_test_pkg;
     uvm_sequencer #(other_tr) sq_other;
     uvm_seq_item_pull_port #(my_tr, my_tr) pp;
     uvm_analysis_port #(my_tr) ap2;
+    uvm_analysis_port #(other_tr) ap_other;
     uvm_analysis_export #(my_tr) ex;
     uvm_analysis_export #(my_tr) ex_lone;
     sub s2;
+    starter st;
 
     function new(string name, uvm_component parent);
       super.new(name, parent);
@@ -95,6 +128,8 @@ package tlm_misuse_test_pkg;
       sq_other = uvm_sequencer #(other_tr)::type_id::create("sq_other", this);
       pp = new("pp", this);
       ap2 = new("ap2", this);
+      ap_other = new("ap_other", this);
+      st = starter::type_id::create("st", this);
       ex = new("ex", this);
       ex_lone = new("ex_lone", this);
       s2 = sub::type_id::create("a0", this);
@@ -106,6 +141,7 @@ package tlm_misuse_test_pkg;
       sub sh;
       sub sh2;
       sqh = sq; sh = s; sh2 = s2;
+      st.target = sqh;
       ap.connect(sh.analysis_export);
       ap.connect(null);                     // error 1
       ap.connect(ap);                       // error 2
@@ -117,14 +153,16 @@ package tlm_misuse_test_pkg;
       ap.connect(ap2);                      // a loop of ports
       ap2.connect(ap);
       ap2.connect(sh2.analysis_export);     // a0 sorts before s
+      ap.connect(ap_other);                 // error 5 (other transaction type)
       pp.connect(sqh.seq_item_export);
-      pp.connect(sqh.seq_item_export);      // error 5 (second connect)
-      pp.connect(null);                     // error 6
-      // ex_lone reaches no imp: error 7 at end_of_elaboration
+      pp.connect(sqh.seq_item_export);      // error 6 (second connect)
+      pp.connect(null);                     // error 7
+      // ex_lone reaches no imp: error 8 at end_of_elaboration
     endfunction
 
     task run_phase(uvm_phase phase);
       my_tr t;
+      my_tr t2;
       uvm_sequencer #(other_tr) sqoh;
       sub sh2;
       phase.raise_objection(this);
@@ -139,6 +177,13 @@ package tlm_misuse_test_pkg;
       if (first_tag == "a0")
         begin n_pass++; $display("PASS: writes in the order of the full names"); end
       else begin n_fail++; $display("FAIL: first write went to %s", first_tag); end
+      // a sequence has the sequencer but sends its item 5 ns later: the driver's
+      // try_next_item reports TRY_NEXT_BLOCKED (error 9) and returns null
+      #1;
+      pp.try_next_item(t2);
+      if (t2 == null) begin n_pass++; $display("PASS: try_next_item returns null while a sequence is slow"); end
+      else begin n_fail++; $display("FAIL: try_next_item returned an item"); end
+      #10;
       begin
         uvm_seq_item_pull_port #(other_tr, other_tr) pp2;
         pp2 = new("pp2", this);

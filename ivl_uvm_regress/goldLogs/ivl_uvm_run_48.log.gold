@@ -1,0 +1,90 @@
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: ap_test
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test ap_test...
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
+--------------------------------------------------
+Name              Type                 Size  Value
+--------------------------------------------------
+uvm_test_top      ap_test              -     @8   
+  exp             uvm_analysis_export  -     @20  
+  mon             my_monitor           -     @11  
+    ap            uvm_analysis_port    -     @12  
+    lonely_ap     uvm_analysis_port    -     @13  
+  sub_a           my_sub               -     @14  
+    analysis_imp  uvm_analysis_imp     -     @15  
+  sub_b           my_sub               -     @16  
+    analysis_imp  uvm_analysis_imp     -     @17  
+  sub_c           my_sub               -     @18  
+    analysis_imp  uvm_analysis_imp     -     @19  
+--------------------------------------------------
+
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 2000 [ANA] PASS  delivery order                 got='A1 B1 C1 A2 B2 C2 A3 B3 C3 '
+UVM_INFO @ 2000 [ANA] PASS  subscriber A                   got='1 2 3 '
+UVM_INFO @ 2000 [ANA] PASS  subscriber B                   got='1 2 3 '
+UVM_INFO @ 2000 [ANA] PASS  subscriber C through the export got='1 2 3 '
+UVM_INFO @ 2000 [ANA] PASS  every copy is the sent object  got=9
+UVM_INFO @ 2000 [ANA] PASS  connections of the port        got=3
+UVM_INFO @ 2000 [ANA] PASS  connections of the idle port   got=0
+UVM_INFO @ 2000 [ANA] PASS  port type name                 got='uvm_analysis_port'
+UVM_INFO @ 2000 [ANA] PASS  port full name                 got='uvm_test_top.mon.ap'
+UVM_INFO @ 2000 [ANA] PASS  imp type name                  got='uvm_analysis_imp'
+UVM_INFO @ 2000 [ANA] PASS  imp full name                  got='uvm_test_top.sub_a.analysis_imp'
+UVM_INFO @ 2000 [ANA] PASS  export type name               got='uvm_analysis_export'
+UVM_INFO @ 2000 [ANA] PASS  export full name               got='uvm_test_top.exp'
+UVM_INFO @ 2000 [ANA] ANA: PASS (13 checks, 0 failed)

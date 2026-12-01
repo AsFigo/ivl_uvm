@@ -42,7 +42,7 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
   `uvm_component_param_utils(this_type)
 
   // What a driver's seq_item_port connects to.
-  ivl_uvm_seq_item_channel #(REQ, RSP) seq_item_export;
+  uvm_seq_item_pull_imp #(REQ, RSP, this_type) seq_item_export;
 
   // Creates the sequencer with the given name below parent.
   extern function new (string name, uvm_component parent=null);
@@ -55,6 +55,12 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
 
   // Tells the sequencer that the driver is done with the item.
   extern virtual function void item_done     (RSP item = null);
+
+  // Returns the next item, or null when there is none; does not block.
+  extern virtual task          try_next_item (output REQ t);
+
+  // Returns 1 when there is an item for the driver.
+  extern virtual function bit  has_do_available ();
 
   // Blocks until there is an item, returns it and calls item_done.
   extern task                  get           (output REQ t);
@@ -71,7 +77,7 @@ endclass : uvm_sequencer
 
 function uvm_sequencer::new (string name, uvm_component parent=null);
   super.new(name, parent);
-  seq_item_export = this.m_req_fifo;
+  seq_item_export = new("seq_item_export", this);
 endfunction : new
 
 function string uvm_sequencer::get_type_name();
@@ -99,6 +105,25 @@ function void uvm_sequencer::item_done(RSP item = null);
     this.m_ivl_uvm_response_error();
   end
 endfunction : item_done
+
+task uvm_sequencer::try_next_item(output REQ t);
+  if (get_next_item_called == 1) begin
+    this.uvm_report_error(this.get_full_name(),
+      "Try_next_item called twice without item_done or get in between", UVM_NONE);
+  end
+  // let the sequences that are ready in this time step put their item first
+  uvm_wait_for_nba_region();
+  if (m_req_fifo.try_peek(t) == 0) begin
+    t = null;
+    return;
+  end
+  sequence_item_requested = 1;
+  get_next_item_called = 1;
+endtask : try_next_item
+
+function bit uvm_sequencer::has_do_available();
+  return (m_req_fifo.is_empty() == 0);
+endfunction : has_do_available
 
 task uvm_sequencer::get(output REQ t);
   sequence_item_requested = 1;

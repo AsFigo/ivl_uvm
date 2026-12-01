@@ -36,9 +36,9 @@ class uvm_driver #(type REQ=uvm_sequence_item,
                    type RSP=REQ) extends uvm_component;
 
   // Connect this to a sequencer's seq_item_export.
-  ivl_uvm_seq_item_port #(REQ, RSP) seq_item_port;
+  uvm_seq_item_pull_port #(REQ, RSP) seq_item_port;
 
-  ivl_uvm_seq_item_port #(REQ, RSP) seq_item_prod_if; // alias
+  uvm_seq_item_pull_port #(REQ, RSP) seq_item_prod_if; // alias
 
   REQ req;
   RSP rsp;

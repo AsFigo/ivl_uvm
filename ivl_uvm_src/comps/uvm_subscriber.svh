@@ -37,6 +37,9 @@
 virtual class uvm_subscriber #(type T=int) extends uvm_component;
   typedef uvm_subscriber #(T) this_type;
 
+  // Connect an analysis port to this export to receive its values in write.
+  uvm_analysis_imp #(T, this_type) analysis_export;
+
   // Creates the subscriber with the given name below parent.
   extern function new (string name,
                        uvm_component parent);
@@ -48,6 +51,7 @@ endclass : uvm_subscriber
 function uvm_subscriber::new (string name,
                               uvm_component parent);
   super.new (name, parent);
+  analysis_export = new("analysis_imp", this);
 endfunction : new
 
 function void uvm_subscriber::write (T t);

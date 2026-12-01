@@ -1,6 +1,23 @@
 Changelog
 =========
 
+2026-12
+-------
+
+TLM ports (branch ``tlm_mbx``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* ``ivl_uvm_tlm_mbx #(T)``, a typed first-in first-out mailbox that waits on an event, with an
+  optional bound (``t46``). It replaces the ``ivl_uvm_seq_item_channel`` class, which is removed.
+* ``uvm_seq_item_pull_port`` and ``uvm_seq_item_pull_imp`` take the place of the stand-in port: a
+  driver now also has ``try_next_item``, ``get``, ``peek`` and ``has_do_available``
+  (``t43`` to ``t45``, ``t47``, ``t49``). ``ivl_uvm_seq_item_port`` stays as a subclass of the
+  new port.
+* ``uvm_analysis_port``, ``uvm_analysis_export`` and ``uvm_analysis_imp``, and the
+  ``analysis_export`` of ``uvm_subscriber`` (``t42``, ``t48``).
+* The ports are components, so they show in ``print_topology``; the golden logs of ``t42`` to
+  ``t45`` changed only by their lines and object IDs.
+
 2026-11
 -------
 

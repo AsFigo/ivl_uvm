@@ -33,15 +33,26 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
        compile. Assign ``is_active`` before the agent's ``build_phase`` runs, for example in the
        parent's ``build_phase`` right after creating the agent.
    * - A ``uvm_subscriber`` receives transactions through its ``analysis_export``.
-     - There is no ``analysis_export`` yet, so code that connects it does not compile. Call
-       ``write`` directly.
+     - It does: connect an analysis port, or an analysis export that leads to it, with ``connect``.
+       The export is a ``uvm_analysis_imp`` named ``analysis_imp``.
+   * - Ports and exports are resolved at the end of elaboration. A port may connect to the export
+       of a child, within a minimum and maximum number of connections.
+     - ``connect`` stores the provider at once and nothing is checked later. A port connects to an
+       imp, or to an export that is connected to an imp. There is no ``resolve_bindings``, no
+       connection limit and no ``uvm_seq_item_pull_export``.
+   * - Analysis ``write`` reaches every connection, and the other TLM 1 ports (``put``, ``get``,
+       ``peek``, ``transport``) and ``uvm_tlm_fifo`` exist.
+     - Only the analysis ports and the sequencer-driver ports are ported. ``ivl_uvm_tlm_mbx #(T)``
+       is the FIFO the sequencer uses. When several processes wait for one mailbox, which of them
+       is served first is not defined.
    * - ``uvm_subscriber::write`` is ``pure virtual``: a subclass without it does not compile.
      - Such a subclass compiles. A call to ``write`` then reports ``UVM_ERROR [SUBWRITE]``, because
        Icarus does not support ``pure virtual`` methods yet.
    * - ``seq_item_port`` and ``seq_item_export`` are TLM ports.
-     - A one-item mailbox stands in for them. The port offers only ``connect``, ``get_next_item``
-       and ``item_done``; neither end appears in ``print_topology``. Using a port that is not
-       connected is a fatal error (``NOCONN``).
+     - They are a ``uvm_seq_item_pull_port`` and a ``uvm_seq_item_pull_imp``, and both show in
+       ``print_topology``. The sequencer holds one request at a time in a one-entry mailbox. Using a
+       port that is not connected is a fatal error (``NOCONN``). The port offers no
+       ``put_response``.
    * - The sequencer arbitrates between sequences, with priorities, ``lock`` and ``grab``.
      - One item is handled at a time, and the order in which waiting sequences are served is not
        defined. Priorities and ``set_arbitration`` are stored but have no effect, ``lock_request``
@@ -51,8 +62,10 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
      - Not yet. ``item_done`` with a response reports an error. There is no ``rsp_port``,
        ``put_response`` or ``get_response``, and ``response_handler`` is never called.
    * - ``get``, ``peek`` and ``try_next_item`` on ``seq_item_port``
-     - ``get`` and ``peek`` can be called on the sequencer, not through the port. There is no
-       ``try_next_item``.
+     - Available. ``try_next_item`` first waits until the sequences that are ready in the current
+       time step have run, as ``wait_for_sequences`` does. ``has_do_available`` only looks at the
+       sequencer, so call ``uvm_wait_for_nba_region`` before it when a sequence may act in the same
+       time step.
    * - A sequence can be stopped: ``kill``, ``stop_sequences``.
      - Not yet, because Icarus has no ``process`` class.
    * - Starting a sequence on a phase: ``starting_phase`` and ``default_sequence``

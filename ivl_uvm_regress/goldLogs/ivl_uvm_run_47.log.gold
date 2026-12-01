@@ -1,0 +1,50 @@
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: pull_test
+UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test pull_test...
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] build_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
+--------------------------------------------------------
+Name                 Type                    Size  Value
+--------------------------------------------------------
+uvm_test_top         pull_test               -     @6   
+  drv                my_driver               -     @11  
+    seq_item_port    uvm_seq_item_pull_port  -     @12  
+  sqr                uvm_sequencer           -     @9   
+    seq_item_export  uvm_seq_item_pull_imp   -     @10  
+--------------------------------------------------------
+
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 3700 [PULL] PASS  idle driver                    got='avail=0 try=null'
+UVM_INFO @ 3700 [PULL] PASS  get_next_item                  got='val=1 at 20'
+UVM_INFO @ 3700 [PULL] PASS  peek then get                  got='peek=2 same=1 get=2 same=1'
+UVM_INFO @ 3700 [PULL] PASS  try_next_item polled           got='val=3 after 7 empty polls at 27'
+UVM_INFO @ 3700 [PULL] PASS  has_do_available polled        got='val=4 after 5 polls at 32'
+UVM_INFO @ 3700 [PULL] PASS  port type name                 got='uvm_seq_item_pull_port'
+UVM_INFO @ 3700 [PULL] PASS  port full name                 got='uvm_test_top.drv.seq_item_port'
+UVM_INFO @ 3700 [PULL] PASS  export type name               got='uvm_seq_item_pull_imp'
+UVM_INFO @ 3700 [PULL] PASS  export full name               got='uvm_test_top.sqr.seq_item_export'
+UVM_INFO @ 3700 [PULL] PULL: PASS (9 checks, 0 failed)

@@ -20,6 +20,170 @@
 //   permissions and limitations under the License.
 //----------------------------------------------------------------------
 
+//
+// Modified from Accellera UVM 1.1d for Icarus Verilog (IVL_UVM).
+// Copyright (c) 2026 AsFigo (https://www.asfigo.com)
+// Authors: Srinivasan Venkataramanan, Ajeetha Kumari Venkatesan
+// SPDX-License-Identifier: Apache-2.0
+
+`ifdef IVL_UVM
+`ifndef IVL_UVM_ANALYSIS_PORT_SVH
+`define IVL_UVM_ANALYSIS_PORT_SVH
+
+typedef class ivl_uvm_tlm_analysis_if;
+
+// One connection of an analysis port or export. T has no default type on
+// purpose: a default would make Icarus elaborate a default specialization.
+class ivl_uvm_tlm_conn_node #(type T);
+  ivl_uvm_tlm_analysis_if #(T) provider;
+  ivl_uvm_tlm_conn_node #(T) next;
+endclass : ivl_uvm_tlm_conn_node
+
+// What an analysis port, export or imp has in common: write sends a value on.
+// The port and the export send it to every connection, in the order they were
+// made, by calling write directly (the BCL does the same; there is no mailbox
+// or thread). The imp ends the chain by calling write of its component. It is
+// a component so the ports show up in print_topology.
+class ivl_uvm_tlm_analysis_if #(type T = int) extends uvm_component;
+  protected ivl_uvm_tlm_conn_node #(T) m_ivl_uvm_head;
+  protected ivl_uvm_tlm_conn_node #(T) m_ivl_uvm_tail;
+  protected int m_ivl_uvm_size;
+
+  // Creates the connection point with the given name below parent.
+  extern function new (string name, uvm_component parent);
+
+  // Adds provider to the connections; a second connect adds another one.
+  extern virtual function void connect (ivl_uvm_tlm_analysis_if #(T) provider);
+
+  // Returns the number of connections.
+  extern virtual function int size ();
+
+  // Sends t to every connection.
+  extern virtual function void write (T t);
+endclass : ivl_uvm_tlm_analysis_if
+
+function ivl_uvm_tlm_analysis_if::new (string name, uvm_component parent);
+  super.new(name, parent);
+  m_ivl_uvm_head = null;
+  m_ivl_uvm_tail = null;
+  m_ivl_uvm_size = 0;
+endfunction : new
+
+function void ivl_uvm_tlm_analysis_if::connect (ivl_uvm_tlm_analysis_if #(T) provider);
+  ivl_uvm_tlm_conn_node #(T) n;
+  ivl_uvm_tlm_conn_node #(T) last;
+  if (provider == null) begin
+    this.uvm_report_fatal("NTCONN",
+      {"connect of ", this.get_name(), " was given no provider"}, UVM_NONE);
+  end
+  n = new;
+  n.provider = provider;
+  n.next = null;
+  // a member of a class-handle property is not supported: use a local
+  last = m_ivl_uvm_tail;
+  if (last == null) begin
+    m_ivl_uvm_head = n;
+  end
+  else begin
+    last.next = n;
+  end
+  m_ivl_uvm_tail = n;
+  m_ivl_uvm_size++;
+endfunction : connect
+
+function int ivl_uvm_tlm_analysis_if::size ();
+  return m_ivl_uvm_size;
+endfunction : size
+
+function void ivl_uvm_tlm_analysis_if::write (T t);
+  ivl_uvm_tlm_conn_node #(T) n;
+  ivl_uvm_tlm_analysis_if #(T) p;
+  n = m_ivl_uvm_head;
+  while (n != null) begin
+    p = n.provider;
+    p.write(t);
+    n = n.next;
+  end
+endfunction : write
+
+// Broadcasts a value to every connected export or imp. With no connection,
+// write does nothing.
+class uvm_analysis_port #(type T = int) extends ivl_uvm_tlm_analysis_if #(T);
+
+  // Creates the port called name in the component parent.
+  extern function new (string name, uvm_component parent);
+
+  // Returns the type name of this class.
+  extern virtual function string get_type_name ();
+endclass : uvm_analysis_port
+
+function uvm_analysis_port::new (string name, uvm_component parent);
+  super.new(name, parent);
+endfunction : new
+
+function string uvm_analysis_port::get_type_name ();
+  return "uvm_analysis_port";
+endfunction : get_type_name
+
+// Passes a value on to every connected export or imp. Used to forward a
+// port's value up or down the hierarchy.
+class uvm_analysis_export #(type T = int) extends ivl_uvm_tlm_analysis_if #(T);
+
+  // Creates the export called name in the component parent.
+  extern function new (string name, uvm_component parent);
+
+  // Returns the type name of this class.
+  extern virtual function string get_type_name ();
+endclass : uvm_analysis_export
+
+function uvm_analysis_export::new (string name, uvm_component parent);
+  super.new(name, parent);
+endfunction : new
+
+function string uvm_analysis_export::get_type_name ();
+  return "uvm_analysis_export";
+endfunction : get_type_name
+
+// Ends a chain of connections: write calls the write method of the component
+// imp. IMP has no default type on purpose, as for uvm_seq_item_pull_imp.
+class uvm_analysis_imp #(type T = int, type IMP) extends ivl_uvm_tlm_analysis_if #(T);
+  protected IMP m_ivl_uvm_imp;
+
+  // Creates the imp called name; imp is the component that implements write.
+  extern function new (string name, IMP imp);
+
+  // Returns the type name of this class.
+  extern virtual function string get_type_name ();
+
+  // An imp is an end point and takes no connections.
+  extern virtual function void connect (ivl_uvm_tlm_analysis_if #(T) provider);
+
+  // Calls write of the component.
+  extern virtual function void write (T t);
+endclass : uvm_analysis_imp
+
+function uvm_analysis_imp::new (string name, IMP imp);
+  super.new(name, imp);
+  m_ivl_uvm_imp = imp;
+endfunction : new
+
+function string uvm_analysis_imp::get_type_name ();
+  return "uvm_analysis_imp";
+endfunction : get_type_name
+
+function void uvm_analysis_imp::connect (ivl_uvm_tlm_analysis_if #(T) provider);
+  this.uvm_report_error("ANAIMPCONN",
+    {this.get_name(), " is an imp and cannot be connected to anything"}, UVM_NONE);
+endfunction : connect
+
+function void uvm_analysis_imp::write (T t);
+  m_ivl_uvm_imp.write(t);
+endfunction : write
+
+`endif // IVL_UVM_ANALYSIS_PORT_SVH
+
+`else
+
 
 //------------------------------------------------------------------------------
 // Title: Analysis Ports
@@ -152,4 +316,4 @@ class uvm_analysis_export #(type T=int)
 
 endclass
 
-
+`endif // IVL_UVM

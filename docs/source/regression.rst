@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw45``.
+``make vw0`` to ``make vw49``.
 
 .. list-table::
    :header-rows: 1
@@ -165,6 +165,22 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t45_sequence_methods``
      - The sequence hooks with a parent and a child sequence, state and priority, ``create_item``,
        ``execute_item``, ``get`` and ``peek`` on a sequencer, and the ``get_next_item`` flags.
+   * - ``vw46``
+     - ``t46_tlm_mbx``
+     - ``ivl_uvm_tlm_mbx``: order, bound, the ``try_`` calls, a ``get`` that waits for a ``put``, a
+       ``put`` that waits for a ``get`` and two waiting getters.
+   * - ``vw47``
+     - ``t47_seq_item_pull_port``
+     - A driver uses every call of ``seq_item_port``: ``get_next_item``, ``peek``, ``get``,
+       ``try_next_item`` and ``has_do_available``. The topology shows the port and the export.
+   * - ``vw48``
+     - ``t48_analysis_port``
+     - A monitor's analysis port reaches two subscribers and a third one through an analysis export,
+       in connection order, with the same object. A port with no connection does nothing.
+   * - ``vw49``
+     - ``t49_pull_port_noconn``
+     - A driver asks an unconnected ``seq_item_port`` for an item. Ends with the ``NOCONN`` fatal
+       error on purpose.
 
 Golden logs
 -----------

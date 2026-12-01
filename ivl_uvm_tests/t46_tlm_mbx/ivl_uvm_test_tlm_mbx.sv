@@ -28,9 +28,9 @@
 // Checks ivl_uvm_tlm_mbx, the typed mailbox behind the TLM ports: first in,
 // first out order for an int and for a class payload, the bound, the try_
 // calls on an empty and on a full mailbox, a get that waits for a put, a put
-// that waits for a get, and two getters that wait for the same mailbox (they
-// are served in the order they started waiting). Prints PASS or FAIL per
-// check and a final summary line.
+// that waits for a get, and two getters that wait for the same mailbox (each
+// gets one entry; which of them is served first is not defined). Prints PASS
+// or FAIL per check and a final summary line.
 package tlm_mbx_test_pkg;
   import ivl_uvm_pkg::*;
 

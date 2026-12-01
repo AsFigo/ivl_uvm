@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw49``.
+``make vw0`` to ``make vw51``.
 
 .. list-table::
    :header-rows: 1
@@ -181,6 +181,15 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t49_pull_port_noconn``
      - A driver asks an unconnected ``seq_item_port`` for an item. Ends with the ``NOCONN`` fatal
        error on purpose.
+   * - ``vw50``
+     - ``t50_tlm_misuse``
+     - Connecting an analysis port to null, to itself or twice to the same provider, connecting
+       anything to an imp, a second ``seq_item_port.connect`` and a null provider are each reported
+       as an error. Ends with errors on purpose.
+   * - ``vw51``
+     - ``t51_try_next_item_b2b``
+     - A driver that polls with ``try_next_item`` finds five items sent back to back without an idle
+       poll. ``uvm_analysis_imp_decl`` gives a scoreboard two write functions.
 
 Golden logs
 -----------

@@ -93,6 +93,7 @@ function void uvm_sequencer_param_base::send_request(uvm_sequence_base sequence_
   if (m_req_fifo.try_put(param_t) != 1) begin
     this.uvm_report_fatal(this.get_full_name(), "Concurrent calls to get_next_item() not supported. Consider using a semaphore to ensure that concurrent processes take turns in the driver", UVM_NONE);
   end
+  this.m_ivl_uvm_request_sent();
   m_num_reqs_sent++;
 endfunction : send_request
 

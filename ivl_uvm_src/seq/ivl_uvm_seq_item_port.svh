@@ -35,11 +35,18 @@ class ivl_uvm_seq_item_port #(type REQ = uvm_sequence_item,
   // Creates the unconnected port called name in the component parent.
   extern function new (string name,
                        uvm_component parent);
+
+  // Returns the type name of this class.
+  extern virtual function string get_type_name ();
 endclass : ivl_uvm_seq_item_port
 
 function ivl_uvm_seq_item_port::new (string name,
                                      uvm_component parent);
   super.new(name, parent);
 endfunction : new
+
+function string ivl_uvm_seq_item_port::get_type_name ();
+  return "ivl_uvm_seq_item_port";
+endfunction : get_type_name
 
 `endif // IVL_UVM_SEQ_ITEM_PORT_SVH

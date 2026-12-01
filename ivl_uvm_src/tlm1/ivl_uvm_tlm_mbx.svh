@@ -50,7 +50,8 @@ class ivl_uvm_tlm_mbx #(type T);
   protected int m_ivl_uvm_size;
   protected int m_ivl_uvm_bound;
 
-  // Creates an empty mailbox that holds at most bound entries (0: no limit).
+  // Creates an empty mailbox that holds at most bound entries (0 or less: no
+  // limit).
   extern function new (int bound = 0);
 
   // Returns the number of entries held.
@@ -88,7 +89,7 @@ function ivl_uvm_tlm_mbx::new (int bound = 0);
   m_ivl_uvm_head = null;
   m_ivl_uvm_tail = null;
   m_ivl_uvm_size = 0;
-  m_ivl_uvm_bound = bound;
+  m_ivl_uvm_bound = (bound > 0) ? bound : 0;
 endfunction : new
 
 function int ivl_uvm_tlm_mbx::num ();

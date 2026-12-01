@@ -62,9 +62,5 @@ uvm_default_factory m_ivl_factory;
 // (Icarus has no wait on a class property); each waiter rechecks its sequencer.
 event m_ivl_uvm_sqr_changed;
 
-// Triggered when an item is put into a sequencer's mailbox to the driver; each
-// waiting driver rechecks its own mailbox.
-event m_ivl_uvm_req_changed;
-
 `endif // IVL_UVM_PKG_GLOBALS_SVH
 `endif // IVL_UVM

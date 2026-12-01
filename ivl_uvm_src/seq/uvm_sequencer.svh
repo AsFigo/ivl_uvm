@@ -34,9 +34,11 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
                                    extends uvm_sequencer_param_base #(REQ, RSP);
   typedef uvm_sequencer #( REQ , RSP) this_type;
 
-  // Set from get_next_item, get or peek until item_done.
+  // Set from get_next_item, try_next_item (when it returns an item), get or
+  // peek until item_done.
   bit sequence_item_requested;
-  // Set from get_next_item until item_done.
+  // Set from get_next_item, or from try_next_item when it returns an item,
+  // until item_done.
   bit get_next_item_called;
 
   `uvm_component_param_utils(this_type)
@@ -56,10 +58,14 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
   // Tells the sequencer that the driver is done with the item.
   extern virtual function void item_done     (RSP item = null);
 
-  // Returns the next item, or null when there is none; does not block.
+  // Returns the next item, or null when no sequence has one for the driver.
+  // It waits for the sequences that have asked for the sequencer in this time
+  // step to send their item, and does not wait for anything else.
   extern virtual task          try_next_item (output REQ t);
 
-  // Returns 1 when there is an item for the driver.
+  // Returns 1 when a sequence has an item for the driver, or has asked for the
+  // sequencer and has not sent its item yet. It only looks, so call
+  // uvm_wait_for_nba_region first when a sequence may act in this time step.
   extern virtual function bit  has_do_available ();
 
   // Blocks until there is an item, returns it and calls item_done.
@@ -70,9 +76,6 @@ class uvm_sequencer #(type REQ=uvm_sequence_item, RSP=REQ)
 
   // Called when a driver asks for an item through seq_item_export.
   extern virtual function void m_ivl_uvm_request_item();
-
-  // Called when a driver calls item_done through seq_item_export.
-  extern virtual function void m_ivl_uvm_driver_item_done();
 endclass : uvm_sequencer
 
 function uvm_sequencer::new (string name, uvm_component parent=null);
@@ -107,12 +110,18 @@ function void uvm_sequencer::item_done(RSP item = null);
 endfunction : item_done
 
 task uvm_sequencer::try_next_item(output REQ t);
+  t = null;
   if (get_next_item_called == 1) begin
     this.uvm_report_error(this.get_full_name(),
-      "Try_next_item called twice without item_done or get in between", UVM_NONE);
+      "get_next_item/try_next_item called twice without item_done or get in between", UVM_NONE);
+    return;
   end
-  // let the sequences that are ready in this time step put their item first
+  // let the sequences that are ready in this time step ask for the sequencer
   uvm_wait_for_nba_region();
+  // a sequence that has asked for the sequencer sends its item soon: wait for it
+  while (m_req_fifo.is_empty() == 1 && this.m_ivl_uvm_pending_requests() > 0) begin
+    @(m_ivl_uvm_tlm_mbx_changed);
+  end
   if (m_req_fifo.try_peek(t) == 0) begin
     t = null;
     return;
@@ -122,7 +131,10 @@ task uvm_sequencer::try_next_item(output REQ t);
 endtask : try_next_item
 
 function bit uvm_sequencer::has_do_available();
-  return (m_req_fifo.is_empty() == 0);
+  if (get_next_item_called == 0 && m_req_fifo.is_empty() == 0) begin
+    return 1;
+  end
+  return (this.m_ivl_uvm_pending_requests() > 0);
 endfunction : has_do_available
 
 task uvm_sequencer::get(output REQ t);
@@ -145,9 +157,6 @@ function void uvm_sequencer::m_ivl_uvm_request_item();
   get_next_item_called = 1;
 endfunction : m_ivl_uvm_request_item
 
-function void uvm_sequencer::m_ivl_uvm_driver_item_done();
-  this.item_done();
-endfunction : m_ivl_uvm_driver_item_done
 
 typedef uvm_sequencer #(uvm_sequence_item) uvm_virtual_sequencer;
 

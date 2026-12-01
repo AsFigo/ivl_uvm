@@ -41,9 +41,10 @@ endclass : ivl_uvm_tlm_conn_node
 
 // What an analysis port, export or imp has in common: write sends a value on.
 // The port and the export send it to every connection, in the order they were
-// made, by calling write directly (the BCL does the same; there is no mailbox
-// or thread). The imp ends the chain by calling write of its component. It is
-// a component so the ports show up in print_topology.
+// made, by calling write directly, as the BCL does (the BCL calls them in the
+// order of their full names; there is no mailbox or thread here). The imp ends
+// the chain by calling write of its component. It is a component so the ports
+// show up in print_topology.
 class ivl_uvm_tlm_analysis_if #(type T = int) extends uvm_component;
   protected ivl_uvm_tlm_conn_node #(T) m_ivl_uvm_head;
   protected ivl_uvm_tlm_conn_node #(T) m_ivl_uvm_tail;
@@ -52,7 +53,9 @@ class ivl_uvm_tlm_analysis_if #(type T = int) extends uvm_component;
   // Creates the connection point with the given name below parent.
   extern function new (string name, uvm_component parent);
 
-  // Adds provider to the connections; a second connect adds another one.
+  // Adds provider to the connections. Connecting to null, to itself or to a
+  // provider that is already connected is an error, and so is a provider for
+  // another transaction type.
   extern virtual function void connect (ivl_uvm_tlm_analysis_if #(T) provider);
 
   // Returns the number of connections.
@@ -72,9 +75,35 @@ endfunction : new
 function void ivl_uvm_tlm_analysis_if::connect (ivl_uvm_tlm_analysis_if #(T) provider);
   ivl_uvm_tlm_conn_node #(T) n;
   ivl_uvm_tlm_conn_node #(T) last;
+  ivl_uvm_tlm_analysis_if #(T) known;
+  ivl_uvm_tlm_analysis_if #(T) checked;
   if (provider == null) begin
-    this.uvm_report_fatal("NTCONN",
+    this.uvm_report_error("Connection Error",
       {"connect of ", this.get_name(), " was given no provider"}, UVM_NONE);
+    return;
+  end
+  if (provider == this) begin
+    this.uvm_report_error("Connection Error",
+      {this.get_name(), " cannot be connected to itself"}, UVM_NONE);
+    return;
+  end
+  // Icarus does not check the type parameters of an actual argument, so a
+  // provider for another transaction type is caught here
+  if ($cast(checked, provider) == 0) begin
+    this.uvm_report_error("Connection Error",
+      {this.get_name(), " cannot connect to ", provider.get_full_name(),
+       ": the transaction types differ"}, UVM_NONE);
+    return;
+  end
+  n = m_ivl_uvm_head;
+  while (n != null) begin
+    known = n.provider;
+    if (known == provider) begin
+      this.uvm_report_error("Connection Error",
+        {this.get_name(), " is already connected to ", provider.get_full_name()}, UVM_NONE);
+      return;
+    end
+    n = n.next;
   end
   n = new;
   n.provider = provider;

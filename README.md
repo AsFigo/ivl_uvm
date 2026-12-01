@@ -8,11 +8,11 @@ It is a growing subset of UVM, not a full implementation. Icarus's SystemVerilog
 
 * Messaging: `uvm_info`, `uvm_warning`, `uvm_error`, `uvm_fatal`, verbosity control and the final summary
 * Command line options: `+UVM_VERBOSITY`, `+UVM_TIMEOUT`, `+UVM_MAX_QUIT_COUNT`, `+UVM_TESTNAME`
-* `uvm_component`, `uvm_test`, `uvm_env`, `uvm_agent` (set `is_active` by assignment), `uvm_monitor`, `uvm_scoreboard` and `uvm_subscriber` (no `analysis_export` yet) with the component phases
-* Sequences, `uvm_sequencer` and `uvm_driver`: `start`, `start_item` / `finish_item`, `get_next_item` / `item_done` (no arbitration or responses yet)
+* `uvm_component`, `uvm_test`, `uvm_env`, `uvm_agent` (set `is_active` by assignment), `uvm_monitor`, `uvm_scoreboard` and `uvm_subscriber` (with `analysis_export`) with the component phases
+* Sequences, `uvm_sequencer` and `uvm_driver`: `start`, `start_item` / `finish_item`, `get_next_item`, `try_next_item`, `get`, `peek` and `item_done` through a `uvm_seq_item_pull_port` (no arbitration or responses yet)
 * Test selection at run time: `+UVM_TESTNAME=my_test` or `run_test("my_test")`, with `` `uvm_component_utils `` to register a test
 * A factory: `create_component_by_name`, `create_object_by_name`, `is_type_name_registered`, `print`
-* Mailbox and simple TLM-style ports
+* Mailbox-based TLM ports: `uvm_seq_item_pull_port` / `imp`, `uvm_analysis_port` / `export` / `imp` and `` `uvm_analysis_imp_decl ``
 
 **Documentation: <https://asfigo.github.io/ivl_uvm/>**
 

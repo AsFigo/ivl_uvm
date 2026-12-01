@@ -42,7 +42,7 @@ class ivl_uvm_sqr_if #(type REQ = uvm_sequence_item,
   // Blocks until the sequencer has an item and returns it.
   extern virtual task get_next_item (output REQ t);
 
-  // Returns the next item, or null when there is none; does not block.
+  // Returns the next item, or null when no sequence has one for the driver.
   extern virtual task try_next_item (output REQ t);
 
   // Tells the sequencer that the driver is done with the item.
@@ -54,7 +54,7 @@ class ivl_uvm_sqr_if #(type REQ = uvm_sequence_item,
   // Blocks until there is an item and returns it, leaving it in place.
   extern virtual task peek (output REQ t);
 
-  // Returns 1 when the sequencer has an item for the driver.
+  // Returns 1 when a sequence has an item, or is about to send one.
   extern virtual function bit has_do_available ();
 endclass : ivl_uvm_sqr_if
 
@@ -100,13 +100,14 @@ class uvm_seq_item_pull_port #(type REQ = uvm_sequence_item,
   // Returns the type name of this class.
   extern virtual function string get_type_name ();
 
-  // Connects the port to a sequencer's seq_item_export.
+  // Connects the port to a sequencer's seq_item_export. A second connect, a
+  // null provider and a provider for other item types are errors.
   extern virtual function void connect (ivl_uvm_sqr_if #(REQ, RSP) provider);
 
   // Blocks until the sequencer has an item and returns it.
   extern virtual task get_next_item (output REQ t);
 
-  // Returns the next item, or null when there is none; does not block.
+  // Returns the next item, or null when no sequence has one for the driver.
   extern virtual task try_next_item (output REQ t);
 
   // Tells the sequencer that the driver is done with the item.
@@ -118,7 +119,7 @@ class uvm_seq_item_pull_port #(type REQ = uvm_sequence_item,
   // Blocks until there is an item and returns it, leaving it in place.
   extern virtual task peek (output REQ t);
 
-  // Returns 1 when the sequencer has an item for the driver.
+  // Returns 1 when a sequence has an item, or is about to send one.
   extern virtual function bit has_do_available ();
 
   // Ends the simulation if the port was never connected.
@@ -135,6 +136,25 @@ function string uvm_seq_item_pull_port::get_type_name ();
 endfunction : get_type_name
 
 function void uvm_seq_item_pull_port::connect (ivl_uvm_sqr_if #(REQ, RSP) provider);
+  ivl_uvm_sqr_if #(REQ, RSP) checked;
+  if (provider == null) begin
+    this.uvm_report_error("Connection Error",
+      {"connect of ", this.get_name(), " was given no provider"}, UVM_NONE);
+    return;
+  end
+  if (m_ivl_uvm_provider != null) begin
+    this.uvm_report_error("Connection Error",
+      {"connection count of 2 exceeds the maximum of 1 for ", this.get_name()}, UVM_NONE);
+    return;
+  end
+  // Icarus does not check the type parameters of an actual argument, so a
+  // provider made for other item types is caught here
+  if ($cast(checked, provider) == 0) begin
+    this.uvm_report_error("Connection Error",
+      {this.get_name(), " cannot connect to ", provider.get_full_name(),
+       ": the request and response types differ"}, UVM_NONE);
+    return;
+  end
   m_ivl_uvm_provider = provider;
 endfunction : connect
 
@@ -192,7 +212,7 @@ class uvm_seq_item_pull_imp #(type REQ = uvm_sequence_item,
   // Blocks until the sequencer has an item and returns it.
   extern virtual task get_next_item (output REQ t);
 
-  // Returns the next item, or null when there is none; does not block.
+  // Returns the next item, or null when no sequence has one for the driver.
   extern virtual task try_next_item (output REQ t);
 
   // Tells the sequencer that the driver is done with the item.
@@ -204,7 +224,7 @@ class uvm_seq_item_pull_imp #(type REQ = uvm_sequence_item,
   // Blocks until there is an item and returns it, leaving it in place.
   extern virtual task peek (output REQ t);
 
-  // Returns 1 when the sequencer has an item for the driver.
+  // Returns 1 when a sequence has an item, or is about to send one.
   extern virtual function bit has_do_available ();
 endclass : uvm_seq_item_pull_imp
 

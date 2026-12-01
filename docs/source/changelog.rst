@@ -4,8 +4,8 @@ Changelog
 2026-12
 -------
 
-TLM ports (branch ``tlm_mbx``)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TLM ports
+^^^^^^^^^
 
 * ``ivl_uvm_tlm_mbx #(T)``, a typed first-in first-out mailbox that waits on an event, with an
   optional bound (``t46``). It replaces the ``ivl_uvm_seq_item_channel`` class, which is removed.
@@ -15,6 +15,9 @@ TLM ports (branch ``tlm_mbx``)
   new port.
 * ``uvm_analysis_port``, ``uvm_analysis_export`` and ``uvm_analysis_imp``, and the
   ``analysis_export`` of ``uvm_subscriber`` (``t42``, ``t48``).
+* ``uvm_analysis_imp_decl`` has an IVL_UVM version (``t51``). Misuse of a connection (null, itself,
+  twice, a second ``connect`` of a pull port, other item types) is an error (``t50``).
+* ``item_done`` with a response now ends with the fatal error only, as in the BCL.
 * The ports are components, so they show in ``print_topology``; the golden logs of ``t42`` to
   ``t45`` changed only by their lines and object IDs.
 

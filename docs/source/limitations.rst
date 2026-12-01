@@ -38,13 +38,21 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
    * - Ports and exports are resolved at the end of elaboration. A port may connect to the export
        of a child, within a minimum and maximum number of connections.
      - ``connect`` stores the provider at once and nothing is checked later. A port connects to an
-       imp, or to an export that is connected to an imp. There is no ``resolve_bindings``, no
-       connection limit and no ``uvm_seq_item_pull_export``.
+       imp, or to an export that is connected to an imp. A null provider, a second ``connect`` of a
+       pull port, an analysis connection to itself or twice to the same provider, and a provider of
+       other item types are errors; there is no check for cycles or for a late ``connect``. There
+       is no ``resolve_bindings``, no connection limit and no ``uvm_seq_item_pull_export``. A
+       port with a null parent is not placed under ``uvm_top`` as in the BCL.
    * - Analysis ``write`` reaches every connection, and the other TLM 1 ports (``put``, ``get``,
        ``peek``, ``transport``) and ``uvm_tlm_fifo`` exist.
      - Only the analysis ports and the sequencer-driver ports are ported. ``ivl_uvm_tlm_mbx #(T)``
        is the FIFO the sequencer uses. When several processes wait for one mailbox, which of them
-       is served first is not defined.
+       is served first is not defined, because every mailbox wakes its waiters through one shared
+       package event (Icarus has no events in classes yet). There is no ``uvm_tlm_fifo`` or
+       ``uvm_tlm_analysis_fifo``.
+   * - Analysis ``write`` calls the connections in the order of their full names.
+     - It calls them in the order they were connected. ``write`` is a plain call in the caller's
+       process, with no thread or mailbox.
    * - ``uvm_subscriber::write`` is ``pure virtual``: a subclass without it does not compile.
      - Such a subclass compiles. A call to ``write`` then reports ``UVM_ERROR [SUBWRITE]``, because
        Icarus does not support ``pure virtual`` methods yet.
@@ -63,9 +71,10 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
        ``put_response`` or ``get_response``, and ``response_handler`` is never called.
    * - ``get``, ``peek`` and ``try_next_item`` on ``seq_item_port``
      - Available. ``try_next_item`` first waits until the sequences that are ready in the current
-       time step have run, as ``wait_for_sequences`` does. ``has_do_available`` only looks at the
-       sequencer, so call ``uvm_wait_for_nba_region`` before it when a sequence may act in the same
-       time step.
+       time step have run, as ``wait_for_sequences`` does, and waits on for a sequence that has
+       been granted but has not sent its item yet. ``has_do_available`` returns 1 for an item in
+       the sequencer or a sequence about to send one; call ``uvm_wait_for_nba_region`` before it
+       when a sequence may act in the same time step.
    * - A sequence can be stopped: ``kill``, ``stop_sequences``.
      - Not yet, because Icarus has no ``process`` class.
    * - Starting a sequence on a phase: ``starting_phase`` and ``default_sequence``

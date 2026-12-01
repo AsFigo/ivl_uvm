@@ -4,4 +4,4 @@
 34|Reached Timeout value of: 300.000 ns|set_timeout locks the timeout at 300 ns (overridable = 0), so the run ends with the timeout error there
 36|Reached Timeout value of: 2000000.000 ns|+UVM_TIMEOUT=2,NO locks the timeout at 2 ms, so the run ends with the timeout error there
 49|[NOCONN]|an unconnected seq_item_port ends the run with the NOCONN fatal error
-50|[ANAIMPCONN]|misuse of the TLM connections is reported with six UVM_ERROR reports (null, self, duplicate, imp, second connect, null provider)
+50|[Connection Error]|misuse of the TLM connections is reported with seven UVM_ERROR reports (null, self, imp, export to port, second connect, null provider, export reaching no imp)

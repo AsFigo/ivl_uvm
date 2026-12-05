@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw51``.
+``make vw0`` to ``make vw52``.
 
 .. list-table::
    :header-rows: 1
@@ -190,6 +190,10 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t51_try_next_item_b2b``
      - A driver that polls with ``try_next_item`` finds five items sent back to back without an idle
        poll. ``uvm_analysis_imp_decl`` gives a scoreboard two write functions.
+   * - ``vw52``
+     - ``t52_tlm_mbx_two``
+     - Two ``ivl_uvm_tlm_mbx`` objects at once: a getter or a blocked putter waits for its own mailbox
+       only, and a put or get on the other mailbox does not serve it.
 
 Golden logs
 -----------

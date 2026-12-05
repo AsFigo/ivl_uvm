@@ -88,11 +88,11 @@ are listed on the :doc:`regression` page.
        connections. Tests ``t43`` to ``t45``, ``t47``, ``t49``.
    * - Analysis ports: ``uvm_analysis_port``, ``uvm_analysis_export``, ``uvm_analysis_imp``
      - Partial
-     - ``write`` reaches every connection in the order they were made, through exports to the imp of
+     - ``write`` reaches every connection, in the order of the full names of the imps, through exports to the imp of
        a ``uvm_subscriber``. A port with no connection does nothing. Test ``t48``. The connection
        is a direct call, as in standard UVM, so ``write`` never waits. There are no ``uvm_tlm_fifo``
-       or ``uvm_tlm_analysis_fifo`` classes, and the connections are not checked at the end of
-       elaboration.
+       or ``uvm_tlm_analysis_fifo`` classes. An export must reach an imp, checked at the end of
+       elaboration; a late ``connect`` is ignored with a warning.
    * - Simple TLM pull port and export (``ivl_uvm_tlm_pull_port``)
      - Partial
      - Placeholders used by the module-based APB example (``t7``) only. Use the TLM ports above.

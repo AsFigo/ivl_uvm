@@ -30,6 +30,18 @@
 `ifndef IVL_UVM_ANALYSIS_PORT_SVH
 `define IVL_UVM_ANALYSIS_PORT_SVH
 
+// Deviations from the BCL (the BCL text is kept in the else branch below):
+// - uvm_analysis_port, uvm_analysis_export and uvm_analysis_imp are components
+//   built on ivl_uvm_tlm_analysis_if. They do not extend uvm_port_base,
+//   uvm_port_component or uvm_tlm_if_base, because those classes are not ported
+//   (Icarus cannot build them yet). The user calls are the BCL's: connect,
+//   write, size.
+// - The connections are not resolved by resolve_bindings. write walks the
+//   connections the first time it is called after a connect, and caches the
+//   imps it reaches. The BCL's connection rules, the minimum count and the late
+//   connection check are kept; there is no maximum count.
+// - There is no uvm_tlm_analysis_fifo or uvm_tlm_fifo.
+
 typedef class ivl_uvm_tlm_analysis_if;
 
 // the kinds of connection point, set by the subclasses

@@ -37,25 +37,22 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
        The export is a ``uvm_analysis_imp`` named ``analysis_imp``.
    * - Ports and exports are resolved at the end of elaboration. A port may connect to the export
        of a child, within a minimum and maximum number of connections.
-     - ``connect`` stores the provider at once and nothing is checked later. A port connects to an
-       imp, or to an export that is connected to an imp. A null provider, a second ``connect`` of a
-       pull port, an analysis connection to itself or twice to the same provider, and a provider of
-       other item types are errors; there is no check for cycles or for a late ``connect``. There
-       is no ``resolve_bindings``, no connection limit and no ``uvm_seq_item_pull_export``. A
-       port with a null parent is not placed under ``uvm_top`` as in the BCL.
+     - ``connect`` stores the provider at once, and ``write`` finds the imps the first time it is
+       called after a ``connect``. A port connects to an imp, or to an export that leads to an imp;
+       a null provider, a connection to itself, an export connected to a port, a second ``connect`` of
+       a pull port and a provider of another item type are errors. A connection made after the end of
+       elaboration is ignored with a warning, and an export that reaches no imp is reported at the
+       end of elaboration. There is no ``resolve_bindings`` and no maximum number of connections.
+       The ports are not derived from ``uvm_port_base``, so code that uses ``uvm_port_base``,
+       ``uvm_port_component`` or ``uvm_sqr_if_base`` directly does not compile. There is no
+       ``uvm_seq_item_pull_export``. A port with a null parent is not placed under ``uvm_top`` as in
+       the BCL.
    * - Analysis ``write`` reaches every connection, and the other TLM 1 ports (``put``, ``get``,
        ``peek``, ``transport``) and ``uvm_tlm_fifo`` exist.
      - Only the analysis ports and the sequencer-driver ports are ported. ``ivl_uvm_tlm_mbx #(T)``
-       is the FIFO the sequencer uses. When several processes wait for one mailbox, which of them
-       is served first is not defined, because every mailbox wakes its waiters through one shared
-       package event (Icarus has no events in classes yet). There is no ``uvm_tlm_fifo`` or
+       is the FIFO the sequencer uses. When several processes wait for the same mailbox, which of
+       them is served first is not defined. There is no ``uvm_tlm_fifo`` or
        ``uvm_tlm_analysis_fifo``.
-   * - Analysis ``write`` calls the connections in the order of their full names.
-     - It calls them in the order they were connected. ``write`` is a plain call in the caller's
-       process, with no thread or mailbox.
-   * - ``uvm_subscriber::write`` is ``pure virtual``: a subclass without it does not compile.
-     - Such a subclass compiles. A call to ``write`` then reports ``UVM_ERROR [SUBWRITE]``, because
-       Icarus does not support ``pure virtual`` methods yet.
    * - ``seq_item_port`` and ``seq_item_export`` are TLM ports.
      - They are a ``uvm_seq_item_pull_port`` and a ``uvm_seq_item_pull_imp``, and both show in
        ``print_topology``. The sequencer holds one request at a time in a one-entry mailbox. Using a

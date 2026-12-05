@@ -30,6 +30,16 @@
 `ifndef IVL_UVM_SQR_CONNECTIONS_SVH
 `define IVL_UVM_SQR_CONNECTIONS_SVH
 
+// Deviations from the BCL (the BCL text is kept in the else branch below):
+// - The port and the imp are components with the BCL's connect, get_next_item,
+//   try_next_item, item_done, get, peek and has_do_available. They do not
+//   extend uvm_port_base, uvm_port_component or uvm_sqr_if_base, because those
+//   classes are not ported (Icarus cannot build them yet). ivl_uvm_sqr_if stands
+//   in for uvm_sqr_if_base.
+// - There is no uvm_seq_item_pull_export, no hierarchical connection through an
+//   export, no resolve_bindings, and no rsp_port, put_response or get_response.
+// - The sequencer-driver request goes through ivl_uvm_tlm_mbx, not a tlm_fifo.
+
 // The calls a driver's seq_item_port makes on a sequencer's seq_item_export.
 // The bodies only report an error, as uvm_sqr_if_base does; the imp overrides
 // them. It is a component so the ports show up in print_topology.

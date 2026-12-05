@@ -25,11 +25,6 @@
 `ifndef IVL_UVM_TLM_MBX_SVH
 `define IVL_UVM_TLM_MBX_SVH
 
-// Triggered whenever an ivl_uvm_tlm_mbx gains or loses an entry. Icarus has no
-// event in a class and no wait on a class property, so every mailbox shares
-// this event and each waiter rechecks its own mailbox after it wakes up.
-event m_ivl_uvm_tlm_mbx_changed;
-
 // One entry of an ivl_uvm_tlm_mbx. T has no default type on purpose: a default
 // would make Icarus elaborate a default specialization.
 class ivl_uvm_tlm_mbx_node #(type T);
@@ -49,6 +44,11 @@ class ivl_uvm_tlm_mbx #(type T);
   protected ivl_uvm_tlm_mbx_node #(T) m_ivl_uvm_tail;
   protected int m_ivl_uvm_size;
   protected int m_ivl_uvm_bound;
+
+  // Triggered whenever this mailbox gains or loses an entry. Icarus has no wait
+  // on a class property, so each waiter rechecks its own condition after it
+  // wakes up.
+  event m_ivl_uvm_tlm_mbx_changed;
 
   // Creates an empty mailbox that holds at most bound entries (0 or less: no
   // limit).

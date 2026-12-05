@@ -12,7 +12,7 @@ AF_RUN_ARGS = +UVM_VERBOSITY=UVM_DEBUG
 # Optional: space-separated test numbers for check/gold, e.g. make check TESTS="1 4" (default: all)
 TESTS ?=
 
-all: vw0 vw1 vw2 vw3 vw4 vw5 vw6 vw7 vw8 vw9 vw10 vw11 vw12 vw13 vw14 vw15 vw16 vw17 vw18 vw19 vw20 vw21 vw22 vw23 vw24 vw25 vw26 vw27 vw28 vw29 vw30 vw31 vw32 vw33 vw34 vw35 vw36 vw37 vw38 vw39 vw40 vw41 vw42 vw43 vw44 vw45 vw46 vw47 vw48 vw49 vw50 vw51
+all: vw0 vw1 vw2 vw3 vw4 vw5 vw6 vw7 vw8 vw9 vw10 vw11 vw12 vw13 vw14 vw15 vw16 vw17 vw18 vw19 vw20 vw21 vw22 vw23 vw24 vw25 vw26 vw27 vw28 vw29 vw30 vw31 vw32 vw33 vw34 vw35 vw36 vw37 vw38 vw39 vw40 vw41 vw42 vw43 vw44 vw45 vw46 vw47 vw48 vw49 vw50 vw51 vw52
 vw0: clean
 	$(IVL_UVM_CMD) -f flist.t0 2>&1 | tee ivl_uvm_comp_0.log 	
 	vvp -l ivl_uvm_run_0.log vw_ivl_ivl_uvm.vvp +UVM_MAX_QUIT_COUNT=10 $(AF_RUN_ARGS)
@@ -223,6 +223,10 @@ vw50: clean
 vw51: clean
 	$(IVL_UVM_CMD) -s t_try_b2b -f flist.t51 2>&1 | tee ivl_uvm_comp_51.log
 	vvp -l ivl_uvm_run_51.log vw_ivl_ivl_uvm.vvp $(AF_RUN_ARGS)
+
+vw52: clean
+	$(IVL_UVM_CMD) -s t_tlm_mbx_two -f flist.t52 2>&1 | tee ivl_uvm_comp_52.log
+	vvp -l ivl_uvm_run_52.log vw_ivl_ivl_uvm.vvp $(AF_RUN_ARGS)
 
 # Regression against golden logs (../goldLogs): make check [TESTS="1 4"], make gold to refresh
 check:

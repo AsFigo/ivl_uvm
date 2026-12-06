@@ -1,0 +1,9 @@
+UVM_INFO @ 2000 [MBX2] PASS  getter of B served by put to B got='B got 22 at 10'
+UVM_INFO @ 2000 [MBX2] PASS  getter of A not served by B    got='A got 11 at 20'
+UVM_INFO @ 2000 [MBX2] PASS  both mailboxes empty           got=0
+UVM_INFO @ 4000 [MBX2] PASS  putter of B released by get on B got='put B done at 10'
+UVM_INFO @ 4000 [MBX2] PASS  putter of A not released by B  got='put A done at 20'
+UVM_INFO @ 4000 [MBX2] PASS  A holds the entry put last     got=3
+UVM_INFO @ 4000 [MBX2] PASS  B holds the entry put last     got=4
+UVM_INFO @ 4000 [MBX2] MBX2: PASS (7 checks, 0 failed)
+$finish called at 4000 (10ps)

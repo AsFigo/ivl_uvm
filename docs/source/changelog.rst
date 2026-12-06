@@ -1,6 +1,36 @@
 Changelog
 =========
 
+2026-12
+-------
+
+TLM ports
+^^^^^^^^^
+
+* ``ivl_uvm_tlm_mbx #(T)``, a typed first-in first-out mailbox that waits on an event, with an
+  optional bound (``t46``). It replaces the ``ivl_uvm_seq_item_channel`` class, which is removed.
+* ``uvm_seq_item_pull_port`` and ``uvm_seq_item_pull_imp`` take the place of the stand-in port: a
+  driver now also has ``try_next_item``, ``get``, ``peek`` and ``has_do_available``
+  (``t43`` to ``t45``, ``t47``, ``t49``). ``ivl_uvm_seq_item_port`` stays as a subclass of the
+  new port.
+* ``uvm_analysis_port``, ``uvm_analysis_export`` and ``uvm_analysis_imp``, and the
+  ``analysis_export`` of ``uvm_subscriber`` (``t42``, ``t48``).
+* ``uvm_analysis_imp_decl`` has an IVL_UVM version (``t51``). Misuse of a connection (null, itself,
+  twice, a second ``connect`` of a pull port, other item types) is an error (``t50``).
+* ``item_done`` with a response reports one error (the response path is not ported).
+* Second review round, analysis side: an analysis port, export or imp now has a kind. An export cannot
+  connect to a port, and an imp takes no connection (``Connection Error``). A connection made twice is
+  accepted once without a message. A connection made after ``end_of_elaboration`` is a
+  ``Late Connection`` warning and is ignored. An ``uvm_analysis_export`` that reaches no imp is an
+  error at ``end_of_elaboration``. ``write`` walks the connections (a loop of ports ends), reaches each
+  imp once, even through two paths, and goes in the order of the imp full names, as the BCL does.
+  ``size()`` is the number of imps reached. ``uvm_analysis_export::new`` takes a null parent by
+  default (``t50``).
+* ``try_next_item`` waits for a granted sequence for a bounded number of delta cycles and then
+  reports ``TRY_NEXT_BLOCKED`` and returns null, instead of waiting for ever (``t51``).
+* The ports are components, so they show in ``print_topology``; the golden logs of ``t42`` to
+  ``t45`` changed only by their lines and object IDs.
+
 2026-11
 -------
 

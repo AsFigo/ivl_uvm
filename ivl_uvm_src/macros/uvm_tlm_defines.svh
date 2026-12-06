@@ -488,6 +488,30 @@ endclass
 //|   endfunction
 //| endclass
 
+`ifdef IVL_UVM
+// IVL_UVM: a subclass of the analysis connection point whose write calls
+// write``SFX of the component. IMP has no default, as in uvm_analysis_imp.
+`define uvm_analysis_imp_decl(SFX) \
+class uvm_analysis_imp``SFX #(type T=int, type IMP) extends ivl_uvm_tlm_analysis_if #(T); \
+  protected IMP m_ivl_uvm_imp; \
+  function new (string name, IMP imp); \
+    super.new(name, imp); \
+    m_ivl_uvm_imp = imp; \
+    m_ivl_uvm_kind = `IVL_UVM_TLM_KIND_IMP; \
+  endfunction \
+  virtual function string get_type_name (); \
+    return `"uvm_analysis_imp``SFX`"; \
+  endfunction \
+  virtual function void connect (ivl_uvm_tlm_analysis_if #(T) provider); \
+    this.uvm_report_error("Connection Error", \
+      {"Cannot connect ", this.get_full_name(), ": an imp is an end point and takes no connections"}, \
+      UVM_NONE); \
+  endfunction \
+  virtual function void write (T t); \
+    m_ivl_uvm_imp.write``SFX(t); \
+  endfunction \
+endclass
+`else
 `define uvm_analysis_imp_decl(SFX) \
 class uvm_analysis_imp``SFX #(type T=int, type IMP=int) \
   extends uvm_port_base #(uvm_tlm_if_base #(T,T)); \
@@ -497,6 +521,7 @@ class uvm_analysis_imp``SFX #(type T=int, type IMP=int) \
   endfunction \
   \
 endclass
+`endif // IVL_UVM
 
 
 // These imps are used in uvm_*_port, uvm_*_export and uvm_*_imp, using suffixes

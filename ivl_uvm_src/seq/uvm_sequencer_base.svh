@@ -43,6 +43,9 @@ class uvm_sequencer_base extends uvm_component;
   local uvm_sequencer_arb_mode m_arbitration = SEQ_ARB_FIFO;
   // Set from a grant until the driver calls item_done.
   protected bit m_ivl_uvm_busy;
+  // Number of sequences that have asked for the sequencer and have not yet
+  // sent their item.
+  protected int m_ivl_uvm_n_pending;
 
   // Creates the sequencer with the given name below parent.
   extern function new (string name,
@@ -87,11 +90,15 @@ class uvm_sequencer_base extends uvm_component;
   extern virtual function void m_ivl_uvm_item_done(int sequence_id,
                                                    int transaction_id);
 
-  // Called by the mailbox when the driver asks for an item.
+  // Called when the driver asks for an item.
   extern virtual function void m_ivl_uvm_request_item();
 
-  // Called by the mailbox when the driver calls item_done.
-  extern virtual function void m_ivl_uvm_driver_item_done();
+  // Returns the number of sequences that have asked for the sequencer and have
+  // not yet sent their item.
+  extern function int m_ivl_uvm_pending_requests();
+
+  // Called when a sequence has sent its item.
+  extern function void m_ivl_uvm_request_sent();
 
   // Reports that item_done was given a response, which is not supported.
   extern function void m_ivl_uvm_response_error();
@@ -116,6 +123,7 @@ task uvm_sequencer_base::wait_for_grant(uvm_sequence_base sequence_ptr,
        "wait_for_grant: lock_request is not supported yet", UVM_NONE);
   end
   my_seq_id = this.m_register_sequence(sequence_ptr);
+  m_ivl_uvm_n_pending++;
   // several sequences may see the sequencer become free; the first one to
   // return from the wait takes it
   do begin
@@ -214,9 +222,15 @@ function void uvm_sequencer_base::m_ivl_uvm_request_item();
   return;
 endfunction : m_ivl_uvm_request_item
 
-function void uvm_sequencer_base::m_ivl_uvm_driver_item_done();
-  return;
-endfunction : m_ivl_uvm_driver_item_done
+function int uvm_sequencer_base::m_ivl_uvm_pending_requests();
+  return m_ivl_uvm_n_pending;
+endfunction : m_ivl_uvm_pending_requests
+
+function void uvm_sequencer_base::m_ivl_uvm_request_sent();
+  if (m_ivl_uvm_n_pending > 0) begin
+    m_ivl_uvm_n_pending--;
+  end
+endfunction : m_ivl_uvm_request_sent
 
 function void uvm_sequencer_base::m_ivl_uvm_response_error();
   this.uvm_report_error(this.get_full_name(),

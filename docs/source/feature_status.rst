@@ -73,10 +73,29 @@ are listed on the :doc:`regression` page.
    * - Mailbox (``ivl_uvm_mbx``)
      - Works
      - Integer and class payloads. Tests ``t5``, ``t6``.
-   * - Simple TLM pull port and export
+   * - Typed mailbox (``ivl_uvm_tlm_mbx #(T)``)
+     - Works
+     - A first-in first-out mailbox for any payload type, with an optional bound. ``put``, ``get``
+       and ``peek`` wait; ``try_put``, ``try_get`` and ``try_peek`` do not. Test ``t46``. It is the
+       sequencer's one-item request mailbox. When several processes wait for the same mailbox, which
+       one is served first is not defined.
+   * - Sequencer-driver ports: ``uvm_seq_item_pull_port``, ``uvm_seq_item_pull_imp``
      - Partial
-     - Mailbox-style ``put``/``get`` between components. The TLM classes are placeholders and will
-       change.
+     - A driver's ``seq_item_port`` connects to a sequencer's ``seq_item_export`` with ``connect``,
+       and offers ``get_next_item``, ``try_next_item``, ``item_done``, ``get``, ``peek`` and
+       ``has_do_available``. Both show in ``print_topology``. Using an unconnected port is a fatal
+       error. No ``put_response``, ``rsp_port``, ``uvm_seq_item_pull_export`` or hierarchical
+       connections. Tests ``t43`` to ``t45``, ``t47``, ``t49``.
+   * - Analysis ports: ``uvm_analysis_port``, ``uvm_analysis_export``, ``uvm_analysis_imp``
+     - Partial
+     - ``write`` reaches every connection, in the order of the full names of the imps, through exports to the imp of
+       a ``uvm_subscriber``. A port with no connection does nothing. Test ``t48``. The connection
+       is a direct call, as in standard UVM, so ``write`` never waits. There are no ``uvm_tlm_fifo``
+       or ``uvm_tlm_analysis_fifo`` classes. An export must reach an imp, checked at the end of
+       elaboration; a late ``connect`` is ignored with a warning.
+   * - Simple TLM pull port and export (``ivl_uvm_tlm_pull_port``)
+     - Partial
+     - Placeholders used by the module-based APB example (``t7``) only. Use the TLM ports above.
    * - APB master example
      - Partial
      - Module-based master and slave DUT, test ``t7``. It ends on the global timeout, and the
@@ -96,9 +115,9 @@ are listed on the :doc:`regression` page.
        ``lock`` or ``grab``. Tests ``t44``, ``t45``. See :doc:`writing_tests`.
    * - ``uvm_sequencer``
      - Partial
-     - Hands one item at a time to a driver. Also ``get``, ``peek`` and ``execute_item``. No
-       arbitration, ``lock``, ``grab`` or responses. Tests ``t43`` to ``t45``. See
-       :doc:`limitations`.
+     - Hands one item at a time to a driver through its ``seq_item_export``. Also ``get``, ``peek``,
+       ``try_next_item``, ``has_do_available`` and ``execute_item``. No arbitration, ``lock``,
+       ``grab`` or responses. Tests ``t43`` to ``t45``, ``t47``. See :doc:`limitations`.
    * - ``uvm_env``
      - Works
      - Base class for environments, with the standard constructor defaults and type name. Test
@@ -117,12 +136,12 @@ are listed on the :doc:`regression` page.
      - Base class for scoreboards. Test ``t41``.
    * - ``uvm_subscriber``
      - Partial
-     - Base class with ``write``, for ``int`` or class transactions. ``analysis_export`` is not
-       available yet, so call ``write`` directly. Test ``t42``. See :doc:`limitations`.
+     - Base class with ``write``, for ``int`` or class transactions, and an ``analysis_export`` an
+       analysis port connects to. Tests ``t42``, ``t48``. See :doc:`limitations`.
    * - ``uvm_driver``
      - Partial
-     - ``seq_item_port`` with ``connect``, ``get_next_item`` and ``item_done``, and ``req``. No
-       ``rsp_port``. Tests ``t43`` to ``t45``. See :doc:`writing_tests`.
+     - ``seq_item_port`` (a ``uvm_seq_item_pull_port``) and ``req``. No ``rsp_port``. Tests ``t43``
+       to ``t45``, ``t47``. See :doc:`writing_tests`.
    * - Virtual interfaces
      - Not yet
      - Icarus does not support virtual interfaces today, so a driver cannot reach DUT signals as it

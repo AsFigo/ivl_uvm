@@ -31,11 +31,14 @@
 `define IVL_UVM_SUBSCRIBER_SVH
 
 // Base class for components that process transactions in write, such as
-// coverage collectors. analysis_export is not ported yet: call write
-// directly. Icarus does not support pure virtual methods yet, so write has a
-// body that reports an error when a subclass does not define it.
+// coverage collectors. Connect an analysis port to analysis_export. Icarus
+// does not support pure virtual methods yet, so write has a body that reports
+// an error when a subclass does not define it.
 virtual class uvm_subscriber #(type T=int) extends uvm_component;
   typedef uvm_subscriber #(T) this_type;
+
+  // Connect an analysis port to this export to receive its values in write.
+  uvm_analysis_imp #(T, this_type) analysis_export;
 
   // Creates the subscriber with the given name below parent.
   extern function new (string name,
@@ -48,6 +51,7 @@ endclass : uvm_subscriber
 function uvm_subscriber::new (string name,
                               uvm_component parent);
   super.new (name, parent);
+  analysis_export = new("analysis_imp", this);
 endfunction : new
 
 function void uvm_subscriber::write (T t);

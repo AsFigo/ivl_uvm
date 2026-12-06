@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw45``.
+``make vw0`` to ``make vw52``.
 
 .. list-table::
    :header-rows: 1
@@ -165,6 +165,35 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t45_sequence_methods``
      - The sequence hooks with a parent and a child sequence, state and priority, ``create_item``,
        ``execute_item``, ``get`` and ``peek`` on a sequencer, and the ``get_next_item`` flags.
+   * - ``vw46``
+     - ``t46_tlm_mbx``
+     - ``ivl_uvm_tlm_mbx``: order, bound, the ``try_`` calls, a ``get`` that waits for a ``put``, a
+       ``put`` that waits for a ``get`` and two waiting getters.
+   * - ``vw47``
+     - ``t47_seq_item_pull_port``
+     - A driver uses every call of ``seq_item_port``: ``get_next_item``, ``peek``, ``get``,
+       ``try_next_item`` and ``has_do_available``. The topology shows the port and the export.
+   * - ``vw48``
+     - ``t48_analysis_port``
+     - A monitor's analysis port reaches two subscribers and a third one through an analysis export,
+       in connection order, with the same object. A port with no connection does nothing.
+   * - ``vw49``
+     - ``t49_pull_port_noconn``
+     - A driver asks an unconnected ``seq_item_port`` for an item. Ends with the ``NOCONN`` fatal
+       error on purpose.
+   * - ``vw50``
+     - ``t50_tlm_misuse``
+     - Connecting an analysis port to null, to itself or twice to the same provider, connecting
+       anything to an imp, a second ``seq_item_port.connect`` and a null provider are each reported
+       as an error. Ends with errors on purpose.
+   * - ``vw51``
+     - ``t51_try_next_item_b2b``
+     - A driver that polls with ``try_next_item`` finds five items sent back to back without an idle
+       poll. ``uvm_analysis_imp_decl`` gives a scoreboard two write functions.
+   * - ``vw52``
+     - ``t52_tlm_mbx_two``
+     - Two ``ivl_uvm_tlm_mbx`` objects at once: a getter or a blocked putter waits for its own mailbox
+       only, and a put or get on the other mailbox does not serve it.
 
 Golden logs
 -----------

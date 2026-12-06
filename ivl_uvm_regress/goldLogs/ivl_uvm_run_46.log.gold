@@ -1,0 +1,29 @@
+UVM_INFO @ 0 [MBX] PASS  new mailbox is empty           got=1
+UVM_INFO @ 0 [MBX] PASS  unbounded is never full        got=0
+UVM_INFO @ 0 [MBX] PASS  try_get on empty returns 0     got=0
+UVM_INFO @ 0 [MBX] PASS  try_peek on empty returns 0    got=0
+UVM_INFO @ 0 [MBX] PASS  try_put returns 1              got=1
+UVM_INFO @ 0 [MBX] PASS  try_put returns 1              got=1
+UVM_INFO @ 0 [MBX] PASS  try_put returns 1              got=1
+UVM_INFO @ 0 [MBX] PASS  try_put returns 1              got=1
+UVM_INFO @ 0 [MBX] PASS  num after four puts            got=4
+UVM_INFO @ 0 [MBX] PASS  peek leaves the entry          got=1004
+UVM_INFO @ 0 [MBX] PASS  int values come out in order   got='10 11 12 13 '
+UVM_INFO @ 0 [MBX] PASS  empty again after the gets     got=1
+UVM_INFO @ 0 [MBX] PASS  bound is reported              got=2
+UVM_INFO @ 0 [MBX] PASS  first put fits                 got=1
+UVM_INFO @ 0 [MBX] PASS  second put fits                got=1
+UVM_INFO @ 0 [MBX] PASS  mailbox is full at the bound   got=1
+UVM_INFO @ 0 [MBX] PASS  third put is refused           got=0
+UVM_INFO @ 0 [MBX] PASS  first out is the first in      got=1
+UVM_INFO @ 0 [MBX] PASS  put fits after a get           got=1
+UVM_INFO @ 0 [MBX] PASS  second out is the second in    got=1
+UVM_INFO @ 0 [MBX] PASS  third out is the third in      got=1
+UVM_INFO @ 2500 [MBX] PASS  get waits for the put          got='got 7 at 25'
+UVM_INFO @ 6500 [MBX] PASS  put waits for the get          got='put done at 65'
+UVM_INFO @ 8500 [MBX] PASS  both getters got a value       got=2
+UVM_INFO @ 8500 [MBX] PASS  each value went to one getter  got=3
+UVM_INFO @ 8500 [MBX] PASS  getters were served at 10, 20  got='10 20 '
+UVM_INFO @ 8500 [MBX] PASS  nothing is left                got=0
+UVM_INFO @ 8500 [MBX] MBX: PASS (27 checks, 0 failed)
+$finish called at 8500 (10ps)

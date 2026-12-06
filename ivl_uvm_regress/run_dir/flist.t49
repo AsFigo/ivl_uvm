@@ -1,0 +1,2 @@
+${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_pkg.sv
+../../ivl_uvm_tests/t49_pull_port_noconn/ivl_uvm_test_pull_port_noconn.sv

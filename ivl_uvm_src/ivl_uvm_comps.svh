@@ -43,7 +43,11 @@
 
 `include "seq/uvm_sequencer_base.svh"
 
-`include "seq/ivl_uvm_seq_item_channel.svh"
+`include "tlm1/ivl_uvm_tlm_mbx.svh"
+
+`include "tlm1/uvm_analysis_port.svh"
+
+`include "tlm1/uvm_sqr_connections.svh"
 
 `include "seq/ivl_uvm_seq_item_port.svh"
 

@@ -27,57 +27,26 @@
 `ifndef IVL_UVM_SEQ_ITEM_PORT_SVH
 `define IVL_UVM_SEQ_ITEM_PORT_SVH
 
-// The driver's side of the sequencer connection, used until the TLM ports are
-// available. connect stores the sequencer's seq_item_export; the other calls
-// are passed on to it.
+// The name the driver's port had before the TLM ports were ported. Kept so
+// that existing code compiles; new code uses uvm_seq_item_pull_port.
 class ivl_uvm_seq_item_port #(type REQ = uvm_sequence_item,
-                              type RSP = REQ);
-  protected uvm_component m_ivl_uvm_parent;
-  protected string m_ivl_uvm_name;
-  protected ivl_uvm_seq_item_channel #(REQ, RSP) m_ivl_uvm_channel;
+                              type RSP = REQ) extends uvm_seq_item_pull_port #(REQ, RSP);
 
   // Creates the unconnected port called name in the component parent.
   extern function new (string name,
                        uvm_component parent);
 
-  // Connects the port to a sequencer's seq_item_export.
-  extern virtual function void connect (ivl_uvm_seq_item_channel #(REQ, RSP) provider);
-
-  // Blocks until the sequencer has an item and returns it.
-  extern virtual task get_next_item (output REQ t);
-
-  // Tells the sequencer that the driver is done with the item.
-  extern virtual function void item_done (RSP item = null);
-
-  // Ends the simulation if the port was never connected.
-  extern protected function void m_ivl_uvm_check_connected ();
+  // Returns the type name of this class.
+  extern virtual function string get_type_name ();
 endclass : ivl_uvm_seq_item_port
 
 function ivl_uvm_seq_item_port::new (string name,
                                      uvm_component parent);
-  m_ivl_uvm_name = name;
-  m_ivl_uvm_parent = parent;
+  super.new(name, parent);
 endfunction : new
 
-function void ivl_uvm_seq_item_port::connect (ivl_uvm_seq_item_channel #(REQ, RSP) provider);
-  m_ivl_uvm_channel = provider;
-endfunction : connect
-
-task ivl_uvm_seq_item_port::get_next_item (output REQ t);
-  this.m_ivl_uvm_check_connected();
-  m_ivl_uvm_channel.get_next_item(t);
-endtask : get_next_item
-
-function void ivl_uvm_seq_item_port::item_done (RSP item = null);
-  this.m_ivl_uvm_check_connected();
-  m_ivl_uvm_channel.item_done(item);
-endfunction : item_done
-
-function void ivl_uvm_seq_item_port::m_ivl_uvm_check_connected ();
-  if (m_ivl_uvm_channel == null) begin
-    m_ivl_uvm_parent.uvm_report_fatal("NOCONN",
-      {m_ivl_uvm_name, " is not connected to a sequencer"}, UVM_NONE);
-  end
-endfunction : m_ivl_uvm_check_connected
+function string ivl_uvm_seq_item_port::get_type_name ();
+  return "ivl_uvm_seq_item_port";
+endfunction : get_type_name
 
 `endif // IVL_UVM_SEQ_ITEM_PORT_SVH

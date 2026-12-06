@@ -9,13 +9,19 @@
 # ids, messages, severity counts, final PASSED/FAILED line) is compared as is.
 
 mode=$1; shift
-tests=${*:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45}
+tests=${*:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52}
 gold_dir=../goldLogs
 # Targets that are expected to end in a UVM failure: one line per target,
 # "number|text that must be in the run log|reason".
 expected_file=../expected_fail.list
 res_dir=results
 mkdir -p "$res_dir" "$gold_dir"
+# A hung simulation must not stall the whole run: limit each target when
+# timeout is installed (seconds, override with IVL_UVM_TEST_TIMEOUT).
+limit=""
+if command -v timeout > /dev/null 2>&1; then
+  limit="timeout ${IVL_UVM_TEST_TIMEOUT:-300}"
+fi
 
 norm() {
   sed -E \
@@ -37,7 +43,7 @@ esac
 # these checks.
 pass=0; fail=0; failed=""
 for t in $tests; do
-  make -s "vw$t" > "$res_dir/make_$t.out" 2>&1
+  $limit make -s "vw$t" > "$res_dir/make_$t.out" 2>&1
   rc=$?
   ok=1
   if [ $rc != 0 ]; then

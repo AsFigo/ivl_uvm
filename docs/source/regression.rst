@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw52``.
+``make vw0`` to ``make vw52``. The APB example (:doc:`examples`) runs there too, with ``make vwapb``.
 
 .. list-table::
    :header-rows: 1
@@ -194,6 +194,10 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t52_tlm_mbx_two``
      - Two ``ivl_uvm_tlm_mbx`` objects at once: a getter or a blocked putter waits for its own mailbox
        only, and a put or get on the other mailbox does not serve it.
+   * - ``vwapb``
+     - ``ivl_uvm_examples/apb_requester``
+     - The APB requester example: eight writes and eight reads, checked by a scoreboard
+       (``APB: PASS (8 checks, 0 failed)``). It writes ``apb_requester.vcd``.
 
 Golden logs
 -----------

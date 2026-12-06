@@ -1,0 +1,258 @@
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
+VCD info: dumpfile apb_requester.vcd opened for output.
+UVM_INFO @ 0 ns [IVL_GO2UVM] Using UVM_TESTNAME: apb_req_directed_test
+UVM_INFO @ 0 ns [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 ns [RNTST] Running test apb_req_directed_test...
+UVM_INFO @ 0 ns [uvm_test_top] build_phase
+UVM_INFO @ 0 ns [apb_req_env] build_phase
+UVM_INFO @ 0 ns [apb_req_agent] build_phase
+UVM_INFO @ 0 ns [apb_req_driver] build_phase
+UVM_INFO @ 0 ns [seq_item_port] build_phase
+UVM_INFO @ 0 ns [apb_req_input_monitor] build_phase
+UVM_INFO @ 0 ns [in_aport] build_phase
+UVM_INFO @ 0 ns [apb_req_scoreboard] build_phase
+UVM_INFO @ 0 ns [in_export] build_phase
+UVM_INFO @ 0 ns [apb_req_sequencer] build_phase
+UVM_INFO @ 0 ns [seq_item_export] build_phase
+UVM_INFO @ 0 ns [seq_item_port] connect_phase
+UVM_INFO @ 0 ns [apb_req_driver] connect_phase
+UVM_INFO @ 0 ns [in_aport] connect_phase
+UVM_INFO @ 0 ns [apb_req_input_monitor] connect_phase
+UVM_INFO @ 0 ns [in_export] connect_phase
+UVM_INFO @ 0 ns [apb_req_scoreboard] connect_phase
+UVM_INFO @ 0 ns [seq_item_export] connect_phase
+UVM_INFO @ 0 ns [apb_req_sequencer] connect_phase
+UVM_INFO @ 0 ns [apb_req_env] connect_phase
+UVM_INFO @ 0 ns [uvm_test_top] connect_phase
+UVM_INFO @ 0 ns [seq_item_port] end_of_elaboration_phase
+UVM_INFO @ 0 ns [apb_req_driver] end_of_elaboration_phase
+UVM_INFO @ 0 ns [in_aport] end_of_elaboration_phase
+UVM_INFO @ 0 ns [apb_req_input_monitor] end_of_elaboration_phase
+UVM_INFO @ 0 ns [in_export] end_of_elaboration_phase
+UVM_INFO @ 0 ns [apb_req_scoreboard] end_of_elaboration_phase
+UVM_INFO @ 0 ns [seq_item_export] end_of_elaboration_phase
+UVM_INFO @ 0 ns [apb_req_sequencer] end_of_elaboration_phase
+UVM_INFO @ 0 ns [apb_req_agent] end_of_elaboration_phase
+UVM_INFO @ 0 ns [apb_req_env] end_of_elaboration_phase
+UVM_INFO @ 0 ns [uvm_test_top] end_of_elaboration_phase
+UVM_INFO @ 0 ns [seq_item_port] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_driver] start_of_simulation_phase
+UVM_INFO @ 0 ns [in_aport] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_input_monitor] start_of_simulation_phase
+UVM_INFO @ 0 ns [in_export] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_scoreboard] start_of_simulation_phase
+UVM_INFO @ 0 ns [seq_item_export] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_sequencer] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_agent] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_env] start_of_simulation_phase
+UVM_INFO @ 0 ns [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 ns [apb_req_env] run_phase
+UVM_INFO @ 0 ns [apb_req_agent] run_phase
+UVM_INFO @ 0 ns [apb_req_driver] Start of reset
+UVM_INFO @ 0 ns [apb_req_directed_seq] Sequence is running
+UVM_INFO @ 0 ns [seq_item_port] run_phase
+UVM_INFO @ 0 ns [in_aport] run_phase
+UVM_INFO @ 0 ns [apb_req_scoreboard] run_phase
+UVM_INFO @ 0 ns [in_export] run_phase
+UVM_INFO @ 0 ns [apb_req_sequencer] run_phase
+UVM_INFO @ 0 ns [seq_item_export] run_phase
+UVM_INFO @ 76 ns [apb_req_driver] End of reset
+UVM_INFO @ 76 ns [apb_req_driver] Driving item: WR addr=0x3 data=0x1
+UVM_INFO @ 100 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @29  
+  addr  integral       8     'h3  
+  data  integral       8     'h1  
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 100 ns [apb_req_driver] Driving item: WR addr=0x9 data=0x3
+UVM_INFO @ 124 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @31  
+  addr  integral       8     'h9  
+  data  integral       8     'h3  
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 124 ns [apb_req_driver] Driving item: WR addr=0x6 data=0x2
+UVM_INFO @ 148 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @33  
+  addr  integral       8     'h6  
+  data  integral       8     'h2  
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 148 ns [apb_req_driver] Driving item: WR addr=0x20 data=0x68
+UVM_INFO @ 172 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @35  
+  addr  integral       8     'h20 
+  data  integral       8     'h68 
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 172 ns [apb_req_driver] Driving item: WR addr=0x1d data=0xc8
+UVM_INFO @ 196 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @37  
+  addr  integral       8     'h1d 
+  data  integral       8     'hc8 
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 196 ns [apb_req_driver] Driving item: WR addr=0x1e data=0x28
+UVM_INFO @ 220 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @39  
+  addr  integral       8     'h1e 
+  data  integral       8     'h28 
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 220 ns [apb_req_driver] Driving item: WR addr=0x1f data=0x32
+UVM_INFO @ 244 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @41  
+  addr  integral       8     'h1f 
+  data  integral       8     'h32 
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 244 ns [apb_req_driver] Driving item: WR addr=0x11 data=0x64
+UVM_INFO @ 268 ns [apb_req_input_monitor] MONITOR_WRITE:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @43  
+  addr  integral       8     'h11 
+  data  integral       8     'h64 
+  kind  apb_kind_e     32    WR   
+----------------------------------
+
+UVM_INFO @ 368 ns [apb_req_driver] Driving item: RD addr=0x3 data=0x0
+UVM_INFO @ 404 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @45  
+  addr  integral       8     'h3  
+  data  integral       8     'h1  
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 404 ns [apb_req_scoreboard] PASS read addr=0x3 data=0x1
+UVM_INFO @ 404 ns [apb_req_driver] Driving item: RD addr=0x6 data=0x0
+UVM_INFO @ 444 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @47  
+  addr  integral       8     'h6  
+  data  integral       8     'h2  
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 444 ns [apb_req_scoreboard] PASS read addr=0x6 data=0x2
+UVM_INFO @ 444 ns [apb_req_driver] Driving item: RD addr=0x9 data=0x0
+UVM_INFO @ 484 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @49  
+  addr  integral       8     'h9  
+  data  integral       8     'h3  
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 484 ns [apb_req_scoreboard] PASS read addr=0x9 data=0x3
+UVM_INFO @ 484 ns [apb_req_driver] Driving item: RD addr=0x20 data=0x0
+UVM_INFO @ 524 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @51  
+  addr  integral       8     'h20 
+  data  integral       8     'h68 
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 524 ns [apb_req_scoreboard] PASS read addr=0x20 data=0x68
+UVM_INFO @ 524 ns [apb_req_driver] Driving item: RD addr=0x1d data=0x0
+UVM_INFO @ 564 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @53  
+  addr  integral       8     'h1d 
+  data  integral       8     'hc8 
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 564 ns [apb_req_scoreboard] PASS read addr=0x1d data=0xc8
+UVM_INFO @ 564 ns [apb_req_driver] Driving item: RD addr=0x1e data=0x0
+UVM_INFO @ 604 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @55  
+  addr  integral       8     'h1e 
+  data  integral       8     'h28 
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 604 ns [apb_req_scoreboard] PASS read addr=0x1e data=0x28
+UVM_INFO @ 604 ns [apb_req_driver] Driving item: RD addr=0x1f data=0x0
+UVM_INFO @ 644 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @57  
+  addr  integral       8     'h1f 
+  data  integral       8     'h32 
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 644 ns [apb_req_scoreboard] PASS read addr=0x1f data=0x32
+UVM_INFO @ 644 ns [apb_req_driver] Driving item: RD addr=0x11 data=0x0
+UVM_INFO @ 684 ns [apb_req_input_monitor] MONITOR_READ:
+----------------------------------
+Name    Type           Size  Value
+----------------------------------
+x0      apb_req_xactn  -     @59  
+  addr  integral       8     'h11 
+  data  integral       8     'h64 
+  kind  apb_kind_e     32    RD   
+----------------------------------
+
+UVM_INFO @ 684 ns [apb_req_scoreboard] PASS read addr=0x11 data=0x64
+UVM_INFO @ 784 ns [apb_req_directed_seq] Sequence is complete
+UVM_INFO @ 784 ns [apb_req_scoreboard] APB: PASS (8 checks, 0 failed)
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 100
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 784 ns [IVL_UVM] Thanks for using IVL_UVM Package
+$finish called at 784 (1ns)

@@ -11,3 +11,6 @@ a.out
 ivl_uvm_regress/run_dir/*.log
 ivl_uvm_regress/run_dir/results/
 ivl_uvm_regress/run_dir/*.vcd
+ivl_uvm_examples/*/run_dir/*.log
+ivl_uvm_examples/*/run_dir/*.vcd
+ivl_uvm_examples/*/run_dir/results/

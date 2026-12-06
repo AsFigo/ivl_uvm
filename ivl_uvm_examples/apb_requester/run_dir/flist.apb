@@ -1,0 +1,6 @@
+${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_pkg.sv
++incdir+../sv_src
+../sv_src/apb_req_if.sv
+../sv_src/apb_req_pkg.sv
+../sv_src/apb_completer_dut.sv
+../sv_src/apb_req_tb_dut_top.sv

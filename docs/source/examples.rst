@@ -5,9 +5,10 @@ Examples
 not unit tests: the unit tests in ``ivl_uvm_tests`` check one class at a time, an example is a whole
 testbench that you can read and copy.
 
-Each example directory holds only source (``sv_src``: the UVC, its DUT and the testbench top).
-Running it, its logs, its waves and its golden logs are in ``ivl_uvm_regress``, with those of the
-tests, so a framework change that breaks an example shows up in ``make check``.
+Each example directory has ``sv_src`` (the UVC, its DUT and the testbench top) and ``run_dir`` (a
+Makefile and a file list to run it). The golden logs of the examples are kept in
+``ivl_uvm_regress/goldLogs`` with those of the tests, and ``make check`` in ``ivl_uvm_regress/run_dir``
+runs the examples too, so a framework change that breaks an example shows up there.
 
 APB requester
 -------------
@@ -50,10 +51,12 @@ Run it
 
 .. code-block:: tcsh
 
-   cd ivl_uvm_regress/run_dir
+   cd ivl_uvm_examples/apb_requester/run_dir
    make vwapb                  # run the example, logs and apb_requester.vcd are written here
-   make check TESTS="apb"      # compare with the golden logs
-   make gold TESTS="apb"       # refresh the golden logs after an intended change
+   make check                  # compare with the golden log
+
+   cd ivl_uvm_regress/run_dir
+   make gold TESTS="apb"       # refresh the golden log after an intended change
 
 A good run prints ``APB: PASS (8 checks, 0 failed)`` and ends with the UVM report summary and
 ``Test PASSED with NO UVM_ERRORs``. The waves are in ``apb_requester.vcd``: the interface signals

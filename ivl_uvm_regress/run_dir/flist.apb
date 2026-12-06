@@ -1,6 +1,0 @@
-${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_pkg.sv
-+incdir+../../ivl_uvm_examples/apb_requester/sv_src
-../../ivl_uvm_examples/apb_requester/sv_src/apb_req_if.sv
-../../ivl_uvm_examples/apb_requester/sv_src/apb_req_pkg.sv
-../../ivl_uvm_examples/apb_requester/sv_src/apb_completer_dut.sv
-../../ivl_uvm_examples/apb_requester/sv_src/apb_req_tb_dut_top.sv

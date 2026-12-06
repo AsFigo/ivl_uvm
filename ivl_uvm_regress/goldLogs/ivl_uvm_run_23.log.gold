@@ -31,4 +31,16 @@ UVM_INFO @ 0 [CHILDREN_WALK] PASS  agent full name        got='uvm_test_top.env.
 UVM_INFO @ 0 [CHILDREN_WALK] PASS  agent depth            got=3
 UVM_INFO @ 0 [CHILDREN_WALK] PASS  env children           got=2
 UVM_INFO @ 0 [CHILDREN_WALK] CHILDREN_WALK: PASS (8 checks, 0 failed)
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 33
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 0 [CHILDREN_WALK] PASS  final order            got='uvm_test_top env agent_a agent_b '

@@ -27,6 +27,18 @@ UVM_INFO @ 0 [d10] run_phase
 UVM_INFO @ 0 [d20] run_phase
 UVM_INFO @ 0 [d30] run_phase
 UVM_INFO @ 0 [tick] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 29
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 3000 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 3000 [FORK_RUN] PASS  run_test end time    got=30
 UVM_INFO @ 3000 [FORK_RUN] PASS  run phase starts     got='0 0 0 0 '
 UVM_INFO @ 3000 [FORK_RUN] PASS  ticks by the end     got=4

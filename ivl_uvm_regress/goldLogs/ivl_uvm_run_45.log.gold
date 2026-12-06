@@ -58,6 +58,18 @@ s1                             trace_seq  -     @18
   req                          object     -     <null>          
   rsp                          object     -     <null>          
 ----------------------------------------------------------------
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 49
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 4000 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 4000 [SEQM] PASS  hooks of one sequence          got='s1.pre_start s1.pre_body s1.body s1.pre_do:1 s1.mid_do s1.post_do s1.post_body s1.post_start '
 UVM_INFO @ 4000 [SEQM] PASS  hooks with a child             got='p.pre_start p.pre_body p.body c.pre_start p.pre_do:0 p.mid_do c.body c.pre_do:1 c.mid_do c.post_do p.post_do c.post_start p.post_body p.post_start '
 UVM_INFO @ 4000 [SEQM] PASS  state before start             got=1

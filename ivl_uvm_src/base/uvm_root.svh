@@ -104,6 +104,7 @@ endfunction : get
 task uvm_root::run_test(string test_name = "");
   this.m_do_timeout_settings();
   m_ivl_uvm_run_test(.test_name(test_name));
+  report_summarize();
 endtask : run_test
 
 function void uvm_root::find_all(string comp_match,

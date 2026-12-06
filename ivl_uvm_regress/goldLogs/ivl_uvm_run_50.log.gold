@@ -92,3 +92,15 @@ UVM_INFO @ 0 [seq_item_export] run_phase
 UVM_ERROR @ 100 [TRY_NEXT_BLOCKED] try_next_item: a sequence has the sequencer but sent no item in the time step; the driver should call get_next_item instead
 PASS: try_next_item returns null while a sequence is slow
 tlm_misuse: 3 passed, 0 failed
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 80
+UVM_WARNING : 1
+UVM_ERROR : 9
+UVM_FATAL : 0
+[1;31m
+Test FAILED with 9 error(s), look for UVM_ERROR in log file
+[0m
+UVM_INFO @ 1100 [IVL_UVM] Thanks for using IVL_UVM Package

@@ -27,6 +27,18 @@ UVM_INFO @ 0 [drv] run_phase
 UVM_INFO @ 0 [seq_item_port] run_phase
 UVM_INFO @ 0 [sqr] run_phase
 UVM_INFO @ 0 [seq_item_export] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 29
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 5500 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 5500 [SQR] PASS  sequencer type name            got='uvm_sequencer'
 UVM_INFO @ 5500 [SQR] PASS  sequencer full name            got='uvm_test_top.sqr'
 UVM_INFO @ 5500 [SQR] PASS  grant times                    got='5 15 25 35 45 '

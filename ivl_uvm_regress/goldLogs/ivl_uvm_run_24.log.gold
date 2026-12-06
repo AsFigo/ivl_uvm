@@ -37,6 +37,18 @@ UVM_INFO @ 0 [a2] run_phase
 UVM_INFO @ 0 [leaf] run_phase
 UVM_INFO @ 0 [env2] run_phase
 UVM_INFO @ 0 [b1] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 39
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 0 [DEEP_TREE] PASS  build order          got='uvm_test_top env1 a1 a2 leaf env2 b1 '
 UVM_INFO @ 0 [DEEP_TREE] PASS  connect order        got='a1 leaf a2 env1 b1 env2 uvm_test_top '
 UVM_INFO @ 0 [DEEP_TREE] PASS  report order         got='a1 leaf a2 env1 b1 env2 uvm_test_top '

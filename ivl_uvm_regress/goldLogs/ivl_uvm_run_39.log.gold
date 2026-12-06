@@ -50,6 +50,18 @@ UVM_INFO @ 0 [drv] run_phase
 UVM_INFO @ 0 [mon] run_phase
 UVM_INFO @ 0 [agt1] run_phase
 UVM_INFO @ 0 [mon] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 40
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 0 [TOPO] PASS  all components                 got='uvm_test_top uvm_test_top.env uvm_test_top.env.agt0 uvm_test_top.env.agt0.drv uvm_test_top.env.agt0.mon uvm_test_top.env.agt1 uvm_test_top.env.agt1.mon '
 UVM_INFO @ 0 [TOPO] PASS  drivers                        got='uvm_test_top.env.agt0.drv '
 UVM_INFO @ 0 [TOPO] PASS  monitors                       got='uvm_test_top.env.agt0.mon uvm_test_top.env.agt1.mon '

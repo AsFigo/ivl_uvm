@@ -42,7 +42,7 @@ bit report_summarize_done;
 
 int unsigned ivl_uvm_max_quit_count = '1;
 
-string log_id = "IVL_GO2UVM";
+string log_id = "IVL_UVM";
 
 // The nine common phases, in the order run_test runs them. Used until the
 // phase objects of the BCL are ported.

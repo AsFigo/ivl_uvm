@@ -74,6 +74,18 @@ UVM_INFO @ 0 [sub_b] run_phase
 UVM_INFO @ 0 [analysis_imp] run_phase
 UVM_INFO @ 0 [sub_c] run_phase
 UVM_INFO @ 0 [analysis_imp] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 60
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 2000 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 2000 [ANA] PASS  delivery order                 got='A1 B1 C1 A2 B2 C2 A3 B3 C3 '
 UVM_INFO @ 2000 [ANA] PASS  subscriber A                   got='1 2 3 '
 UVM_INFO @ 2000 [ANA] PASS  subscriber B                   got='1 2 3 '

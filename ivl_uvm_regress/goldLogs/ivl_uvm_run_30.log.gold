@@ -32,6 +32,18 @@ UVM_INFO @ 0 [a_orph] run_phase
 UVM_INFO @ 0 [kid] run_phase
 UVM_INFO @ 0 [uvm_test_top] run_phase
 UVM_INFO @ 0 [z_orph] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 34
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 0 [UVM_ROOT] PASS  test is a child of top    
 UVM_INFO @ 0 [UVM_ROOT] PASS  test parent is uvm_top    
 UVM_INFO @ 0 [UVM_ROOT] PASS  children after run         got='a_orph uvm_test_top z_orph '

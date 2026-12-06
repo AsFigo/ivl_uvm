@@ -20,3 +20,15 @@ UVM_INFO @ 1000 [RUN_PHASES] PASS  phase order                got='build connect
 UVM_INFO @ 1000 [RUN_PHASES] PASS  test full name             got='uvm_test_top'
 UVM_INFO @ 1000 [RUN_PHASES] PASS  item name                  got='item'
 UVM_INFO @ 1000 [RUN_PHASES] RUN_PHASES: PASS (3 checks, 0 failed)
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 14
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 1000 [IVL_UVM] Thanks for using IVL_UVM Package

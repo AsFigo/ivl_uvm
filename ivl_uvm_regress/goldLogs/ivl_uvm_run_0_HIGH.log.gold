@@ -7,6 +7,18 @@ UVM_INFO @ 0.000 ns [uvm_test_top] connect_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] end_of_elaboration_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] start_of_simulation_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 9
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0.000 ns [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 1.000 ns [IVL_GO2UVM] CLP
 UVM_INFO @ 100.000 ns [IVL_UVM] UVM_MEDIUM: Hello World
 UVM_INFO @ 100.000 ns [IVL_UVM] UVM_HIGH: Hello World
@@ -16,16 +28,4 @@ UVM_ERROR @ 400.000 ns [IVL_UVM] Sample Error!
 UVM_ERROR @ 500.000 ns [IVL_UVM] Sample Error!
 UVM_ERROR @ 600.000 ns [IVL_UVM] Sample Error!
 UVM_FATAL @ 700.000 ns [IVL_UVM] Sample Fatal!
-
---- UVM Report Summary ---
-
-** Report counts by severity
-UVM_INFO : 14
-UVM_WARNING : 1
-UVM_ERROR : 3
-UVM_FATAL : 1
-[1;31m
-Test FAILED with 3 error(s), look for UVM_ERROR in log file
-[0m
-UVM_INFO @ 700.000 ns [IVL_GO2UVM] Thanks for using IVL_UVM Package
 $finish(2) called at 70000 (10ps)

@@ -25,6 +25,18 @@ UVM_INFO @ 0 [dflt] run_phase
 UVM_INFO @ 0 [uvm_test_top] run_phase
 UVM_INFO @ 0 [agt] run_phase
 UVM_INFO @ 0 [mon] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 27
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 2500 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 2500 [MONITOR] PASS  monitor full name          got='uvm_test_top.agt.mon'
 UVM_INFO @ 2500 [MONITOR] PASS  monitor type name          got='my_monitor'
 UVM_INFO @ 2500 [MONITOR] PASS  monitor parent is agent    got=1

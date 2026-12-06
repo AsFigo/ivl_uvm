@@ -17,6 +17,18 @@ UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
 UVM_INFO @ 0 [uvm_test_top] run_phase
 UVM_INFO @ 0 [c1] run_phase
 UVM_INFO @ 0 [c2] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 19
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 0 [OBJECTIONS] PASS  objection object     got=1
 UVM_INFO @ 0 [OBJECTIONS] PASS  c1 totals            got='0 1 3 2 0 '
 UVM_INFO @ 0 [OBJECTIONS] PASS  c2 total             got='0 '

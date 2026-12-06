@@ -4,6 +4,19 @@ Changelog
 2026-12
 -------
 
+APB example and report summary
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* New ``ivl_uvm_examples``: an APB requester UVC with a directed test and a small APB completer
+  (:doc:`examples`). ``make vwapb`` runs it, and it is part of ``make check``.
+* The UVM report summary is now printed at the end of ``run_test``, as the BCL does. Before, it was
+  printed only when the module ``ivl_uvm_cmdline_processor`` was elaborated, so a test that did not
+  name it with ``-s`` ended without it. A testbench that prints after ``run_test`` returns shows
+  those lines below the summary, and the summary does not count them.
+* The phase messages of a component and the message of ``uvm_test`` use the name of the component as
+  the message ID. They were counted twice in the ``UVM_INFO`` total and now count once.
+* The closing line of the summary (``Thanks for using IVL_UVM Package``) has the ID ``IVL_UVM``.
+
 TLM ports
 ^^^^^^^^^
 

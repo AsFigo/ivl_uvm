@@ -52,3 +52,15 @@ PASS: items in order:  v0 v1 v2 v3 v4
 PASS: no idle poll between the five items
 PASS: imp_decl routes write_exp and write_act
 try_next_item_b2b: 3 passed, 0 failed
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 50
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 500 [IVL_UVM] Thanks for using IVL_UVM Package

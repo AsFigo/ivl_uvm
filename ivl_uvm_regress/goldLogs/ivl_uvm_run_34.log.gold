@@ -23,4 +23,4 @@ UVM_FATAL : 0
 [1;31m
 Test FAILED with 1 error(s), look for UVM_ERROR in log file
 [0m
-UVM_INFO @ 300.000 ns [IVL_GO2UVM] Thanks for using IVL_UVM Package
+UVM_INFO @ 300.000 ns [IVL_UVM] Thanks for using IVL_UVM Package

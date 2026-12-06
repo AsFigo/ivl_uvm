@@ -38,6 +38,18 @@ UVM_INFO @ 0 [drv] run_phase
 UVM_INFO @ 0 [seq_item_port] run_phase
 UVM_INFO @ 0 [sqr] run_phase
 UVM_INFO @ 0 [seq_item_export] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 30
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 3700 [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 3700 [PULL] PASS  idle driver                    got='avail=0 try=null'
 UVM_INFO @ 3700 [PULL] PASS  get_next_item                  got='val=1 at 20'
 UVM_INFO @ 3700 [PULL] PASS  peek then get                  got='peek=2 same=1 get=2 same=1'

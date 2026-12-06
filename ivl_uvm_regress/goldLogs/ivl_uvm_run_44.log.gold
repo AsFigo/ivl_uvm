@@ -70,4 +70,4 @@ UVM_FATAL : 0
 [5;34m
 *** Congratulations! Test PASSED with NO UVM_ERRORs ***
 [0m
-UVM_INFO @ 3000 [IVL_GO2UVM] Thanks for using IVL_UVM Package
+UVM_INFO @ 3000 [IVL_UVM] Thanks for using IVL_UVM Package

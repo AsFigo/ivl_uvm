@@ -9,6 +9,18 @@ UVM_INFO @ 0.000 ns [uvm_test_top] connect_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] end_of_elaboration_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] start_of_simulation_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 13
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0.000 ns [IVL_UVM] Thanks for using IVL_UVM Package
 UVM_INFO @ 1.000 ns [IVL_GO2UVM] CLP
 UVM_INFO @ 100.000 ns [IVL_UVM] UVM_MEDIUM: Hello World
 ----------------------------------
@@ -17,15 +29,3 @@ Name        Type       Size  Value
 uvm_object  <unknown>  -     @5   
 ----------------------------------
 $finish(2) called at 10000 (10ps)
-
---- UVM Report Summary ---
-
-** Report counts by severity
-UVM_INFO : 16
-UVM_WARNING : 0
-UVM_ERROR : 0
-UVM_FATAL : 0
-[5;34m
-*** Congratulations! Test PASSED with NO UVM_ERRORs ***
-[0m
-UVM_INFO @ 100.000 ns [IVL_GO2UVM] Thanks for using IVL_UVM Package

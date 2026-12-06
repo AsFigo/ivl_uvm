@@ -39,7 +39,7 @@ endclass : uvm_test
 function uvm_test::new (string name = "uvm_test",
                         uvm_component parent = null);
   super.new (name, parent);
-  `g2u_display ("%m");
+  `uvm_info(this.get_name(), "%m", UVM_MEDIUM)
 endfunction : new
 
 `endif // IVL_UVM_TEST_SVH

@@ -1,4 +1,4 @@
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 1.000 ns [IVL_GO2UVM] CLP
 UVM_INFO @ 100.000 ns [IVL_UVM] UVM_MEDIUM: Hello World
@@ -27,7 +27,7 @@ $finish(2) called at 20000 (10ps)
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO : 27
+UVM_INFO : 26
 UVM_WARNING : 0
 UVM_ERROR : 0
 UVM_FATAL : 0

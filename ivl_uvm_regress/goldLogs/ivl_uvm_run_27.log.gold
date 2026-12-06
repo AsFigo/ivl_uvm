@@ -1,17 +1,17 @@
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: nba_test
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [RNTST] Running test nba_test...
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [c] build_phase
+UVM_INFO @ 0 [c] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [c] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
+UVM_INFO @ 0 [c] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [c] run_phase
 UVM_INFO @ 2500 [NBA_RAISE] PASS  run_test end time    got=25
 UVM_INFO @ 2500 [NBA_RAISE] PASS  component finished   got=1
 UVM_INFO @ 2500 [NBA_RAISE] NBA_RAISE: PASS (2 checks, 0 failed)

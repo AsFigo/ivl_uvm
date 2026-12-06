@@ -1,28 +1,28 @@
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: topo_test
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [RNTST] Running test topo_test...
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [env] build_phase
+UVM_INFO @ 0 [agt0] build_phase
+UVM_INFO @ 0 [drv] build_phase
+UVM_INFO @ 0 [mon] build_phase
+UVM_INFO @ 0 [agt1] build_phase
+UVM_INFO @ 0 [mon] build_phase
+UVM_INFO @ 0 [drv] connect_phase
+UVM_INFO @ 0 [mon] connect_phase
+UVM_INFO @ 0 [agt0] connect_phase
+UVM_INFO @ 0 [mon] connect_phase
+UVM_INFO @ 0 [agt1] connect_phase
+UVM_INFO @ 0 [env] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [drv] end_of_elaboration_phase
+UVM_INFO @ 0 [mon] end_of_elaboration_phase
+UVM_INFO @ 0 [agt0] end_of_elaboration_phase
+UVM_INFO @ 0 [mon] end_of_elaboration_phase
+UVM_INFO @ 0 [agt1] end_of_elaboration_phase
+UVM_INFO @ 0 [env] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
 UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
 -------------------------------------
 Name          Type        Size  Value
@@ -36,20 +36,20 @@ uvm_test_top  topo_test   -     @6
       mon     my_monitor  -     @14  
 -------------------------------------
 
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [drv] start_of_simulation_phase
+UVM_INFO @ 0 [mon] start_of_simulation_phase
+UVM_INFO @ 0 [agt0] start_of_simulation_phase
+UVM_INFO @ 0 [mon] start_of_simulation_phase
+UVM_INFO @ 0 [agt1] start_of_simulation_phase
+UVM_INFO @ 0 [env] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [env] run_phase
+UVM_INFO @ 0 [agt0] run_phase
+UVM_INFO @ 0 [drv] run_phase
+UVM_INFO @ 0 [mon] run_phase
+UVM_INFO @ 0 [agt1] run_phase
+UVM_INFO @ 0 [mon] run_phase
 UVM_INFO @ 0 [TOPO] PASS  all components                 got='uvm_test_top uvm_test_top.env uvm_test_top.env.agt0 uvm_test_top.env.agt0.drv uvm_test_top.env.agt0.mon uvm_test_top.env.agt1 uvm_test_top.env.agt1.mon '
 UVM_INFO @ 0 [TOPO] PASS  drivers                        got='uvm_test_top.env.agt0.drv '
 UVM_INFO @ 0 [TOPO] PASS  monitors                       got='uvm_test_top.env.agt0.mon uvm_test_top.env.agt1.mon '

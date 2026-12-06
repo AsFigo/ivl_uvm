@@ -1,40 +1,40 @@
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: ap_test
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [RNTST] Running test ap_test...
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [exp] build_phase
+UVM_INFO @ 0 [mon] build_phase
+UVM_INFO @ 0 [ap] build_phase
+UVM_INFO @ 0 [lonely_ap] build_phase
+UVM_INFO @ 0 [sub_a] build_phase
+UVM_INFO @ 0 [analysis_imp] build_phase
+UVM_INFO @ 0 [sub_b] build_phase
+UVM_INFO @ 0 [analysis_imp] build_phase
+UVM_INFO @ 0 [sub_c] build_phase
+UVM_INFO @ 0 [analysis_imp] build_phase
+UVM_INFO @ 0 [exp] connect_phase
+UVM_INFO @ 0 [ap] connect_phase
+UVM_INFO @ 0 [lonely_ap] connect_phase
+UVM_INFO @ 0 [mon] connect_phase
+UVM_INFO @ 0 [analysis_imp] connect_phase
+UVM_INFO @ 0 [sub_a] connect_phase
+UVM_INFO @ 0 [analysis_imp] connect_phase
+UVM_INFO @ 0 [sub_b] connect_phase
+UVM_INFO @ 0 [analysis_imp] connect_phase
+UVM_INFO @ 0 [sub_c] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [exp] end_of_elaboration_phase
+UVM_INFO @ 0 [ap] end_of_elaboration_phase
+UVM_INFO @ 0 [lonely_ap] end_of_elaboration_phase
+UVM_INFO @ 0 [mon] end_of_elaboration_phase
+UVM_INFO @ 0 [analysis_imp] end_of_elaboration_phase
+UVM_INFO @ 0 [sub_a] end_of_elaboration_phase
+UVM_INFO @ 0 [analysis_imp] end_of_elaboration_phase
+UVM_INFO @ 0 [sub_b] end_of_elaboration_phase
+UVM_INFO @ 0 [analysis_imp] end_of_elaboration_phase
+UVM_INFO @ 0 [sub_c] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
 UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
 --------------------------------------------------
 Name              Type                 Size  Value
@@ -52,28 +52,28 @@ uvm_test_top      ap_test              -     @8
     analysis_imp  uvm_analysis_imp     -     @19  
 --------------------------------------------------
 
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [exp] start_of_simulation_phase
+UVM_INFO @ 0 [ap] start_of_simulation_phase
+UVM_INFO @ 0 [lonely_ap] start_of_simulation_phase
+UVM_INFO @ 0 [mon] start_of_simulation_phase
+UVM_INFO @ 0 [analysis_imp] start_of_simulation_phase
+UVM_INFO @ 0 [sub_a] start_of_simulation_phase
+UVM_INFO @ 0 [analysis_imp] start_of_simulation_phase
+UVM_INFO @ 0 [sub_b] start_of_simulation_phase
+UVM_INFO @ 0 [analysis_imp] start_of_simulation_phase
+UVM_INFO @ 0 [sub_c] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [exp] run_phase
+UVM_INFO @ 0 [mon] run_phase
+UVM_INFO @ 0 [ap] run_phase
+UVM_INFO @ 0 [lonely_ap] run_phase
+UVM_INFO @ 0 [sub_a] run_phase
+UVM_INFO @ 0 [analysis_imp] run_phase
+UVM_INFO @ 0 [sub_b] run_phase
+UVM_INFO @ 0 [analysis_imp] run_phase
+UVM_INFO @ 0 [sub_c] run_phase
+UVM_INFO @ 0 [analysis_imp] run_phase
 UVM_INFO @ 2000 [ANA] PASS  delivery order                 got='A1 B1 C1 A2 B2 C2 A3 B3 C3 '
 UVM_INFO @ 2000 [ANA] PASS  subscriber A                   got='1 2 3 '
 UVM_INFO @ 2000 [ANA] PASS  subscriber B                   got='1 2 3 '

@@ -1,4 +1,4 @@
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [AGENT] PASS  default is_active            got=1
 UVM_INFO @ 0 [AGENT] PASS  default get_is_active        got=1
 UVM_INFO @ 0 [AGENT] PASS  uvm_agent type name          got='uvm_agent'
@@ -7,53 +7,53 @@ UVM_INFO @ 0 [AGENT] PASS  assigned passive             got=0
 UVM_INFO @ 0 [AGENT] PASS  override through base        got=0
 UVM_INFO @ 0 [AGENT] PASS  override keeps is_active     got=1
 UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: agent_test
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [RNTST] Running test agent_test...
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [dflt] build_phase
+UVM_INFO @ 0 [mon_only] build_phase
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [env] build_phase
+UVM_INFO @ 0 [act_agt] build_phase
+UVM_INFO @ 0 [drv] build_phase
+UVM_INFO @ 0 [mon] build_phase
+UVM_INFO @ 0 [pas_agt] build_phase
+UVM_INFO @ 0 [mon] build_phase
+UVM_INFO @ 0 [dflt] connect_phase
+UVM_INFO @ 0 [mon_only] connect_phase
+UVM_INFO @ 0 [drv] connect_phase
+UVM_INFO @ 0 [mon] connect_phase
+UVM_INFO @ 0 [act_agt] connect_phase
+UVM_INFO @ 0 [mon] connect_phase
+UVM_INFO @ 0 [pas_agt] connect_phase
+UVM_INFO @ 0 [env] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [dflt] end_of_elaboration_phase
+UVM_INFO @ 0 [mon_only] end_of_elaboration_phase
+UVM_INFO @ 0 [drv] end_of_elaboration_phase
+UVM_INFO @ 0 [mon] end_of_elaboration_phase
+UVM_INFO @ 0 [act_agt] end_of_elaboration_phase
+UVM_INFO @ 0 [mon] end_of_elaboration_phase
+UVM_INFO @ 0 [pas_agt] end_of_elaboration_phase
+UVM_INFO @ 0 [env] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
+UVM_INFO @ 0 [dflt] start_of_simulation_phase
+UVM_INFO @ 0 [mon_only] start_of_simulation_phase
+UVM_INFO @ 0 [drv] start_of_simulation_phase
+UVM_INFO @ 0 [mon] start_of_simulation_phase
+UVM_INFO @ 0 [act_agt] start_of_simulation_phase
+UVM_INFO @ 0 [mon] start_of_simulation_phase
+UVM_INFO @ 0 [pas_agt] start_of_simulation_phase
+UVM_INFO @ 0 [env] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [dflt] run_phase
+UVM_INFO @ 0 [mon_only] run_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [env] run_phase
+UVM_INFO @ 0 [act_agt] run_phase
+UVM_INFO @ 0 [drv] run_phase
+UVM_INFO @ 0 [mon] run_phase
+UVM_INFO @ 0 [pas_agt] run_phase
+UVM_INFO @ 0 [mon] run_phase
 UVM_INFO @ 0 [AGENT] PASS  active full name             got='uvm_test_top.env.act_agt'
 UVM_INFO @ 0 [AGENT] PASS  active type name             got='my_agent'
 UVM_INFO @ 0 [AGENT] PASS  active stays active          got=1

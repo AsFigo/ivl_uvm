@@ -1,32 +1,32 @@
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: fork_test
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0 [RNTST] Running test fork_test...
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] build_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] connect_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] end_of_elaboration_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] start_of_simulation_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
-UVM_INFO @ 0 [IVL_GO2UVM] run_phase
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [d10] build_phase
+UVM_INFO @ 0 [d20] build_phase
+UVM_INFO @ 0 [d30] build_phase
+UVM_INFO @ 0 [tick] build_phase
+UVM_INFO @ 0 [d10] connect_phase
+UVM_INFO @ 0 [d20] connect_phase
+UVM_INFO @ 0 [d30] connect_phase
+UVM_INFO @ 0 [tick] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [d10] end_of_elaboration_phase
+UVM_INFO @ 0 [d20] end_of_elaboration_phase
+UVM_INFO @ 0 [d30] end_of_elaboration_phase
+UVM_INFO @ 0 [tick] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
+UVM_INFO @ 0 [d10] start_of_simulation_phase
+UVM_INFO @ 0 [d20] start_of_simulation_phase
+UVM_INFO @ 0 [d30] start_of_simulation_phase
+UVM_INFO @ 0 [tick] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [d10] run_phase
+UVM_INFO @ 0 [d20] run_phase
+UVM_INFO @ 0 [d30] run_phase
+UVM_INFO @ 0 [tick] run_phase
 UVM_INFO @ 3000 [FORK_RUN] PASS  run_test end time    got=30
 UVM_INFO @ 3000 [FORK_RUN] PASS  run phase starts     got='0 0 0 0 '
 UVM_INFO @ 3000 [FORK_RUN] PASS  ticks by the end     got=4

@@ -320,23 +320,23 @@ function uvm_component uvm_component::m_ivl_create_component(string name,
 endfunction : m_ivl_create_component
 
 function void uvm_component::build_phase(uvm_phase phase);
-  `g2u_display ("build_phase", UVM_HIGH)
+  `uvm_info(this.get_name(), "build_phase", UVM_HIGH)
 endfunction : build_phase
 
 function void uvm_component::connect_phase(uvm_phase phase);
-  `g2u_display ("connect_phase", UVM_HIGH)
+  `uvm_info(this.get_name(), "connect_phase", UVM_HIGH)
 endfunction : connect_phase
 
 function void uvm_component::end_of_elaboration_phase(uvm_phase phase);
-  `g2u_display ("end_of_elaboration_phase", UVM_HIGH)
+  `uvm_info(this.get_name(), "end_of_elaboration_phase", UVM_HIGH)
 endfunction : end_of_elaboration_phase
 
 function void uvm_component::start_of_simulation_phase(uvm_phase phase);
-  `g2u_display ("start_of_simulation_phase", UVM_HIGH)
+  `uvm_info(this.get_name(), "start_of_simulation_phase", UVM_HIGH)
 endfunction : start_of_simulation_phase
 
 task uvm_component::run_phase(uvm_phase phase);
-  `g2u_display ("run_phase", UVM_HIGH)
+  `uvm_info(this.get_name(), "run_phase", UVM_HIGH)
 endtask : run_phase
 
 function void uvm_component::extract_phase(uvm_phase phase);

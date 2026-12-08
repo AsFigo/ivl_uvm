@@ -62,5 +62,13 @@ uvm_default_factory m_ivl_factory;
 // (Icarus has no wait on a class property); each waiter rechecks its sequencer.
 event m_ivl_uvm_sqr_changed;
 
+// 1 while run_test walks the build phase: a uvm_config_db set then takes the
+// precedence 1000 minus the depth of the setting component.
+bit m_ivl_uvm_in_build = 0;
+
+// Triggered when a resource is written (uvm_resource#(T)::write); wait_modified
+// polls it, since Icarus has no wait on a class property.
+event m_ivl_uvm_rsrc_written;
+
 `endif // IVL_UVM_PKG_GLOBALS_SVH
 `endif // IVL_UVM

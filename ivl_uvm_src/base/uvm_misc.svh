@@ -181,6 +181,29 @@ function uvm_radix_enum m_ivl_uvm_radix(int flag);
   endcase
 endfunction : m_ivl_uvm_radix
 
+
+// Function: uvm_has_wildcard
+//
+// Returns 1 if arg is a regex (between slashes) or has a glob (* + ?).
+// 1.1d loops with foreach over the string; Icarus does not support that
+// ("SORRY: function $low() argument object code is 616"), so a for loop.
+function automatic bit uvm_has_wildcard (string arg);
+  int i;
+  uvm_has_wildcard = 0;
+
+  //if it is a regex then return true
+  if ((arg.len() > 1) && (arg[0] == "/") && (arg[arg.len()-1] == "/")) begin
+    return 1;
+  end
+
+  //check if it has globs
+  for (i = 0; i < arg.len(); i++) begin
+    if ((arg[i] == "*") || (arg[i] == "+") || (arg[i] == "?")) begin
+      uvm_has_wildcard = 1;
+    end
+  end
+endfunction : uvm_has_wildcard
+
 `else
 
 //------------------------------------------------------------------------------

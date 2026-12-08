@@ -58,11 +58,11 @@ UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
 ----------------------------------
 Name          Type     Size  Value
 ----------------------------------
-uvm_test_top  ft_test  -     @5   
-  env         ft_env   -     @8   
-    agent_a   ft_comp  -     @10  
-    agent_b   ft_comp  -     @9   
-zz_orph       ft_comp  -     @4   
+uvm_test_top  ft_test  -     @6   
+  env         ft_env   -     @9   
+    agent_a   ft_comp  -     @11  
+    agent_b   ft_comp  -     @10  
+zz_orph       ft_comp  -     @5   
 ----------------------------------
 
 UVM_INFO @ 0 [FIND_TOPO] FIND_TOPO: PASS (14 checks, 0 failed)

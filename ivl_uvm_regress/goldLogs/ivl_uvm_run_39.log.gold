@@ -27,13 +27,13 @@ UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
 -------------------------------------
 Name          Type        Size  Value
 -------------------------------------
-uvm_test_top  topo_test   -     @6   
-  env         top_env     -     @9   
-    agt0      my_agent    -     @10  
-      drv     my_driver   -     @13  
-      mon     my_monitor  -     @12  
-    agt1      my_agent    -     @11  
-      mon     my_monitor  -     @14  
+uvm_test_top  topo_test   -     @7   
+  env         top_env     -     @10  
+    agt0      my_agent    -     @11  
+      drv     my_driver   -     @14  
+      mon     my_monitor  -     @13  
+    agt1      my_agent    -     @12  
+      mon     my_monitor  -     @15  
 -------------------------------------
 
 UVM_INFO @ 0 [drv] start_of_simulation_phase

@@ -42,6 +42,7 @@ package ivl_uvm_pkg;
   `include "ivl_uvm_patches.svh"
   `include "ivl_uvm_msg.svh"
   `include "base/uvm_misc.svh"
+  `include "base/uvm_regex.svh"
   `include "ivl_uvm_pkg_globals.svh"
   `include "base/uvm_globals.svh"
   `include "base/uvm_object.svh"
@@ -127,7 +128,9 @@ package ivl_uvm_pkg;
     // whole tree, one phase after the other (build, run and final top-down, as
     // in the BCL; the others bottom-up).
     u_ph_0 = new();
+    m_ivl_uvm_in_build = 1;
     uvm_top.m_ivl_uvm_walk_children(IVL_UVM_PHASE_BUILD, u_ph_0, IVL_UVM_TOP_DOWN_PH);
+    m_ivl_uvm_in_build = 0;
     uvm_top.m_ivl_uvm_walk_children(IVL_UVM_PHASE_CONNECT, u_ph_0, IVL_UVM_BOTTOM_UP_PH);
     uvm_top.m_ivl_uvm_walk_children(IVL_UVM_PHASE_END_OF_ELABORATION, u_ph_0, IVL_UVM_BOTTOM_UP_PH);
     uvm_top.m_ivl_uvm_walk_children(IVL_UVM_PHASE_START_OF_SIMULATION, u_ph_0, IVL_UVM_BOTTOM_UP_PH);

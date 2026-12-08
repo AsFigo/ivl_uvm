@@ -4,6 +4,14 @@ Changelog
 2026-12
 -------
 
+Configuration database
+^^^^^^^^^^^^^^^^^^^^^^
+
+* ``uvm_resource_pool`` and ``uvm_resource#(T)`` (``t53``), ``uvm_resource_db`` (``t54``) and
+  ``uvm_config_db`` with ``set``, ``get`` and ``exists`` (``t55``), as in UVM 1.1d, on linked lists.
+* ``uvm_agent::build_phase`` reads ``is_active`` from ``uvm_config_db#(uvm_bitstream_t)``, as UVM 1.1d does. A virtual interface is handed to a
+  driver and a monitor the same way (``t56``). This replaces the earlier note that ``is_active`` must be assigned.
+
 APB example and report summary
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

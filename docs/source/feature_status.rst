@@ -104,7 +104,15 @@ are listed on the :doc:`regression` page.
      - Partial
      - ``uvm_root::get``, ``run_test``, ``find``, ``find_all``, ``print_topology`` and
        ``set_timeout``. Tests ``t28``, ``t30``, ``t33`` to ``t36``, ``t39``. See :doc:`limitations`.
-   * - ``uvm_config_db``, factory overrides
+   * - ``uvm_resource_pool``, ``uvm_resource_db``
+     - Partial
+     - Name and type tables, precedence, priorities, scope globs, read-only resources, read and
+       write counts. Tests ``t53``, ``t54``. See :doc:`config_db`.
+   * - ``uvm_config_db``
+     - Partial
+     - ``set``, ``get`` and ``exists``, also for virtual interfaces. No ``wait_modified`` (waiter lists), tracing
+       or ``set_config_*`` yet. Tests ``t55``, ``t56``. See :doc:`config_db`.
+   * - Factory overrides
      - Not yet
      - Planned.
    * - Sequences (``uvm_sequence``)
@@ -124,13 +132,12 @@ are listed on the :doc:`regression` page.
        ``t37``.
    * - ``uvm_agent``
      - Partial
-     - ``is_active`` (default ``UVM_ACTIVE``) and ``get_is_active``. ``build_phase`` does not read
-       ``is_active`` from the configuration settings; set it by assignment. Test ``t38``. See
-       :doc:`limitations`.
+     - ``is_active`` (default ``UVM_ACTIVE``) and ``get_is_active``. ``build_phase`` reads
+       ``is_active`` from ``uvm_config_db``. Tests ``t38``, ``t56``. See :doc:`config_db`.
    * - ``uvm_monitor``
      - Works
-     - Base class for monitors. Test ``t40``. A monitor cannot reach DUT signals through a virtual
-       interface; see :doc:`limitations`.
+     - Base class for monitors. Test ``t40``. A monitor reaches DUT signals through a virtual
+       interface from ``uvm_config_db`` (test ``t56``).
    * - ``uvm_scoreboard``
      - Works
      - Base class for scoreboards. Test ``t41``.
@@ -143,6 +150,6 @@ are listed on the :doc:`regression` page.
      - ``seq_item_port`` (a ``uvm_seq_item_pull_port``) and ``req``. No ``rsp_port``. Tests ``t43``
        to ``t45``, ``t47``. See :doc:`writing_tests`.
    * - Virtual interfaces
-     - Not yet
-     - Icarus does not support virtual interfaces today, so a driver cannot reach DUT signals as it
-       does in standard UVM. See :doc:`limitations`.
+     - Works
+     - A ``virtual`` interface handle is set and read with ``uvm_config_db``, so a driver or a
+       monitor reaches DUT signals as in standard UVM. Test ``t56``. See :doc:`config_db`.

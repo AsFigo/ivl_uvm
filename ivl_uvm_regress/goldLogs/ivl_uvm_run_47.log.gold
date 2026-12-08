@@ -21,11 +21,11 @@ UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
 --------------------------------------------------------
 Name                 Type                    Size  Value
 --------------------------------------------------------
-uvm_test_top         pull_test               -     @6   
-  drv                my_driver               -     @11  
-    seq_item_port    uvm_seq_item_pull_port  -     @12  
-  sqr                uvm_sequencer           -     @9   
-    seq_item_export  uvm_seq_item_pull_imp   -     @10  
+uvm_test_top         pull_test               -     @7   
+  drv                my_driver               -     @12  
+    seq_item_port    uvm_seq_item_pull_port  -     @13  
+  sqr                uvm_sequencer           -     @10  
+    seq_item_export  uvm_seq_item_pull_imp   -     @11  
 --------------------------------------------------------
 
 UVM_INFO @ 0 [seq_item_port] start_of_simulation_phase

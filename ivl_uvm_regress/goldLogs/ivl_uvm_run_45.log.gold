@@ -50,7 +50,7 @@ UVM_INFO @ 0 [seq_item_export] run_phase
 ----------------------------------------------------------------
 Name                           Type       Size  Value           
 ----------------------------------------------------------------
-s1                             trace_seq  -     @18             
+s1                             trace_seq  -     @19             
   depth                        int        32    'd1             
   parent sequence (name)       string     0     ""              
   parent sequence (full name)  string     0     ""              

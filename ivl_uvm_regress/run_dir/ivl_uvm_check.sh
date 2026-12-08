@@ -9,7 +9,7 @@
 # ids, messages, severity counts, final PASSED/FAILED line) is compared as is.
 
 mode=$1; shift
-tests=${*:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 apb}
+tests=${*:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 apb}
 # The golden logs of the unit tests; IVL_UVM_GOLD_DIR points the examples at the same directory.
 gold_dir=${IVL_UVM_GOLD_DIR:-../goldLogs}
 # Targets that are expected to end in a UVM failure: one line per target,
@@ -70,16 +70,23 @@ for t in $tests; do
     done
   fi
 
+  exp_lines=""
   exp_line=""
   if [ -f "$expected_file" ]; then
-    exp_line=$(grep "^$t|" "$expected_file" | head -1)
+    exp_lines=$(grep "^$t|" "$expected_file")
+    exp_line=$(printf '%s\n' "$exp_lines" | head -1)
   fi
-  exp_text=$(printf '%s\n' "$exp_line" | cut -d'|' -f2)
   exp_why=$(printf '%s\n' "$exp_line" | cut -d'|' -f3-)
-  if [ -n "$exp_line" ] && [ "$mode" = check ]; then
-    if [ ! -f "ivl_uvm_run_$t.log" ] || ! grep -F -q -- "$exp_text" "ivl_uvm_run_$t.log"; then
-      echo "  expected failure not seen in ivl_uvm_run_$t.log: $exp_text"; ok=0
-    fi
+  # every expected-failure line of the test must be seen in the run log
+  if [ -n "$exp_lines" ] && [ "$mode" = check ]; then
+    while IFS= read -r one_line; do
+      exp_text=$(printf '%s\n' "$one_line" | cut -d'|' -f2)
+      if [ ! -f "ivl_uvm_run_$t.log" ] || ! grep -F -q -- "$exp_text" "ivl_uvm_run_$t.log"; then
+        echo "  expected failure not seen in ivl_uvm_run_$t.log: $exp_text"; ok=0
+      fi
+    done <<EOF_EXP
+$exp_lines
+EOF_EXP
   fi
 
   for f in ivl_uvm_comp_$t.log ivl_uvm_run_$t.log ivl_uvm_run_${t}_*.log; do

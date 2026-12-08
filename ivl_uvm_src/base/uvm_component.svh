@@ -411,6 +411,14 @@ task uvm_component::m_ivl_uvm_walk_siblings_and_children(ivl_uvm_phase_e id,
   this.m_ivl_uvm_walk_siblings_and_children(id, phase, direction, next_node);
 endtask : m_ivl_uvm_walk_siblings_and_children
 
+// The typedefs of set_config_int / set_config_string / set_config_object, which
+// are not ported yet, as in the BCL. uvm_config_db.svh comes after this file
+// here (before it in the BCL), so the class is declared first.
+typedef class uvm_config_db;
+typedef uvm_config_db #(uvm_bitstream_t) uvm_config_int;
+typedef uvm_config_db #(string) uvm_config_string;
+typedef uvm_config_db #(uvm_object) uvm_config_object;
+
 `else
 
 typedef class uvm_objection;

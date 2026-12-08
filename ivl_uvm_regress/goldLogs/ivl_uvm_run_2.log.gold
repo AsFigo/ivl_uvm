@@ -24,6 +24,6 @@ UVM_INFO @ 100.000 ns [IVL_UVM] UVM_MEDIUM: Hello World
 ----------------------------------
 Name        Type       Size  Value
 ----------------------------------
-uvm_object  <unknown>  -     @7   
+uvm_object  <unknown>  -     @8   
 ----------------------------------
 $finish(2) called at 10000 (10ps)

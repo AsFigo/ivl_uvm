@@ -40,6 +40,7 @@
 `include "base/uvm_root.svh"
 `include "base/uvm_spell_chkr.svh"
 `include "base/uvm_resource.svh"
+`include "base/uvm_resource_db.svh"
 
 `include "seq/uvm_sequence_base.svh"
 

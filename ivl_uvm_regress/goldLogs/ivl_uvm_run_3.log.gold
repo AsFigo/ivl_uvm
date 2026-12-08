@@ -25,7 +25,7 @@ UVM_INFO @ 100.000 ns [IVL_UVM] UVM_MEDIUM: Hello World
 ----------------------------------
 Name        Type       Size  Value
 ----------------------------------
-uvm_object  <unknown>  -     @6   
+uvm_object  <unknown>  -     @7   
 ----------------------------------
 UVM_INFO @ 100.000 ns [IVL_GO2UVM] Expect a UVM_TIMEOUT error in this test
 UVM_ERROR @ 1000000.000 ns [IVL_UVM] Reached Timeout value of: 1000000.000 ns 

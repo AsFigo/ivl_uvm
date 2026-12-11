@@ -41,7 +41,7 @@ uses for APB in place of master and slave.
        the sequence.
    * - ``apb_req_if.sv``, ``apb_completer_dut.sv``, ``apb_req_tb_dut_top.sv``
      - The interface (plain signals, no clocking blocks or modports), the DUT, and the top module
-       that creates the clock, hands the interface to the agent and calls ``run_test``.
+       that creates the clock, puts the interface in ``uvm_config_db`` and calls ``run_test``.
 
 The DUT follows the APB timing: a write is committed at the end of the access cycle, and read data
 is valid during the access cycle.
@@ -65,10 +65,11 @@ and the DUT ports.
 Where it differs from a typical UVM testbench
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* The example was written before ``uvm_config_db`` was ported, so the top module puts the virtual
-  interface in a package variable (``g_apb_vif``) and the agent takes it from there. Because of that,
-  the example has one agent. It can use ``uvm_config_db`` now (:doc:`config_db`).
-* The environment sets ``is_active`` on the agent directly.
+* The top module sets the virtual interface with ``uvm_config_db#(virtual apb_req_if)::set(null,
+  "uvm_test_top.*", "vif", ...)``. The agent gets it in its ``build_phase`` and hands it to the driver
+  and the monitor by assignment, as in a typical UVM testbench (:doc:`config_db`). ``get`` takes its value
+  by ``ref``, so the variable is exactly ``virtual apb_req_if``. The env sets ``is_active`` for the agent with
+  ``uvm_config_db#(uvm_bitstream_t)``, before it creates the agent.
 * The sequence uses ``start_item`` and ``finish_item`` with fixed values. There is no
   ``randomize`` and no ``uvm_do_with``.
 * The agent connects the driver to the sequencer through local handles, because a call through a

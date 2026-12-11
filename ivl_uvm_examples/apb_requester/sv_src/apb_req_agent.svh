@@ -27,7 +27,8 @@
 ////////////////////////////////////////////////////////////////////////
 // Inspired by the APB2 Master UVC of Go2UVM (https://github.com/go2uvm/go2uvm).
 // Builds the monitor and scoreboard always, and the driver and sequencer when
-// the agent is active. The interface comes from the package variable.
+// the agent is active. The agent gets the virtual interface from uvm_config_db
+// and hands it to the monitor and the driver by assignment.
 class apb_req_agent extends uvm_agent;
   apb_req_sequencer     apb_req_sequencer_0;
   apb_req_driver        apb_req_driver_0;
@@ -40,10 +41,12 @@ class apb_req_agent extends uvm_agent;
   // Creates the agent with the given name below parent.
   extern function new(string name, uvm_component parent);
 
-  // Creates the monitor and scoreboard, and the driver and sequencer if active.
+  // Gets the virtual interface from uvm_config_db (a fatal error when none is set), then
+  // creates the monitor and scoreboard, and the driver and sequencer if active.
   extern virtual function void build_phase(uvm_phase phase);
 
-  // Takes the interface from the package variable and connects the components.
+  // Hands the interface to the monitor and the driver, and connects the monitor to the
+  // scoreboard and the driver to the sequencer.
   extern virtual function void connect_phase(uvm_phase phase);
 endclass : apb_req_agent
 
@@ -52,7 +55,12 @@ function apb_req_agent::new(string name, uvm_component parent);
 endfunction : new
 
 function void apb_req_agent::build_phase(uvm_phase phase);
+  bit ok;
   super.build_phase(phase);
+  ok = uvm_config_db #(virtual apb_req_if)::get(this, "", "vif", apb_req_if_0);
+  if (!ok) begin
+    `uvm_fatal("NOVIF", "no virtual interface set for the agent")
+  end
   apb_req_input_monitor_0 = apb_req_input_monitor::type_id::create("apb_req_input_monitor", this);
   apb_req_scoreboard_0 = apb_req_scoreboard::type_id::create("apb_req_scoreboard", this);
   if (this.is_active == UVM_ACTIVE) begin
@@ -70,11 +78,6 @@ function void apb_req_agent::connect_phase(uvm_phase phase);
   uvm_seq_item_pull_port #(apb_req_xactn, apb_req_xactn) sip;
   uvm_analysis_port #(apb_req_xactn) ap;
   uvm_analysis_imp #(apb_req_xactn, apb_req_scoreboard) aimp;
-  apb_req_if_0 = g_apb_vif;
-
-  if (apb_req_if_0 == null) begin
-    `uvm_fatal(this.get_name(), "no virtual interface available")
-  end
   mon = apb_req_input_monitor_0;
   sb = apb_req_scoreboard_0;
   mon.vif = apb_req_if_0;

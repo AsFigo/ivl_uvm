@@ -16,8 +16,9 @@ example is `apb`), and the default `make check` of `ivl_uvm_regress/run_dir` run
 `ivl_uvm_regress/run_dir` refreshes the golden log.
 
 Where Icarus or ivl_uvm lacks something a UVM user would normally use, the example works
-around it and says so in a comment. For example, `uvm_config_db` is not available yet, so the
-top module hands the virtual interface to the agent through a package variable.
+around it and says so in a comment. For example, a fixed-size array inside a class collapses to one
+element on current Icarus, so the APB scoreboard keeps its memory in the package. The virtual
+interface and `is_active` go through `uvm_config_db`, as in a typical UVM testbench.
 
 The APB example is inspired by the APB2 Master UVC of Go2UVM
 (https://github.com/go2uvm/go2uvm). "Requester" and "completer" are the terms Arm uses for

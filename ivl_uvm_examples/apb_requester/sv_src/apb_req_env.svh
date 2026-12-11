@@ -34,7 +34,7 @@ class apb_req_env extends uvm_env;
   // Creates the env with the given name below parent.
   extern function new(string name, uvm_component parent);
 
-  // Creates the agent and makes it active.
+  // Makes the agent active through uvm_config_db, then creates it.
   extern virtual function void build_phase(uvm_phase phase);
 endclass : apb_req_env
 
@@ -44,8 +44,6 @@ endfunction : new
 
 function void apb_req_env::build_phase(uvm_phase phase);
   super.build_phase(phase);
+  uvm_config_db #(uvm_bitstream_t)::set(this, "apb_req_agent", "is_active", UVM_ACTIVE);
   apb_req_agent_0 = apb_req_agent::type_id::create("apb_req_agent", this);
-  // set by assignment (no set_config / uvm_config_db yet), before the
-  // agent's build_phase runs
-  apb_req_agent_0.is_active = UVM_ACTIVE;
 endfunction : build_phase

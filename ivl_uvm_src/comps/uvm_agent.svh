@@ -39,8 +39,10 @@ virtual class uvm_agent extends uvm_component;
   extern function new (string name,
                        uvm_component parent);
 
-  // Calls the base build_phase. is_active is not read from the
-  // configuration settings, which are not ported; set it by assignment.
+  // Calls the base build_phase, then reads is_active from the configuration
+  // settings (uvm_config_db#(uvm_bitstream_t), set for this agent with the
+  // field name "is_active"). The default, UVM_ACTIVE, is kept when nothing is
+  // set.
   extern function void build_phase (uvm_phase phase);
 
   const static string type_name = "uvm_agent";
@@ -58,7 +60,16 @@ function uvm_agent::new (string name,
 endfunction : new
 
 function void uvm_agent::build_phase (uvm_phase phase);
+  int active;
+  uvm_bitstream_t bs;
+  bit got;
   super.build_phase (phase);
+  // as 1.1d: get_config_int("is_active", active), which reads a uvm_bitstream_t
+  got = uvm_config_db #(uvm_bitstream_t)::get(this, "", "is_active", bs);
+  if (got) begin
+    active = bs;
+    is_active = uvm_active_passive_enum'(active);
+  end
 endfunction : build_phase
 
 function string uvm_agent::get_type_name ();

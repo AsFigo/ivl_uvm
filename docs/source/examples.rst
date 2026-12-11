@@ -65,9 +65,9 @@ and the DUT ports.
 Where it differs from a typical UVM testbench
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* ``uvm_config_db`` is not available yet, so the top module puts the virtual interface in a package
-  variable (``g_apb_vif``) and the agent takes it from there. Because of that, the example has one
-  agent.
+* The example was written before ``uvm_config_db`` was ported, so the top module puts the virtual
+  interface in a package variable (``g_apb_vif``) and the agent takes it from there. Because of that,
+  the example has one agent. It can use ``uvm_config_db`` now (:doc:`config_db`).
 * The environment sets ``is_active`` on the agent directly.
 * The sequence uses ``start_item`` and ``finish_item`` with fixed values. There is no
   ``randomize`` and no ``uvm_do_with``.

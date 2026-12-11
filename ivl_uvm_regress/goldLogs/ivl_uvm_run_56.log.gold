@@ -1,0 +1,122 @@
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: agent_test
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test agent_test...
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [a_active] build_phase
+UVM_INFO @ 0 [d] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [a_bits] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [a_enum] build_phase
+UVM_INFO @ 0 [d] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [a_int] build_phase
+UVM_INFO @ 0 [d] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [a_unset] build_phase
+UVM_INFO @ 0 [d] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [e] build_phase
+UVM_INFO @ 0 [a_clash] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [a_clash2] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [d] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_active] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_bits] connect_phase
+UVM_INFO @ 0 [d] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_enum] connect_phase
+UVM_INFO @ 0 [d] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_int] connect_phase
+UVM_INFO @ 0 [d] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_unset] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_clash] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [a_clash2] connect_phase
+UVM_INFO @ 0 [e] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [d] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_active] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_bits] end_of_elaboration_phase
+UVM_INFO @ 0 [d] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_enum] end_of_elaboration_phase
+UVM_INFO @ 0 [d] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_int] end_of_elaboration_phase
+UVM_INFO @ 0 [d] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_unset] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_clash] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [a_clash2] end_of_elaboration_phase
+UVM_INFO @ 0 [e] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
+UVM_INFO @ 0 [d] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_active] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_bits] start_of_simulation_phase
+UVM_INFO @ 0 [d] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_enum] start_of_simulation_phase
+UVM_INFO @ 0 [d] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_int] start_of_simulation_phase
+UVM_INFO @ 0 [d] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_unset] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_clash] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [a_clash2] start_of_simulation_phase
+UVM_INFO @ 0 [e] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [a_active] run_phase
+UVM_INFO @ 0 [a_bits] run_phase
+UVM_INFO @ 0 [a_enum] run_phase
+UVM_INFO @ 0 [a_int] run_phase
+UVM_INFO @ 0 [a_unset] run_phase
+UVM_INFO @ 0 [e] run_phase
+UVM_INFO @ 0 [a_clash] run_phase
+UVM_INFO @ 0 [a_clash2] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 93
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 100 [IVL_UVM] Thanks for using IVL_UVM Package
+UVM_INFO @ 100 [CFG] PASS  a_enum (set as an enum) is ignored: active got=1
+UVM_INFO @ 100 [CFG] PASS  a_enum has a driver                      got=1
+UVM_INFO @ 100 [CFG] PASS  the monitor of a_enum got the interface  got=1
+UVM_INFO @ 100 [CFG] PASS  a_int (set as an int) is ignored: active got=1
+UVM_INFO @ 100 [CFG] PASS  a_int has a driver                       got=1
+UVM_INFO @ 100 [CFG] PASS  a_active (set to ACTIVE as a bitstream) is active got=1
+UVM_INFO @ 100 [CFG] PASS  a_active has a driver                    got=1
+UVM_INFO @ 100 [CFG] PASS  a_bits (set as a uvm_bitstream_t) is passive got=1
+UVM_INFO @ 100 [CFG] PASS  a_bits has no driver                     got=1
+UVM_INFO @ 100 [CFG] PASS  an env int ACTIVE is ignored; the test bitstream PASSIVE got=1
+UVM_INFO @ 100 [CFG] PASS  test bitstream PASSIVE beats env bitstream ACTIVE got=1
+UVM_INFO @ 100 [CFG] PASS  a_unset keeps the default, active        got=1
+UVM_INFO @ 100 [CFG] PASS  a_unset has a driver                     got=1
+UVM_INFO @ 100 [CFG] PASS  the monitor sees what the driver drove (5a) got=90
+UVM_INFO @ 100 [CFG] PASS  the driver got the interface             got=1
+UVM_INFO @ 100 [CFG] PASS  the interface is the very instance       got=1
+UVM_INFO @ 100 [CFG] agent_vif: PASS (16 checks, 0 failed)

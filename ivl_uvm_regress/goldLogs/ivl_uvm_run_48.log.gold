@@ -39,17 +39,17 @@ UVM_INFO @ 0 [UVMTOP] UVM testbench topology:
 --------------------------------------------------
 Name              Type                 Size  Value
 --------------------------------------------------
-uvm_test_top      ap_test              -     @9   
-  exp             uvm_analysis_export  -     @21  
-  mon             my_monitor           -     @12  
-    ap            uvm_analysis_port    -     @13  
-    lonely_ap     uvm_analysis_port    -     @14  
-  sub_a           my_sub               -     @15  
-    analysis_imp  uvm_analysis_imp     -     @16  
-  sub_b           my_sub               -     @17  
-    analysis_imp  uvm_analysis_imp     -     @18  
-  sub_c           my_sub               -     @19  
-    analysis_imp  uvm_analysis_imp     -     @20  
+uvm_test_top      ap_test              -     @10  
+  exp             uvm_analysis_export  -     @22  
+  mon             my_monitor           -     @13  
+    ap            uvm_analysis_port    -     @14  
+    lonely_ap     uvm_analysis_port    -     @15  
+  sub_a           my_sub               -     @16  
+    analysis_imp  uvm_analysis_imp     -     @17  
+  sub_b           my_sub               -     @18  
+    analysis_imp  uvm_analysis_imp     -     @19  
+  sub_c           my_sub               -     @20  
+    analysis_imp  uvm_analysis_imp     -     @21  
 --------------------------------------------------
 
 UVM_INFO @ 0 [exp] start_of_simulation_phase

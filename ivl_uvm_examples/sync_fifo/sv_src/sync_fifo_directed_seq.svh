@@ -33,28 +33,29 @@ task sync_fifo_directed_seq::body();
 
   // Fill the FIFO with 16 entries.
   for (i = 0; i < 16; i++) begin
-    this.send(1'b1, 1'b0, 8'h10 + i);
+    this.send(.wr_en(1'b1), .rd_en(1'b0), .data(8'h10 + i));
   end
 
   // Attempt a write while full.
-  this.send(1'b1, 1'b0, 8'hFF);
+  this.send(.wr_en(1'b1), .rd_en(1'b0), .data(8'hFF));
 
   // Read all 16 entries in FIFO order.
   for (i = 0; i < 16; i++) begin
-    this.send(1'b0, 1'b1);
+    this.send(.wr_en(1'b0), .rd_en(1'b1));
   end
 
   // Attempt a read while empty.
-  this.send(1'b0, 1'b1);
+  this.send(.wr_en(1'b0), .rd_en(1'b1));
 
   // Test simultaneous read and write.
-  this.send(1'b1, 1'b0, 8'hA1);
-  this.send(1'b1, 1'b0, 8'hA2);
-  this.send(1'b1, 1'b1, 8'hA3);
+  this.send(.wr_en(1'b1), .rd_en(1'b0), .data(8'hA1));
+  this.send(.wr_en(1'b1), .rd_en(1'b0), .data(8'hA2));
+  this.send(.wr_en(1'b1), .rd_en(1'b1), .data(8'hA3));
 
   // Read the remaining entries.
-  this.send(1'b0, 1'b1);
-  this.send(1'b0, 1'b1);
+  this.send(.wr_en(1'b0), .rd_en(1'b1));
+  this.send(.wr_en(1'b0), .rd_en(1'b1));
 
   `uvm_info(this.get_name(), "FIFO directed sequence completed", UVM_MEDIUM)
 endtask : body
+

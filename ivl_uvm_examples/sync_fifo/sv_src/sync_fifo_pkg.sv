@@ -6,8 +6,6 @@ package sync_fifo_pkg;
   parameter FIFO_DEPTH = 16;
   parameter ADDR_WIDTH = 4;
 
-  // Virtual interface handle assigned by the testbench top.
-  virtual sync_fifo_if g_sync_fifo_vif;
 
   `include "sync_fifo_transaction.svh"
   `include "sync_fifo_sequencer.svh"

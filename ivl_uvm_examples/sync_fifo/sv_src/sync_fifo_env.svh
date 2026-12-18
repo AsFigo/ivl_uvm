@@ -16,9 +16,8 @@ endfunction : new
 function void sync_fifo_env::build_phase(uvm_phase phase);
   super.build_phase(phase);
 
+  uvm_config_db #(uvm_bitstream_t)::set(this, "sync_fifo_agent", "is_active", UVM_ACTIVE);
+
   sync_fifo_agent_0 =
       sync_fifo_agent::type_id::create("sync_fifo_agent", this);
-
-  // Set active by assignment, following the APB example.
-  sync_fifo_agent_0.is_active = UVM_ACTIVE;
 endfunction : build_phase

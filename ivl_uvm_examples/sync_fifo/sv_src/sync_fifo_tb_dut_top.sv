@@ -34,7 +34,7 @@ module sync_fifo_tb_dut_top;
 
   initial begin
     $timeformat(-9, 0, " ns", 0);
-    g_sync_fifo_vif = sync_fifo_if_0;
+    uvm_config_db #(virtual sync_fifo_if)::set(null, "uvm_test_top.*", "vif", sync_fifo_if_0);
     run_test("sync_fifo_directed_test");
     $finish;
   end

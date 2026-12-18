@@ -1,5 +1,6 @@
 ${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_pkg.sv
 +incdir+../sv_src
+../sv_src/sync_fifo_if.sv
 ../sv_src/sync_fifo_pkg.sv
 ../sv_src/sync_fifo_dut.sv
 ../sv_src/sync_fifo_tb_dut_top.sv

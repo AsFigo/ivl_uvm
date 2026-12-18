@@ -4,6 +4,7 @@ class sync_fifo_agent extends uvm_agent;
   sync_fifo_driver     sync_fifo_driver_0;
   sync_fifo_monitor    sync_fifo_monitor_0;
   sync_fifo_scoreboard sync_fifo_scoreboard_0;
+  virtual sync_fifo_if sync_fifo_if_0;
 
   `uvm_component_utils(sync_fifo_agent)
 
@@ -45,9 +46,15 @@ function void sync_fifo_agent::connect_phase(uvm_phase phase);
   uvm_analysis_port #(sync_fifo_transaction) ap;
   uvm_analysis_imp #(sync_fifo_transaction, sync_fifo_scoreboard) aimp;
 
+  sync_fifo_if_0 = g_sync_fifo_vif;
+  if (sync_fifo_if_0 == null) begin
+    `uvm_fatal(this.get_name(), "no virtual interface available")
+  end
+
   mon = sync_fifo_monitor_0;
   sb = sync_fifo_scoreboard_0;
 
+  mon.vif = sync_fifo_if_0;
   ap = mon.ap;
   aimp = sb.in_export;
   ap.connect(aimp);
@@ -55,6 +62,7 @@ function void sync_fifo_agent::connect_phase(uvm_phase phase);
   if (this.is_active == UVM_ACTIVE) begin
     drv = sync_fifo_driver_0;
     sqr = sync_fifo_sequencer_0;
+    drv.vif = sync_fifo_if_0;
 
     sip = drv.seq_item_port;
     sip.connect(sqr.seq_item_export);

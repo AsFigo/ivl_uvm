@@ -27,11 +27,11 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
    * - ``factory.set_type_override*`` and instance overrides
      - Not yet.
    * - ``uvm_config_db``
-     - Not yet.
+     - ``set``, ``get`` and ``exists`` are ported (:doc:`config_db`), also for virtual interfaces.
+       ``wait_modified`` (with its waiter lists and the wake-up in ``set``) and tracing are not.
    * - ``set_config_int("<agent path>", "is_active", ...)`` makes an agent active or passive
-     - There is no ``set_config_int`` or ``get_config_int``, so code that calls them does not
-       compile. Assign ``is_active`` before the agent's ``build_phase`` runs, for example in the
-       parent's ``build_phase`` right after creating the agent.
+     - There is no ``set_config_int`` or ``get_config_int`` yet, so code that calls them does not
+       compile. Use ``uvm_config_db#(uvm_bitstream_t)::set(this, "<agent path>", "is_active", UVM_PASSIVE)``.
    * - A ``uvm_subscriber`` receives transactions through its ``analysis_export``.
      - It does: connect an analysis port, or an analysis export that leads to it, with ``connect``.
        The export is a ``uvm_analysis_imp`` named ``analysis_imp``.
@@ -92,8 +92,8 @@ IVL_UVM follows standard UVM wherever Icarus allows it. These are the difference
    * - ``reseed`` gives each object its own random seed
      - It has no effect: Icarus does not support random seeding of a class.
    * - Virtual interfaces in drivers and monitors
-     - Icarus does not support virtual interfaces today, so code that reaches DUT signals through a
-       ``virtual`` interface handle does not work. A module-based example is in test ``t7``.
+     - Work, with the handle given through ``uvm_config_db`` (test ``t56``, :doc:`config_db`). A
+       module-based example without them is in test ``t7``.
    * - A component created after the build phase is an error
      - It is not an error. The component gets no ``build_phase``; it takes part in the phases that
        follow.
@@ -106,7 +106,7 @@ Simulator requirements
 
 IVL_UVM runs on a development build of Icarus Verilog. Several SystemVerilog features that the
 standard UVM source depends on are not supported by Icarus yet, for example associative arrays,
-queues and dynamic arrays of class handles, and virtual interfaces. IVL_UVM works around them where it
+queues and dynamic arrays of class handles. IVL_UVM works around them where it
 can; where it cannot, the feature is listed above.
 
 Icarus behaviours to watch for in your own code:

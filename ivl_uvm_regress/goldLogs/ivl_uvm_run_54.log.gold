@@ -1,0 +1,21 @@
+UVM_INFO @ 0 [CFG] PASS  read_by_name in a matching scope         got=1
+UVM_INFO @ 0 [CFG] PASS  value                                    got=4
+UVM_INFO @ 0 [CFG] PASS  read_by_name outside the scope           got=0
+UVM_INFO @ 0 [CFG] PASS  string resource of the same name         got='deep'
+UVM_INFO @ 0 [CFG] PASS  write_by_name                            got=1
+UVM_INFO @ 0 [CFG] PASS  read_by_type                             got=9
+UVM_INFO @ 0 [CFG] PASS  write_by_name outside the scope          got=0
+UVM_INFO @ 0 [CFG] PASS  write_by_type                            got=10
+UVM_INFO @ 0 [CFG] PASS  set_anonymous read by type               got=77
+UVM_INFO @ 0 [CFG] PASS  an empty name finds nothing              got=0
+UVM_INFO @ 0 [CFG] PASS  set_default returns the resource         got=1
+UVM_INFO @ 0 [CFG] PASS  set_default creates a readable resource  got=1
+UVM_INFO @ 0 [CFG] PASS  read_by_type of a type never set is silent and fails got=0
+UVM_INFO @ 0 [CFG] PASS  get_by_name without rpterr is silent     got=1
+
+=== resource pool ===
+depth [top.*] : ?
+depth [top.*] : ?
+dflt [sd.*] : ?
+=== end of resource pool ===
+UVM_INFO @ 0 [CFG] resource_db: PASS (14 checks, 0 failed)

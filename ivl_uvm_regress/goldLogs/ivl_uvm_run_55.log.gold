@@ -1,0 +1,90 @@
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [IVL_GO2UVM] Using UVM_TESTNAME: cfg_test
+UVM_INFO @ 0 [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [RNTST] Running test cfg_test...
+UVM_INFO @ 0 [uvm_test_top] build_phase
+UVM_INFO @ 0 [m] build_phase
+UVM_INFO @ 0 [l] build_phase
+UVM_INFO @ 0 [l2] build_phase
+UVM_INFO @ 0 [l] connect_phase
+UVM_INFO @ 0 [l2] connect_phase
+UVM_INFO @ 0 [m] connect_phase
+UVM_INFO @ 0 [uvm_test_top] connect_phase
+UVM_INFO @ 0 [l] end_of_elaboration_phase
+UVM_INFO @ 0 [l2] end_of_elaboration_phase
+UVM_INFO @ 0 [m] end_of_elaboration_phase
+UVM_INFO @ 0 [uvm_test_top] end_of_elaboration_phase
+UVM_INFO @ 0 [l] start_of_simulation_phase
+UVM_INFO @ 0 [l2] start_of_simulation_phase
+UVM_INFO @ 0 [m] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] start_of_simulation_phase
+UVM_INFO @ 0 [uvm_test_top] run_phase
+UVM_INFO @ 0 [m] run_phase
+UVM_INFO @ 0 [l] run_phase
+UVM_INFO @ 0 [l2] run_phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 24
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 0 [IVL_UVM] Thanks for using IVL_UVM Package
+UVM_INFO @ 0 [CFG] PASS  get by the leaf (ok)                     got=1
+UVM_INFO @ 0 [CFG] PASS  depth precedence: higher component wins  got=10
+UVM_INFO @ 0 [CFG] PASS  sibling l2 sees no x                     got=0
+UVM_INFO @ 0 [CFG] PASS  glob scope m.* reaches l                 got='hello'
+UVM_INFO @ 0 [CFG] PASS  glob scope m.* reaches l2                got='hello'
+UVM_INFO @ 0 [CFG] PASS  scope m.* does not match the test itself got=0
+UVM_INFO @ 0 [CFG] PASS  last set wins after the build phase      got=2
+UVM_INFO @ 0 [CFG] PASS  set again from the same context wins     got=3
+UVM_INFO @ 0 [CFG] PASS  type mismatch: string get of an int      got=0
+UVM_INFO @ 0 [CFG] PASS  int get of an int                        got=1
+UVM_INFO @ 0 [CFG] PASS  value of the int                         got=5
+UVM_INFO @ 0 [CFG] PASS  get of an unknown field                  got=0
+UVM_INFO @ 0 [CFG] PASS  value untouched when get fails           got=77
+UVM_INFO @ 0 [CFG] PASS  exists (set)                             got=1
+UVM_INFO @ 0 [CFG] PASS  exists (not set)                         got=0
+UVM_INFO @ 0 [CFG] PASS  exists (wrong type)                      got=0
+typd not located
+  did you mean typed?
+UVM_INFO @ 0 [CFG] PASS  exists (typo, spell check)               got=0
+UVM_INFO @ 0 [CFG] PASS  an empty instance name from null is seen below got=1
+UVM_INFO @ 0 [CFG] PASS  value of the global setting              got=7
+UVM_INFO @ 0 [CFG] PASS  the same value set again is still seen   got=1
+UVM_INFO @ 0 [CFG] PASS  and has the value                        got=5
+UVM_INFO @ 0 [CFG] PASS  the get is recorded under the reader     got=1
+UVM_INFO @ 0 [CFG] PASS  the reader read count (two gets of typed by lf) got=2
+UVM_INFO @ 0 [CFG] PASS  the set is recorded under the setter     got=1
+UVM_INFO @ 0 [CFG] PASS  same name, int get finds the int         got=1
+UVM_INFO @ 0 [CFG] PASS  same name, int value                     got=11
+UVM_INFO @ 0 [CFG] PASS  same name, string value                  got='eleven'
+UVM_INFO @ 0 [CFG] PASS  glob field name matches                  got=1
+UVM_INFO @ 0 [CFG] PASS  glob field value                         got=3
+UVM_INFO @ 0 [CFG] PASS  glob field name does not match xwf       got=0
+UVM_INFO @ 0 [CFG] PASS  null context get                         got=1
+UVM_INFO @ 0 [CFG] PASS  null context value                       got=9
+UVM_INFO @ 0 [CFG] PASS  visible from the component               got=1
+UVM_INFO @ 0 [CFG] PASS  not visible from another component       got=0
+UVM_INFO @ 0 [CFG] PASS  get with a relative instance name        got=1
+UVM_INFO @ 0 [CFG] PASS  set from the top module beats a build-phase set got=1
+UVM_INFO @ 0 [CFG] PASS  exists: the exact name                   got=1
+UVM_INFO @ 0 [CFG] PASS  exists: a name that only a glob field matches got=0
+UVM_INFO @ 0 [CFG] PASS  glob scope reaches l2                    got=1
+UVM_INFO @ 0 [CFG] PASS  glob scope m.* does not match m          got=0
+UVM_INFO @ 0 [CFG] PASS  object get returns the same handle       got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_config_int get                       got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_config_int value                     got=6
+UVM_INFO @ 0 [CFG] PASS  uvm_config_int is uvm_config_db#(uvm_bitstream_t) got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_config_string get                    got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_config_string value                  got='typedef'
+UVM_INFO @ 0 [CFG] PASS  uvm_config_object get returns the handle got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_config_wrapper get returns the wrapper got=1
+UVM_INFO @ 0 [CFG] PASS  a set from the null context is counted as a write got=1
+UVM_INFO @ 0 [CFG] PASS  a field that was read is not unused      got=0
+UVM_INFO @ 0 [CFG] PASS  a field that was never read is unused    got=1
+UVM_INFO @ 0 [CFG] config_db_core: PASS (51 checks, 0 failed)

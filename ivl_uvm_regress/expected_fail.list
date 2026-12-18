@@ -5,3 +5,6 @@
 36|Reached Timeout value of: 2000000.000 ns|+UVM_TIMEOUT=2,NO locks the timeout at 2 ms, so the run ends with the timeout error there
 49|[NOCONN]|an unconnected seq_item_port ends the run with the NOCONN fatal error
 50|[Connection Error]|misuse of the TLM connections is reported with nine UVM_ERROR reports (null, self, imp, export to port, other type, second connect, null provider, export reaching no imp, blocked try_next_item)
+53|[resource]|writing a read-only resource reports a UVM_ERROR and keeps the value
+53|[NORSRC]|changing the priority of a resource that is in the name map but was never set reports a UVM_ERROR
+53|[RNFNAME]|changing the search priority of a resource that is not in the pool reports a UVM_ERROR

@@ -19,6 +19,7 @@ It is a growing subset, not a full UVM. The :doc:`feature_status` page lists wha
    getting_started
    feature_status
    factory_and_test_selection
+   config_db
    writing_tests
    examples
    phasing

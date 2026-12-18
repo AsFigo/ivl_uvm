@@ -26,8 +26,8 @@
 // ========== Copyright Header End ============================
 ////////////////////////////////////////////////////////////////////////
 // Inspired by the APB2 Master UVC of Go2UVM (https://github.com/go2uvm/go2uvm).
-// Testbench top: clock, interface, DUT; hands the interface to the agent and
-// runs the test.
+// Testbench top: clock, interface, DUT; puts the interface in uvm_config_db for
+// the agent and runs the test.
 `timescale 1ns / 1ns
 module apb_req_tb_dut_top;
   import ivl_uvm_pkg::*;
@@ -57,7 +57,7 @@ module apb_req_tb_dut_top;
 
   initial begin
     $timeformat(-9, 0, " ns", 0);
-    g_apb_vif = apb_req_if_0;
+    uvm_config_db #(virtual apb_req_if)::set(null, "uvm_test_top.*", "vif", apb_req_if_0);
     run_test("apb_req_directed_test");
     $finish;
   end

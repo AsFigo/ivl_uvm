@@ -1,0 +1,176 @@
+UVM_INFO @ 0 [CFG] PASS  equal precedence: the first set (back) wins got=1
+UVM_INFO @ 0 [CFG] PASS  higher precedence wins                   got=2
+UVM_INFO @ 0 [CFG] PASS  set_override goes to the front and wins a tie got=3
+UVM_INFO @ 0 [CFG] PASS  set_priority_name PRI_HIGH moves to the front got=1
+UVM_INFO @ 0 [CFG] PASS  set_priority_name PRI_LOW moves to the back got=3
+UVM_INFO @ 0 [CFG] PASS  get_by_name outside the scope is null    got=1
+no_such_name not located
+  did you mean p?
+UVM_INFO @ 0 [CFG] PASS  get_by_name of an unknown name is null (the spell check names p) got=1
+UVM_INFO @ 0 [CFG] PASS  the same name with another type does not hide the int got=3
+UVM_INFO @ 0 [CFG] PASS  get_by_type returns the first of the type got=3
+UVM_INFO @ 0 [CFG] PASS  lookup_name with the int type returns the three resources got=3
+UVM_INFO @ 0 [CFG] PASS  lookup_name without a type also returns the string got=4
+UVM_INFO @ 0 [CFG] PASS  lookup_name outside the scope is empty   got=0
+UVM_INFO @ 0 [CFG] PASS  lookup_scope returns the resources of the scope got=4
+UVM_INFO @ 0 [CFG] PASS  get_highest_precedence of the scope chain got=1
+UVM_INFO @ 0 [CFG] PASS  the highest precedence of the scope chain is the int set_override got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_is_match: a * in the pattern is a wildcard even against a * got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_is_match: a ? matches one character  got=1
+UVM_INFO @ 0 [CFG] PASS  uvm_is_match: no match                   got=0
+UVM_INFO @ 0 [CFG] PASS  get_highest_precedence of an empty chain is null got=1
+UVM_INFO @ 0 [CFG] PASS  a glob name matches the requested name   got=1
+UVM_INFO @ 0 [CFG] PASS  a glob name does not match xwf           got=0
+UVM_INFO @ 0 [CFG] PASS  sort: the highest first                  got=1
+UVM_INFO @ 0 [CFG] PASS  sort: equal precedence keeps the order   got=1
+UVM_INFO @ 0 [CFG] PASS  sort: the lowest last                    got=1
+UVM_ERROR @ 0 [resource] resource ro is read only -- cannot modify
+UVM_INFO @ 0 [CFG] PASS  a read-only resource keeps its value     got='fixed'
+UVM_INFO @ 0 [CFG] PASS  is_read_only                             got=1
+UVM_INFO @ 0 [CFG] PASS  a read-write resource is written         got='changed'
+UVM_INFO @ 0 [CFG] PASS  write count: only a changing write with an accessor got=1
+UVM_INFO @ 0 [CFG] PASS  read count                               got=2
+UVM_INFO @ 0 [CFG] PASS  lookup_scope finds the three             got=3
+UVM_INFO @ 0 [CFG] PASS  lookup_scope: the last name first        got='ls_c'
+UVM_INFO @ 0 [CFG] PASS  lookup_scope: the first name last        got='ls_a'
+UVM_INFO @ 0 [CFG] PASS  wait_modified returns at once when already modified got=1
+UVM_INFO @ 600 [CFG] PASS  an unchanged write does not release wait_modified got=0
+UVM_INFO @ 600 [CFG] PASS  a changing write releases wait_modified  got=1
+UVM_INFO @ 600 [CFG] PASS  the value written is read                got='b'
+UVM_INFO @ 600 [CFG] PASS  find_unused_resources lists the written, unread resource got=1
+UVM_INFO @ 600 [CFG] PASS  a write without an accessor is not counted got=1
+UVM_INFO @ 600 [CFG] PASS  a read takes it off the list             got=0
+UVM_INFO @ 600 [CFG] PASS  pt: the first of the type                got=1
+UVM_INFO @ 600 [CFG] PASS  set_priority_type PRI_HIGH moves to the front of the type got=2
+UVM_INFO @ 600 [CFG] PASS  set_priority_type leaves the name order  got=1
+UVM_INFO @ 600 [CFG] PASS  set_priority_type PRI_LOW moves to the back of the type got=1
+UVM_INFO @ 600 [CFG] PASS  set_priority moves to the front of the name got=2
+UVM_INFO @ 600 [CFG] PASS  set_priority moves to the front of the type got=2
+UVM_INFO @ 600 [CFG] PASS  set_name_override: front of the name     got=3
+UVM_INFO @ 600 [CFG] PASS  set_name_override: not the front of the type got=2
+UVM_INFO @ 600 [CFG] PASS  set_type_override: front of the type     got=4
+UVM_INFO @ 600 [CFG] PASS  set_type_override: not the front of the name got=3
+UVM_INFO @ 600 [CFG] PASS  lookup_type returns the four in the scope got=4
+UVM_INFO @ 600 [CFG] PASS  lookup_regex matches the names by glob, in the scope got=4
+UVM_ERROR @ 600 [NORSRC] Handle for resource named pt is not in the name name; cannot change its priority
+UVM_INFO @ 600 [CFG] PASS  an empty scope matches every scope       got=1
+UVM_INFO @ 600 [CFG] PASS  a ^ at the start of a scope is dropped   got=1
+UVM_INFO @ 600 [CFG] PASS  get_scope returns the scope              got='^hh.*'
+UVM_INFO @ 600 [CFG] PASS  uvm_resources is the pool                got=1
+UVM_WARNING @ 600 [QUEUEGET] get: given index out of range for queue of size 2. Ignoring get request
+UVM_INFO @ 600 [CFG] PASS  get out of range gives null (QUEUEGET)   got=1
+UVM_WARNING @ 600 [QUEUEINS] insert: given index out of range for queue of size 2. Ignoring insert request
+UVM_INFO @ 600 [CFG] PASS  insert out of range is ignored (QUEUEINS) got=2
+UVM_WARNING @ 600 [QUEUEDEL] delete: given index out of range for queue of size 2. Ignoring delete request
+UVM_INFO @ 600 [CFG] PASS  delete out of range is ignored (QUEUEDEL) got=2
+UVM_INFO @ 600 [CFG] PASS  pop_front returns the first              got=1
+UVM_INFO @ 600 [CFG] PASS  pop_back returns the last                got=1
+UVM_INFO @ 600 [CFG] PASS  pop_front of an empty chain is null      got=1
+  --------
+  aud reads: 1 @ 600  writes: 1 @ 600
+
+
+=== resource pool ===
+aud [au.*] : ?
+  --------
+  aud reads: 1 @ 600  writes: 1 @ 600
+
+gl [] : ?
+hat [^hh.*] : ?
+ls_a [lsx.*] : ?
+ls_b [lsx.*] : ?
+ls_c [lsx.*] : ?
+p [ps.*] : ?
+  --------
+  <empty> reads: 5 @ 0  writes: 0 @ 0
+
+p [ps.*] : ?
+  --------
+  <empty> reads: 1 @ 0  writes: 0 @ 0
+
+p [ps.*] : ?
+  --------
+  <empty> reads: 2 @ 0  writes: 0 @ 0
+
+p [ps.*] : ?
+plain [u.*] : ?
+pt [pt.*] : ?
+  --------
+  <empty> reads: 2 @ 600  writes: 0 @ 0
+
+pt [pt.*] : ?
+  --------
+  <empty> reads: 4 @ 600  writes: 0 @ 0
+
+pt [pt.*] : ?
+  --------
+  <empty> reads: 3 @ 600  writes: 0 @ 0
+
+pt [pt.*] : ?
+  --------
+  <empty> reads: 1 @ 600  writes: 0 @ 0
+
+ro [ro.*] : ?
+  --------
+  <empty> reads: 2 @ 0  writes: 0 @ 0
+  ro reads: 0 @ 0  writes: 1 @ 0
+
+unread [u.*] : ?
+  --------
+  <empty> reads: 1 @ 600  writes: 0 @ 0
+  unread reads: 0 @ 0  writes: 1 @ 600
+
+wf* [wf.*] : ?
+wm [wm.*] : ?
+  --------
+  <empty> reads: 1 @ 600  writes: 0 @ 0
+  wm reads: 0 @ 0  writes: 1 @ 600
+
+=== end of resource pool ===
+--- resource get records ---
+get: name=p  scope=ps.a  success @ 0
+get: name=p  scope=ps.a  success @ 0
+get: name=p  scope=ps.a  success @ 0
+get: name=p  scope=ps.a  success @ 0
+get: name=p  scope=ps.a  success @ 0
+get: name=p  scope=other     fail @ 0
+get: name=no_such_name  scope=ps.a     fail @ 0
+get: name=p  scope=ps.a  success @ 0
+get: name=<type>  scope=ps.a  success @ 0
+get: name=<type>  scope=pt.x  success @ 600
+get: name=<type>  scope=pt.x  success @ 600
+get: name=pt  scope=pt.x  success @ 600
+get: name=<type>  scope=pt.x  success @ 600
+get: name=pt  scope=pt.x  success @ 600
+get: name=<type>  scope=pt.x  success @ 600
+get: name=pt  scope=pt.x  success @ 600
+get: name=<type>  scope=pt.x  success @ 600
+get: name=<type>  scope=pt.x  success @ 600
+get: name=pt  scope=pt.x  success @ 600
+get: name=gl  scope=any.where  success @ 600
+get: name=hat  scope=hh.x  success @ 600
+UVM_WARNING @ 600 [NULLRASRC] attempting to change the serach priority of a null resource
+UVM_ERROR @ 600 [RNFNAME] Resrouce named loose not found in name map; cannot change its search priority
+
+=== resource pool ===
+aud [au.*] : ?
+gl [] : ?
+hat [^hh.*] : ?
+ls_a [lsx.*] : ?
+ls_b [lsx.*] : ?
+ls_c [lsx.*] : ?
+p [ps.*] : ?
+p [ps.*] : ?
+p [ps.*] : ?
+p [ps.*] : ?
+plain [u.*] : ?
+pt [pt.*] : ?
+pt [pt.*] : ?
+pt [pt.*] : ?
+pt [pt.*] : ?
+ro [ro.*] : ?
+unread [u.*] : ?
+wf* [wf.*] : ?
+wm [wm.*] : ?
+=== end of resource pool ===
+UVM_INFO @ 600 [CFG] resource_pool: PASS (61 checks, 0 failed)

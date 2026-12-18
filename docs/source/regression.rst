@@ -2,7 +2,7 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw52``. The APB example (:doc:`examples`) runs there too, with ``make vwapb``.
+``make vw0`` to ``make vw56``. The APB example (:doc:`examples`) runs there too, with ``make vwapb``.
 
 .. list-table::
    :header-rows: 1
@@ -194,6 +194,18 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
      - ``t52_tlm_mbx_two``
      - Two ``ivl_uvm_tlm_mbx`` objects at once: a getter or a blocked putter waits for its own mailbox
        only, and a put or get on the other mailbox does not serve it.
+   * - ``vw53``
+     - ``t53_resource_pool``
+     - The resource pool: set and override, precedence and the tie rule, priorities, lookups by name, type and scope, glob names, sorting, read-only, read and write counts, unused resources. Priorities by type and name, the name and type overrides, an empty scope and a ``^``, the audit output and ``wait_modified``. Ends with errors on purpose (a read-only write, ``NORSRC``, ``RNFNAME``).
+   * - ``vw54``
+     - ``t54_resource_db``
+     - ``uvm_resource_db``: set, set_default, set_anonymous, read and write by name and by type.
+   * - ``vw55``
+     - ``t55_config_db_core``
+     - ``uvm_config_db`` set, get and exists: precedence by depth in the build phase, last set outside it, reuse of a setting, glob scopes and field names, types, null context, objects, the typedefs ``uvm_config_int``, ``uvm_config_string``, ``uvm_config_object`` and ``uvm_config_wrapper``, read counts.
+   * - ``vw56``
+     - ``t56_agent_vif``
+     - A virtual interface handed to a driver and a monitor; ``uvm_agent`` reads ``is_active`` as a ``uvm_bitstream_t`` (other types are ignored, as in 1.1d).
    * - ``vwapb``
      - ``ivl_uvm_examples/apb_requester``
      - The APB requester example: eight writes and eight reads, checked by a scoreboard

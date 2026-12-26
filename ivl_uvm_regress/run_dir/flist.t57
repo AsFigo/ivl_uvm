@@ -1,0 +1,2 @@
+${IVL_UVM_HOME}/ivl_uvm_src/uvm_pkg.sv
+../../ivl_uvm_tests/t57_uvm_pkg_shim/ivl_uvm_test_uvm_pkg_shim.sv

@@ -52,7 +52,7 @@ endclass : uvm_cmd_line_verb
 //
 
 module ivl_uvm_cmdline_processor;
-  import ivl_uvm_pkg::*;
+  import `IVL_UVM_PKG_NAME::*;
 
   string m_argv[$];
   string m_plus_argv[$];

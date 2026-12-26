@@ -4,6 +4,21 @@ Changelog
 2026-12
 -------
 
+Package name and end of the simulation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* New ``ivl_uvm_src/uvm_pkg.sv``: code written for the BCL (``import uvm_pkg::*;`` and
+  ``include "uvm_macros.svh"``) compiles unchanged when the file list names it in place of
+  ``ivl_uvm_pkg.sv`` (:doc:`getting_started`, test ``t57``). The package name now comes from the macro
+  ``IVL_UVM_PKG_NAME``, which defaults to ``ivl_uvm_pkg``, so existing code is not affected.
+* ``run_test`` now ends the simulation with ``$finish`` after the report summary, as the BCL does
+  (``uvm_top.finish_on_completion``, default 1; :doc:`phasing`, test ``t58``). **This changes behaviour:**
+  code that follows ``run_test`` no longer runs, and other ``initial`` blocks stop with the simulation.
+  Set ``uvm_top.finish_on_completion = 0;`` before ``run_test`` to keep the old behaviour. The unit tests
+  that need it do this. A ``$finish`` after ``run_test`` is no longer needed.
+* The SPI and sync FIFO examples now run in the regression (``vwspi_directed``, ``vwspi_urandom``,
+  ``vwspi_bug``, ``vwsync_fifo``), with ``t57`` and ``t58``.
+
 Contributed examples
 ^^^^^^^^^^^^^^^^^^^^
 

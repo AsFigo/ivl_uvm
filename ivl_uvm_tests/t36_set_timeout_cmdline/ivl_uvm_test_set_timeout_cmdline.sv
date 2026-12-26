@@ -69,6 +69,7 @@ module t_set_timeout_cmdline;
   import tmo_cl_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("tmo_test"));
   end
 endmodule : t_set_timeout_cmdline

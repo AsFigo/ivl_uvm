@@ -54,15 +54,14 @@ call.
      import test_pkg::*;
      initial begin
        run_test();
-       $finish;
      end
    endmodule : top
 
 ``uvm_test`` is abstract, as in standard UVM, so every test needs a class like ``my_test``.
 The constructor must take ``(name, parent)``.
 
-``run_test`` returns after the phases have run, so the module ends the simulation with ``$finish``.
-Without it the simulation runs on until the global timeout and reports a timeout error.
+When the phases are done, ``run_test`` prints the report summary and ends the simulation with
+``$finish``, as in standard UVM (``finish_on_completion``, see :doc:`phasing`).
 
 The factory
 -----------

@@ -326,6 +326,7 @@ module t_config_db_core;
   initial begin
     // a set from the top module, before run_test, has the default precedence (1000)
     uvm_config_db#(int)::set(null, "uvm_test_top.m.l", "pre", 1);
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("cfg_test"));
     do_checks();
     `uvm_info("CFG", $sformatf("config_db_core: %s (%0d checks, %0d failed)",

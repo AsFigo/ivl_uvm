@@ -11,7 +11,8 @@ Rules for a test that runs on IVL_UVM today:
 * Register every test and component with ``uvm_component_utils(<class>)`` inside the class, and
   every object or transaction with ``uvm_object_utils(<class>)`` (or the ``*_begin`` / ``*_end``
   form with field macros).
-* Put the classes in a package that imports ``ivl_uvm_pkg::*``.
+* Put the classes in a package that imports ``ivl_uvm_pkg::*`` (``uvm_pkg::*`` when the file list
+  names ``uvm_pkg.sv``; see :doc:`getting_started`).
 * End the file list with ``ivl_uvm_top.svh`` to get the final report summary (see
   :doc:`getting_started`).
 * Create components and objects with ``<class>::type_id::create``. Create child components in
@@ -70,7 +71,6 @@ A test with a child component
      import my_pkg::*;
      initial begin
        run_test("my_test");
-       $finish;
      end
    endmodule : top
 

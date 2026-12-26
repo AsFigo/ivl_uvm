@@ -46,6 +46,9 @@ class uvm_root extends uvm_component;
   // gives n ms, an ivl_uvm unit; the BCL takes n in time units).
   time phase_timeout;
 
+  // If set, then run_test will call $finish after all phases are executed.
+  bit  finish_on_completion = 1;
+
   // The BCL keeps this as a static variable inside set_timeout; Icarus does not
   // accept a static variable in a method yet, so it is a member of the root.
   protected bit m_uvm_timeout_overridable;
@@ -105,6 +108,10 @@ task uvm_root::run_test(string test_name = "");
   this.m_do_timeout_settings();
   m_ivl_uvm_run_test(.test_name(test_name));
   report_summarize();
+
+  if (finish_on_completion) begin
+    $finish;
+  end
 endtask : run_test
 
 function void uvm_root::find_all(string comp_match,

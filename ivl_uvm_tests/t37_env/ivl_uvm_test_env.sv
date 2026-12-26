@@ -223,6 +223,8 @@ module t_env;
       .exp(1)
     );
 
+    uvm_top.finish_on_completion = 0;
+
     run_test(
       .test_name("env_test")
     );

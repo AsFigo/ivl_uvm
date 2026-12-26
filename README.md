@@ -31,7 +31,7 @@ Many scripts and Makefiles refer to an environment variable set by this file.
 ## Run the tests
 
 * `cd ivl_uvm_regress/run_dir`
-* `make vw1` runs one test (`vw0` to `vw45` run tests `t0` to `t45`)
+* `make vw1` runs one test (`vw0` to `vw58` run tests `t0` to `t58`; the APB, sync FIFO and SPI examples run as `vwapb`, `vwsync_fifo` and `vwspi_directed`, `vwspi_urandom`, `vwspi_bug`)
 * `make check` runs all the tests and compares each log with its golden log in `ivl_uvm_regress/goldLogs`, printing PASS or FAIL per test
 * `make check TESTS="1 4"` runs only those tests
 * `make gold` refreshes the golden logs after an intended change
@@ -55,12 +55,15 @@ module top;
   import test_pkg::*;
   initial begin
     run_test();
-    $finish;
   end
 endmodule : top
 ```
 
+`run_test` ends the simulation after the phases, as in standard UVM.
+
 Run it with `+UVM_TESTNAME=my_test`. `uvm_test` is abstract, as in standard UVM, so every test needs its own derived class. More on this in `docs/source/factory_and_test_selection.rst`.
+
+Code written for the BCL (`import uvm_pkg::*;` and `` `include "uvm_macros.svh"``) compiles unchanged when the file list names `ivl_uvm_src/uvm_pkg.sv` in place of `ivl_uvm_pkg.sv`.
 
 ## ABV support via OVL
 

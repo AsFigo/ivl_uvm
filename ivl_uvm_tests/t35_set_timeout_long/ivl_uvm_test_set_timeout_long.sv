@@ -67,6 +67,7 @@ module t_set_timeout_long;
   import tmo_long_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("tmo_test"));
     if ($time == 2ms) begin
       `uvm_info("SET_TIMEOUT", "SET_TIMEOUT: PASS (1 checks, 0 failed)", UVM_NONE)

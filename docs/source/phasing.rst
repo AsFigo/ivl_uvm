@@ -145,6 +145,26 @@ never raises an objection does not hold the run phase open.
 A thread that your own test forked before it called ``run_test`` is not stopped when the run phase
 ends.
 
+End of the simulation
+---------------------
+
+When the phases are done, ``run_test`` prints the report summary and calls ``$finish``, as in the BCL
+(``finish_on_completion``, default 1). A clock that keeps running does not keep the simulation alive,
+and a testbench needs no ``$finish`` of its own. Code that follows ``run_test`` in the same block does
+not run. If no component raises an objection, the run phase ends at time 0 and so does the simulation.
+
+To let the simulation go on after the test, set the variable before ``run_test``:
+
+.. code-block:: systemverilog
+
+   initial begin
+     uvm_top.finish_on_completion = 0;
+     run_test("my_test");
+   end
+
+The simulation then runs until nothing is left to do. Many unit tests do this, because some of their
+checks run in other ``initial`` blocks. Test ``t58`` shows the default.
+
 Call stack
 ----------
 

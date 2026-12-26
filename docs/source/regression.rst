@@ -2,7 +2,8 @@ Regression
 ==========
 
 The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` with
-``make vw0`` to ``make vw56``. The APB example (:doc:`examples`) runs there too, with ``make vwapb``.
+``make vw0`` to ``make vw58``. The APB, sync FIFO and SPI examples (:doc:`examples`) run there too,
+with ``make vwapb``, ``make vwsync_fifo`` and ``make vwspi_directed``, ``vwspi_urandom`` and ``vwspi_bug``.
 
 .. list-table::
    :header-rows: 1
@@ -206,10 +207,28 @@ The tests live in ``ivl_uvm_tests/`` and run from ``ivl_uvm_regress/run_dir`` wi
    * - ``vw56``
      - ``t56_agent_vif``
      - A virtual interface handed to a driver and a monitor; ``uvm_agent`` reads ``is_active`` as a ``uvm_bitstream_t`` (other types are ignored, as in 1.1d).
+   * - ``vw57``
+     - ``t57_uvm_pkg_shim``
+     - A test written for the BCL: ``import uvm_pkg::*``, ``include "uvm_macros.svh"`` and ``uvm_pkg::run_test``, compiled through ``uvm_pkg.sv``.
+   * - ``vw58``
+     - ``t58_finish_on_completion``
+     - ``run_test`` ends the simulation by itself with a clock running: 20 cycles counted in the run phase, no ``$finish`` in the test.
    * - ``vwapb``
      - ``ivl_uvm_examples/apb_requester``
      - The APB requester example: eight writes and eight reads, checked by a scoreboard
        (``APB: PASS (8 checks, 0 failed)``). It writes ``apb_requester.vcd``.
+   * - ``vwsync_fifo``
+     - ``ivl_uvm_examples/sync_fifo``
+     - The synchronous FIFO example: a directed test and a scoreboard that checks the flags, the acceptance of each request and the read data.
+   * - ``vwspi_directed``
+     - ``ivl_uvm_examples/spi_requester``
+     - The SPI requester example, directed test (``SPI: PASS``).
+   * - ``vwspi_urandom``
+     - ``ivl_uvm_examples/spi_requester``
+     - The SPI requester example with the ``$urandom`` test and seed 1.
+   * - ``vwspi_bug``
+     - ``ivl_uvm_examples/spi_requester``
+     - The SPI example against a target with one flipped read bit. It must end with failed SPI checks (``SPI: FAIL``) and ``UVM_ERROR`` reports, which shows the scoreboard checks real data.
 
 Golden logs
 -----------
@@ -243,7 +262,8 @@ Expected failures
 The golden logs of ``vw0`` and ``vw3`` contain the intended errors of those tests. Some other tests
 end in a particular UVM error or fatal, and are also listed in
 ``ivl_uvm_regress/expected_fail.list``: ``vw7`` (the APB example ends on the global timeout),
-``vw31``, ``vw32``, ``vw34`` and ``vw36``. The file has one line per test:
+``vw31``, ``vw32``, ``vw34``, ``vw36`` and ``vwspi_bug`` (the SPI run with a flipped read bit). The
+file has one line per test:
 
 .. code-block:: text
 

@@ -133,6 +133,7 @@ module t_nba_raise;
   import nba_raise_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("nba_test"));
     check_all(
       .end_time($time)

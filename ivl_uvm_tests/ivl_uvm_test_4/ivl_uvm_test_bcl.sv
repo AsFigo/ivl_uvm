@@ -53,6 +53,7 @@ module ivl_uvm_run_test;
   af_comp uc_0;
   
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test ();
   end
 

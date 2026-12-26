@@ -63,6 +63,23 @@ entry.
 through ``uvm_info`` and the other message macros. If you compile with
 ``-s <module>``, list ``-s ivl_uvm_top`` as well to keep the summary.
 
+Code written for the BCL
+------------------------
+
+A testbench that uses the BCL spelling, ``import uvm_pkg::*;`` and ``include "uvm_macros.svh"``,
+compiles without edits when the file list names ``uvm_pkg.sv`` in place of ``ivl_uvm_pkg.sv``:
+
+.. code-block:: text
+
+   ${IVL_UVM_HOME}/ivl_uvm_src/uvm_pkg.sv
+   ../../ivl_uvm_tests/t57_uvm_pkg_shim/ivl_uvm_test_uvm_pkg_shim.sv
+
+   // This should be the last line in the file list
+   ${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_top.svh
+
+``uvm_pkg.sv`` builds the same package under the name ``uvm_pkg``. List one of the two files.
+``uvm_macros.svh`` is found through ``-I$IVL_UVM_HOME/ivl_uvm_src``. See test ``t57``.
+
 Run-time options
 ----------------
 

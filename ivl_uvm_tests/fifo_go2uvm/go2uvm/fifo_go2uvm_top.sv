@@ -57,6 +57,7 @@ module go2uvm_fifo;
     // Connect virtual interface to physical interface
     `G2U_SET_VIF (fifo_if, fifo_if_0)
     // Kick start standard UVM phasing
+    uvm_top.finish_on_completion = 0;
     run_test ();
   end : go2uvm_test
 endmodule : go2uvm_fifo

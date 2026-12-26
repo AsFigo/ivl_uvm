@@ -12,7 +12,7 @@ AF_RUN_ARGS = +UVM_VERBOSITY=UVM_DEBUG
 # Optional: space-separated test numbers for check/gold, e.g. make check TESTS="1 4" (default: all)
 TESTS ?=
 
-all: vw0 vw1 vw2 vw3 vw4 vw5 vw6 vw7 vw8 vw9 vw10 vw11 vw12 vw13 vw14 vw15 vw16 vw17 vw18 vw19 vw20 vw21 vw22 vw23 vw24 vw25 vw26 vw27 vw28 vw29 vw30 vw31 vw32 vw33 vw34 vw35 vw36 vw37 vw38 vw39 vw40 vw41 vw42 vw43 vw44 vw45 vw46 vw47 vw48 vw49 vw50 vw51 vw52 vw53 vw54 vw55 vw56 vwapb
+all: vw0 vw1 vw2 vw3 vw4 vw5 vw6 vw7 vw8 vw9 vw10 vw11 vw12 vw13 vw14 vw15 vw16 vw17 vw18 vw19 vw20 vw21 vw22 vw23 vw24 vw25 vw26 vw27 vw28 vw29 vw30 vw31 vw32 vw33 vw34 vw35 vw36 vw37 vw38 vw39 vw40 vw41 vw42 vw43 vw44 vw45 vw46 vw47 vw48 vw49 vw50 vw51 vw52 vw53 vw54 vw55 vw56 vw57 vw58 vwapb vwsync_fifo vwspi_directed vwspi_urandom vwspi_bug
 vw0: clean
 	$(IVL_UVM_CMD) -f flist.t0 2>&1 | tee ivl_uvm_comp_0.log 	
 	vvp -l ivl_uvm_run_0.log vw_ivl_ivl_uvm.vvp +UVM_MAX_QUIT_COUNT=10 $(AF_RUN_ARGS)
@@ -244,6 +244,14 @@ vw56: clean
 	$(IVL_UVM_CMD) -s t_agent_vif -f flist.t56 2>&1 | tee ivl_uvm_comp_56.log
 	vvp -l ivl_uvm_run_56.log vw_ivl_ivl_uvm.vvp $(AF_RUN_ARGS)
 
+vw57: clean
+	$(IVL_UVM_CMD) -s t_uvm_pkg_shim -f flist.t57 2>&1 | tee ivl_uvm_comp_57.log
+	vvp -l ivl_uvm_run_57.log vw_ivl_ivl_uvm.vvp $(AF_RUN_ARGS)
+
+vw58: clean
+	$(IVL_UVM_CMD) -s t_finish_on_completion -f flist.t58 2>&1 | tee ivl_uvm_comp_58.log
+	vvp -l ivl_uvm_run_58.log vw_ivl_ivl_uvm.vvp $(AF_RUN_ARGS)
+
 # The APB requester example: it is run in its own run_dir (ivl_uvm_examples/apb_requester/run_dir);
 # the logs and the VCD are copied here, so the logs and golds of the regression are in one place.
 vwapb: clean
@@ -251,6 +259,30 @@ vwapb: clean
 	cp ../../ivl_uvm_examples/apb_requester/run_dir/ivl_uvm_comp_apb.log ivl_uvm_comp_apb.log
 	cp ../../ivl_uvm_examples/apb_requester/run_dir/ivl_uvm_run_apb.log ivl_uvm_run_apb.log
 	cp ../../ivl_uvm_examples/apb_requester/run_dir/apb_requester.vcd apb_requester.vcd
+
+# The synchronous FIFO example (ivl_uvm_examples/sync_fifo/run_dir); the logs are copied here.
+vwsync_fifo: clean
+	$(MAKE) -C ../../ivl_uvm_examples/sync_fifo/run_dir vwsyncfifo IVL_UVM_HOME=$(abspath ../..)
+	cp ../../ivl_uvm_examples/sync_fifo/run_dir/ivl_uvm_comp_sync_fifo.log ivl_uvm_comp_sync_fifo.log
+	cp ../../ivl_uvm_examples/sync_fifo/run_dir/ivl_uvm_run_sync_fifo.log ivl_uvm_run_sync_fifo.log
+
+# The SPI requester example (ivl_uvm_examples/spi_requester/run_dir), one target per run: the
+# directed test, the $urandom test (SEED 1) and the run against a DUT with one flipped read bit,
+# which must end with a failed SPI check (see expected_fail.list). The logs are copied here.
+vwspi_directed: clean
+	$(MAKE) -C ../../ivl_uvm_examples/spi_requester/run_dir directed IVL_UVM_HOME=$(abspath ../..)
+	cp ../../ivl_uvm_examples/spi_requester/run_dir/ivl_uvm_comp_spi.log ivl_uvm_comp_spi_directed.log
+	cp ../../ivl_uvm_examples/spi_requester/run_dir/ivl_uvm_run_spi_directed.log ivl_uvm_run_spi_directed.log
+
+vwspi_urandom: clean
+	$(MAKE) -C ../../ivl_uvm_examples/spi_requester/run_dir urandom IVL_UVM_HOME=$(abspath ../..)
+	cp ../../ivl_uvm_examples/spi_requester/run_dir/ivl_uvm_comp_spi.log ivl_uvm_comp_spi_urandom.log
+	cp ../../ivl_uvm_examples/spi_requester/run_dir/ivl_uvm_run_spi_urandom.log ivl_uvm_run_spi_urandom.log
+
+vwspi_bug: clean
+	$(MAKE) -C ../../ivl_uvm_examples/spi_requester/run_dir bug IVL_UVM_HOME=$(abspath ../..)
+	cp ../../ivl_uvm_examples/spi_requester/run_dir/ivl_uvm_comp_spi.log ivl_uvm_comp_spi_bug.log
+	cp ../../ivl_uvm_examples/spi_requester/run_dir/ivl_uvm_run_spi_bug.log ivl_uvm_run_spi_bug.log
 
 # Regression against golden logs (../goldLogs): make check [TESTS="1 4"], make gold to refresh
 check:

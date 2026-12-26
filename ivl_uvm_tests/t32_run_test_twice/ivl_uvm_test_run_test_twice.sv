@@ -52,8 +52,10 @@ module t_run_test_twice;
   import twice_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("twice_test"));
     `uvm_info("TWICE_T", "first run_test returned", UVM_NONE)
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("twice_test"));
     `uvm_info("TWICE_T", "NOT REACHED: FAIL  second run_test returned without ending the run", UVM_NONE)
   end

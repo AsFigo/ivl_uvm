@@ -35,7 +35,14 @@
   `define UVM_CMDLINE_NO_DPI
 `timescale 1ns/1ns
 
-package ivl_uvm_pkg;
+// The package is called ivl_uvm_pkg. The file uvm_pkg.sv defines
+// IVL_UVM_PKG_NAME as uvm_pkg before including this file, so that code written
+// for the BCL (import uvm_pkg::*) compiles without a change.
+`ifndef IVL_UVM_PKG_NAME
+  `define IVL_UVM_PKG_NAME ivl_uvm_pkg
+`endif
+
+package `IVL_UVM_PKG_NAME;
   `include "ivl_uvm_macros.svh"
   `include "ivl_uvm_types.svh"
 
@@ -170,8 +177,8 @@ package ivl_uvm_pkg;
     uvm_top.run_test(.test_name(test_name));
   endtask : run_test
 
-endpackage : ivl_uvm_pkg
-import ivl_uvm_pkg::*;
+endpackage : `IVL_UVM_PKG_NAME
+import `IVL_UVM_PKG_NAME::*;
 
 `include "ivl_uvm_clp.svh"
 

@@ -52,6 +52,7 @@ module ivl_uvm_test_msg;
   import test_pkg::*;
   
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test (.test_name("af_test"));
   end
 

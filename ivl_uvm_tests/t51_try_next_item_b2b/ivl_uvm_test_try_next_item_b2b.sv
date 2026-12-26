@@ -21,6 +21,9 @@
 // writing, software distributed under the License is
 // distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied.  See
+// the License for the specific language governing
+// permissions and limitations under the License.
+// ========== Copyright Header End ============================
 ////////////////////////////////////////////////////////////////////////
 // A driver that polls with try_next_item and calls item_done, while a
 // sequence sends five items without delay, finds every item with no idle
@@ -162,5 +165,8 @@ endpackage
 module t_try_b2b;
   import ivl_uvm_pkg::*;
   import try_b2b_test_pkg::*;
-  initial run_test("tst");
+  initial begin
+    uvm_top.finish_on_completion = 0;
+    run_test("tst");
+  end
 endmodule

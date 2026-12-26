@@ -79,6 +79,7 @@ module ivl_uvm_run_test;
   endtask : do_gets
 
    initial begin : test
+     uvm_top.finish_on_completion = 0;
      run_test ();
      #100;
      `uvm_info("IVL_UVM", "UVM_MEDIUM: Hello World", UVM_MEDIUM) 

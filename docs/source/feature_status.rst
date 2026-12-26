@@ -48,6 +48,14 @@ are listed on the :doc:`regression` page.
    * - ``run_test`` and ``+UVM_TESTNAME``
      - Works
      - Pick the test at run time. Tests ``t0`` to ``t6``, ``t21``, ``t31``, ``t32``.
+   * - ``finish_on_completion``
+     - Works
+     - ``run_test`` ends with ``$finish`` after the report summary, as in the BCL. Set
+       ``uvm_top.finish_on_completion = 0;`` before ``run_test`` to keep the simulation running. Test
+       ``t58``. See :doc:`phasing`.
+   * - ``import uvm_pkg::*`` and ``include "uvm_macros.svh"``
+     - Works
+     - List ``uvm_pkg.sv`` in place of ``ivl_uvm_pkg.sv``. Test ``t57``. See :doc:`getting_started`.
    * - Phases ``build`` to ``final`` over the whole component tree
      - Works
      - The phases are run one after another over every component: the test, its children and the

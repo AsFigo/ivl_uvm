@@ -22,7 +22,7 @@
 // permissions and limitations under the License.
 // ========== Copyright Header End ============================
 module ivl_uvm_top;
-  import ivl_uvm_pkg::*;
+  import `IVL_UVM_PKG_NAME::*;
 
   /*
   `UVM_TESTNAME uvm_test_top;

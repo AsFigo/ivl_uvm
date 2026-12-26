@@ -1,5 +1,5 @@
 UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 1.000 ns [IVL_GO2UVM] CLP
 UVM_INFO @ 100.000 ns [IVL_UVM] UVM_MEDIUM: Hello World
 UVM_INFO @ 100.000 ns [IVL_GO2UVM] Test MBX: Put: 0x92153524

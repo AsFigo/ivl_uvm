@@ -21,6 +21,9 @@
 // writing, software distributed under the License is
 // distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied.  See
+// the License for the specific language governing
+// permissions and limitations under the License.
+// ========== Copyright Header End ============================
 ////////////////////////////////////////////////////////////////////////
 // Misuse of the TLM connections is reported, not ignored: connecting an
 // analysis port to null or to itself, an export to a port, anything to an

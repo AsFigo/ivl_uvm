@@ -317,6 +317,7 @@ module t_deep_tree;
   import deep_tree_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("deep_test"));
     check_all();
   end

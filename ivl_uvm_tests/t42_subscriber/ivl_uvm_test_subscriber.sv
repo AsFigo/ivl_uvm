@@ -224,6 +224,7 @@ module t_subscriber;
   string nm;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(
       .test_name("sub_test")
     );

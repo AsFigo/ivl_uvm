@@ -266,6 +266,7 @@ module t_orphan;
 
   initial begin
     make_orphans();
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("orphan_test"));
     check_all();
   end

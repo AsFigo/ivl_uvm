@@ -149,6 +149,7 @@ module t_run_test_phases;
   import run_test_phases_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("my_test"));
   end
 endmodule : t_run_test_phases

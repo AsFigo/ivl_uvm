@@ -278,6 +278,8 @@ module t_agent;
       .exp(UVM_ACTIVE)
     );
 
+    uvm_top.finish_on_completion = 0;
+
     run_test(
       .test_name("agent_test")
     );

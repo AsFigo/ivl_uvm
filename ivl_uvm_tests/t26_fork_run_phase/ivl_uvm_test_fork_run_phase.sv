@@ -224,6 +224,7 @@ module t_fork_run;
         user_alive = 1;
       end
     join_none
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("fork_test"));
     check_end(
       .end_time($time)

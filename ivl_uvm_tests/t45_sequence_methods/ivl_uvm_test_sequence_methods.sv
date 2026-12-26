@@ -475,6 +475,7 @@ module t_sequence_methods;
   methods_test t;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(
       .test_name("methods_test")
     );

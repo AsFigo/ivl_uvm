@@ -271,6 +271,7 @@ module t_children_walk;
   import children_walk_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("walk_test"));
     check_final_order();
   end

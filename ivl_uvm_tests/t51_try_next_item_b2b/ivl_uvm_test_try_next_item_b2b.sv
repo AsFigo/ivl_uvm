@@ -162,5 +162,8 @@ endpackage
 module t_try_b2b;
   import ivl_uvm_pkg::*;
   import try_b2b_test_pkg::*;
-  initial run_test("tst");
+  initial begin
+    uvm_top.finish_on_completion = 0;
+    run_test("tst");
+  end
 endmodule

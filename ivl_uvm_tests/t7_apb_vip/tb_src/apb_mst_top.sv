@@ -40,6 +40,7 @@ module apb_master_top();
   assign u_bfm.sigs.pclk = pclk;
 
   initial begin:test
+    uvm_top.finish_on_completion = 0;
     run_test();
   end:test
 

@@ -104,6 +104,7 @@ module t_pull_port_noconn;
   import noconn_test_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(
       .test_name("noconn_test")
     );

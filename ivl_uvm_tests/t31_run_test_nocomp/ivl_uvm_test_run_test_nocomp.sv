@@ -33,6 +33,7 @@ module t_run_test_nocomp;
   import ivl_uvm_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test();
     `uvm_info("NOCOMP_T", "NOT REACHED: FAIL  run_test returned without ending the run", UVM_NONE)
   end

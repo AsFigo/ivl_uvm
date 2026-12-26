@@ -213,6 +213,7 @@ module t_objections;
   import objections_pkg::*;
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("obj_test"));
     check_all();
   end

@@ -283,6 +283,7 @@ module t_analysis_port;
   endfunction : chk_i
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(
       .test_name("ap_test")
     );

@@ -190,6 +190,7 @@ module t_agent_vif;
     virtual bus_if vi;
     // the interface is set before run_test: one setting for all drivers and monitors
     uvm_config_db#(virtual bus_if)::set(null, "uvm_test_top.*", "vif", bi);
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("agent_test"));
     t = uvm_top.find("uvm_test_top");
     void'($cast(ct, t));

@@ -198,5 +198,8 @@ endpackage
 module t_tlm_misuse;
   import ivl_uvm_pkg::*;
   import tlm_misuse_test_pkg::*;
-  initial run_test("tst");
+  initial begin
+    uvm_top.finish_on_completion = 0;
+    run_test("tst");
+  end
 endmodule

@@ -225,6 +225,7 @@ module t_uvm_root;
 
   initial begin
     check_before();
+    uvm_top.finish_on_completion = 0;
     run_test(.test_name("root_test"));
     check_after();
   end

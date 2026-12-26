@@ -289,6 +289,7 @@ module t_seq_item_pull_port;
   endfunction : chk_s
 
   initial begin
+    uvm_top.finish_on_completion = 0;
     run_test(
       .test_name("pull_test")
     );

@@ -207,6 +207,8 @@ module t_monitor;
       .exp(1)
     );
 
+    uvm_top.finish_on_completion = 0;
+
     run_test(
       .test_name("monitor_test")
     );

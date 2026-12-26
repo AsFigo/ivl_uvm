@@ -1,0 +1,17 @@
+VCD info: dumpfile spi_requester.vcd opened for output.
+UVM_INFO @ 0 ns [RNTST] Running test spi_req_urandom_test...
+UVM_INFO @ 0 ns [spi_req_urandom_seq] seed=1 frames=40
+UVM_INFO @ 20935 ns [spi_req_scoreboard] SPI: PASS (20 checks, 0 failed) after 20 writes
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 3
+UVM_WARNING : 0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[5;34m
+*** Congratulations! Test PASSED with NO UVM_ERRORs ***
+[0m
+UVM_INFO @ 20935 ns [IVL_UVM] Thanks for using IVL_UVM Package
+$finish called at 20935 (1ns)

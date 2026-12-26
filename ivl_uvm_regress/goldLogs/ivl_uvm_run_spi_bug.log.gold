@@ -1,0 +1,23 @@
+VCD info: dumpfile spi_requester.vcd opened for output.
+UVM_INFO @ 0 ns [RNTST] Running test spi_req_directed_test...
+UVM_ERROR @ 3115 ns [spi_req_scoreboard] FAIL read addr=0x0 exp_data=0xa5 act_data=0xa4
+UVM_ERROR @ 3635 ns [spi_req_scoreboard] FAIL read addr=0x7f exp_data=0x5a act_data=0x5b
+UVM_ERROR @ 4155 ns [spi_req_scoreboard] FAIL read addr=0x1 exp_data=0xff act_data=0xfe
+UVM_ERROR @ 4675 ns [spi_req_scoreboard] FAIL read addr=0x40 exp_data=0x0 act_data=0x1
+UVM_ERROR @ 5195 ns [spi_req_scoreboard] FAIL read addr=0x2a exp_data=0x81 act_data=0x80
+UVM_ERROR @ 6235 ns [spi_req_scoreboard] FAIL read addr=0x2a exp_data=0x3c act_data=0x3d
+UVM_ERROR @ 6755 ns [spi_req_scoreboard] FAIL read addr=0x55 exp_data=0x0 act_data=0x1
+UVM_INFO @ 6895 ns [spi_req_scoreboard] SPI: FAIL (7 checks, 7 failed) after 6 writes
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 2
+UVM_WARNING : 0
+UVM_ERROR : 7
+UVM_FATAL : 0
+[1;31m
+Test FAILED with 7 error(s), look for UVM_ERROR in log file
+[0m
+UVM_INFO @ 6895 ns [IVL_UVM] Thanks for using IVL_UVM Package
+$finish called at 6895 (1ns)

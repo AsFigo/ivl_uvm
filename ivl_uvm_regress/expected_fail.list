@@ -8,3 +8,4 @@
 53|[resource]|writing a read-only resource reports a UVM_ERROR and keeps the value
 53|[NORSRC]|changing the priority of a resource that is in the name map but was never set reports a UVM_ERROR
 53|[RNFNAME]|changing the search priority of a resource that is not in the pool reports a UVM_ERROR
+spi_bug|SPI: FAIL (|the SPI run against a DUT with one flipped read bit must end with failed SPI checks and UVM_ERROR reports, which shows the scoreboard checks real data

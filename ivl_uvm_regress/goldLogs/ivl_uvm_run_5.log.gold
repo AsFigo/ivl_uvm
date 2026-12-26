@@ -1,8 +1,8 @@
 UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
-UVM_INFO @ 0 [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0 [m_ivl_proto] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0.000 ns [IVL_GO2UVM] Using UVM_TESTNAME: sanity_test
 UVM_INFO @ 0.000 ns [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
-UVM_INFO @ 0.000 ns [IVL_GO2UVM] ivl_uvm_pkg::uvm_object.uvm_report_info
+UVM_INFO @ 0.000 ns [uvm_test_top] ivl_uvm_pkg::uvm_object.uvm_report_info
 UVM_INFO @ 0.000 ns [RNTST] Running test sanity_test...
 UVM_INFO @ 0.000 ns [uvm_test_top] build_phase
 UVM_INFO @ 0.000 ns [uvm_test_top] connect_phase

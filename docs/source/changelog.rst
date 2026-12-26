@@ -4,6 +4,16 @@ Changelog
 2026-12
 -------
 
+Contributed examples
+^^^^^^^^^^^^^^^^^^^^
+
+* New ``ivl_uvm_examples/sync_fifo``, contributed by Divakar Anandevanahalli (VerifWorks): a UVC for a
+  synchronous FIFO with a directed test and a scoreboard that checks the flags, the acceptance of each
+  request and the read data (:doc:`examples`). ``make vwsyncfifo`` runs it.
+* New ``ivl_uvm_examples/spi_requester``, contributed by Ben Cohen (VHDLCohen Publishing): an SPI
+  requester UVC and target with a directed test, a ``$urandom`` test, and a ``make bug`` run that
+  shows the scoreboard catches a wrong read (:doc:`examples`).
+
 Configuration database
 ^^^^^^^^^^^^^^^^^^^^^^
 

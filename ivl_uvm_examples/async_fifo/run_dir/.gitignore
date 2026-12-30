@@ -1,0 +1,9 @@
+# Simulation outputs
+*.log
+*.vcd
+*.vvp
+
+# Editor swap files
+*.swp
+*.swo
+*.swn

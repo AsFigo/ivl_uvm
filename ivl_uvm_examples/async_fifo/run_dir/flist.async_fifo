@@ -1,0 +1,10 @@
+${IVL_UVM_HOME}/ivl_uvm_src/ivl_uvm_pkg.sv
++incdir+../sv_src
+../sv_src/async_fifo_if.sv
+../sv_src/async_fifo_pkg.sv
+${ASYNC_FIFO_HOME}/rtl/fifo_mem.v
+${ASYNC_FIFO_HOME}/rtl/sync_2ff.v
+${ASYNC_FIFO_HOME}/rtl/wptr_full.v
+${ASYNC_FIFO_HOME}/rtl/rptr_empty.v
+${ASYNC_FIFO_HOME}/rtl/async_fifo.v
+../sv_src/async_fifo_tb_dut_top.sv
